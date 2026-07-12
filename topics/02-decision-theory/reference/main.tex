@@ -1,0 +1,1681 @@
+% ============================================================
+%  Lecture 2 --- Decision Theory: From Distributions to Robust Choice
+%  Reference Notes (Theory & Intuition Monograph style)
+% ============================================================
+\documentclass[11pt,a4paper,oneside]{article}
+
+% ── Fonts ────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.95]{helvet}
+\linespread{1.08}
+
+% ── Page Layout ──────────────────────────────────────────────
+\usepackage[top=3cm,bottom=3cm,left=3.2cm,right=3.2cm,headheight=15pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+% ── Colors ───────────────────────────────────────────────────
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{15,40,80}
+\definecolor{gold}{RGB}{180,140,50}
+\definecolor{slate}{RGB}{70,90,110}
+\definecolor{pine}{RGB}{30,90,60}
+\definecolor{wine}{RGB}{120,30,50}
+\definecolor{plum}{RGB}{80,40,100}
+\definecolor{navytint}{RGB}{240,243,250}
+\definecolor{goldtint}{RGB}{252,249,238}
+\definecolor{pinetint}{RGB}{240,250,244}
+\definecolor{winetint}{RGB}{252,240,242}
+\definecolor{plumtint}{RGB}{246,240,252}
+\definecolor{slatetint}{RGB}{242,245,248}
+
+% ── tcolorbox ────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbset{
+  monographbox/.style={enhanced,breakable,sharp corners,boxrule=0pt,
+    leftrule=3pt,left=10pt,right=8pt,top=7pt,bottom=7pt,
+    fonttitle=\bfseries\small,coltitle=black,
+    attach boxed title to top left={yshift=-2pt,xshift=6pt},
+    boxed title style={sharp corners,colback=white,boxrule=0pt,left=2pt,right=2pt}},
+  defbox/.style={monographbox,colback=navytint,colframe=navy},
+  thmbox/.style={monographbox,colback=pinetint,colframe=pine},
+  propbox/.style={monographbox,colback=winetint,colframe=wine},
+  exbox/.style={monographbox,colback=goldtint,colframe=gold},
+  intbox/.style={monographbox,colback=plumtint,colframe=plum},
+  rembox/.style={monographbox,colback=slatetint,colframe=slate},
+}
+
+% ── Theorems ─────────────────────────────────────────────────
+\newtheoremstyle{myplain}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{myplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{mydef}{5pt}{5pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{mydef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+% ── Lists, Tables ────────────────────────────────────────────
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.4em,topsep=3pt,itemsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em,topsep=3pt,itemsep=1pt,parsep=0pt}
+\usepackage{booktabs,array,tabularx,multirow,longtable}
+
+% ── Section Formatting ───────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{navy}}
+  {\color{gold}\rule[-3pt]{3pt}{14pt}\hspace{6pt}\thesection}{0.6em}{}
+  [\vspace{2pt}{\color{navy!30}\hrule height 0.4pt}\vspace{2pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{slate}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\itshape\color{slate}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+
+% ── Header / Footer ──────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textit{Lecture 2 --- Decision Theory}}
+\fancyhead[R]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\color{gold!70}\hrule height\headrulewidth}
+
+% ── TOC ──────────────────────────────────────────────────────
+\usepackage{tocloft}
+\renewcommand{\cftsecfont}{\bfseries\color{navy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{navy}}
+\renewcommand{\cftsubsecfont}{\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\color{slate}}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.5em}
+\setcounter{tocdepth}{2}
+
+% ── TikZ ─────────────────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+
+% ── Hyperref ─────────────────────────────────────────────────
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=pine,urlcolor=plum,
+  bookmarks=true,pdftitle={Lecture 2 -- Decision Theory: Reference Notes}]{hyperref}
+\usepackage{cleveref}
+
+% ── Abstract ─────────────────────────────────────────────────
+\usepackage{abstract}
+\renewcommand{\abstractnamefont}{\bfseries\color{navy}}
+\renewcommand{\abstracttextfont}{\small\itshape}
+
+% ── Epigraph ─────────────────────────────────────────────────
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.62\textwidth}
+\renewcommand{\epigraphflush}{center}
+
+% ── Macros ───────────────────────────────────────────────────
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\iid}{\text{i.i.d.}}
+\newcommand{\ind}{\perp\!\!\!\perp}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+
+\hfuzz=15pt
+\tolerance=1500
+\emergencystretch=1.5em
+
+% ============================================================
+\begin{document}
+
+% ── Title Page ───────────────────────────────────────────────
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace{0.3cm}
+
+\begin{minipage}[t]{0.04\textwidth}
+\color{gold}\rule{3pt}{8cm}
+\end{minipage}
+\hspace{0.015\textwidth}
+\begin{minipage}[t]{0.92\textwidth}
+\vspace{0.3cm}
+{\fontsize{28}{34}\selectfont\bfseries\color{navy}
+Lecture 2\\[4pt] Decision Theory}\\[1.2em]
+{\Large\color{slate}\itshape From Distributions to Robust Choice}\\[2.5em]
+{\normalsize\color{slate}
+Summarizing uncertainty, framing optimization problems,\\
+and choosing well under risk, ignorance, and imperfect\\
+information --- with the tools to check how much any of it matters.}
+\end{minipage}
+
+\vfill
+\begin{center}
+\color{gold}\rule{3cm}{0.5pt}\quad$\diamond$\quad\rule{3cm}{0.5pt}
+\end{center}
+\vspace{1.2cm}
+\begin{center}
+{\small\color{slate}
+\textit{A self-contained set of lecture reference notes for readers}\\[2pt]
+\textit{with undergraduate mathematics background.}\\[1.8em]
+{\color{navy!50}\rule{4cm}{0.3pt}}\\[1em]
+\today}
+\end{center}
+\vspace{0.8cm}
+\end{titlepage}
+
+\newpage
+\thispagestyle{fancy}
+\begin{abstract}
+These notes give a rigorous, intuition-first tour of decision theory,
+built to accompany a second lecture on applied mathematics for
+decision-making. They begin where probability theory leaves off:
+summarizing a distribution (expected value, variance, the cumulative
+distribution function, box plots) and confronting the limits of
+those summaries head-on through Jensen's Inequality. They then
+introduce optimization as a common formal language --- objective
+functions, decision variables, constraints, and feasible sets --- in
+which every subsequent decision-theoretic idea is expressed. From
+there, the notes build a complete normative theory of choice under
+uncertainty: preference representation and the von
+Neumann--Morgenstern axioms, expected utility maximization and
+decision trees, risk aversion and the Arrow--Pratt measure, and
+Bayesian decision theory culminating in the expected value of
+perfect and sample information. The final third turns to the
+practicalities of applying this machinery honestly: opportunity cost
+and Pareto efficiency, robust decision-making when no credible prior
+exists (minimax and minimax regret), and sensitivity analysis ---
+one-way, multi-way, threshold, and tornado diagrams --- for
+stress-testing a recommendation against the very assumptions that
+produced it. Proof sketches accompany every theorem in the main
+text; full proofs of four central results appear in Appendix~B.
+Lecture 1's material on probability distributions and Bayes' Theorem
+is assumed as background.
+\end{abstract}
+
+\vspace{1em}
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Expected Value and the Limits of Expected-Value Reasoning}
+\label{sec:ev-limits}
+% ============================================================
+
+\epigraph{``Uncertainty must be taken in a sense radically distinct from the familiar notion of risk, from which it has never been properly separated.''}{--- Frank H. Knight, \emph{Risk, Uncertainty, and Profit} (1921)}
+
+Faced with an uncertain payoff, the most natural first instinct is to
+average: compute the expected value and treat it as ``the number.''
+This instinct is often right, and it is where every decision-theoretic
+analysis starts. But treating expected value as the whole story --- as
+the sole criterion for choosing between risky options --- turns out to
+be a much stronger assumption than it first appears, and this chapter
+is about exactly where that assumption breaks.
+
+\begin{tcolorbox}[defbox,title={Definition 1.1 \enspace Expected Value (Recap)}]
+For a random variable $X$ with PMF $p_X$ (or PDF $f_X$), the
+\emph{expected value} is
+$\EE[X]\defeq\sum_x x\,p_X(x)$ (or $\int x f_X(x)\,dx$). Expectation is
+linear: $\EE[aX+bY]=a\EE[X]+b\EE[Y]$ for any random variables $X,Y$ and
+constants $a,b$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[propbox,title={Proposition 1.2 \enspace The St. Petersburg Paradox}]
+Consider a game: a fair coin is flipped until it first lands heads, on
+flip $k$. The payoff is $2^k$. This game has \emph{infinite} expected
+value, yet no reasonable person will pay even a modest fixed sum
+(say, \$25) to play it once. Maximizing expected value alone therefore
+cannot be the complete normative theory of choice under uncertainty.
+\end{tcolorbox}
+
+\textit{Proof sketch.} The probability the game ends on flip $k$ is
+$(1/2)^k$ (first $k-1$ tails, then a head), with payoff $2^k$. The
+expected value is
+$\sum_{k=1}^{\infty}2^k\cdot(1/2)^k=\sum_{k=1}^{\infty}1=\infty$: the
+series diverges because the payoff exactly cancels the shrinking
+probability at every term, forever. Yet the game is played only once,
+and the probability of winning any large amount is vanishingly small
+(e.g., $\PP(\text{payoff}\geq2^{20})=(1/2)^{20}\approx10^{-6}$) --- so
+a decision-maker weighing what they would actually plausibly walk away
+with will not value the game anywhere near infinitely.~\hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 1.3 \enspace The Diverging Sum, Term by Term}]
+\[
+\begin{array}{c|ccccc}
+k & 1 & 2 & 3 & 4 & \cdots\\\hline
+\PP(\text{end at }k) & 1/2 & 1/4 & 1/8 & 1/16 & \cdots\\
+\text{payoff} & 2 & 4 & 8 & 16 & \cdots\\
+\text{contribution to }\EE[X] & 1 & 1 & 1 & 1 & \cdots
+\end{array}
+\]
+Every single term contributes exactly $1$ to the sum, and there are
+infinitely many terms --- the expectation is infinite precisely
+because the tail of the distribution never stops mattering, no matter
+how far out you look.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- The Average Can Be a Bad Advisor}]
+Expected value is the right criterion when a decision will effectively
+be repeated many times (the Law of Large Numbers then guarantees the
+average outcome converges to it) or when the stakes are small relative
+to the decision-maker's resources. It becomes a poor guide exactly
+when neither holds: a one-shot decision, with payoffs large enough
+relative to one's resources that a bad outcome is not just a number
+but a catastrophe (or a good outcome not just a number but life-changing).
+The St. Petersburg game is the sharpest possible illustration because
+it pushes this gap to its logical extreme --- but the same gap, in
+milder form, is present in every real decision made under genuine
+risk. \emph{Takeaway: expected value is the right summary of a
+distribution, but not automatically the right criterion for choosing
+among distributions.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- What Comes Next}]
+Two independent ideas are needed to repair this gap, and this lecture
+builds both. First, a way to describe \emph{how} a payoff's value
+should bend with its size --- this is utility theory
+(\cref{sec:preferences,sec:vnm}), which resolves the St.\ Petersburg
+paradox by discounting extreme payoffs according to a concave utility
+function. Second, once payoffs are measured in utility rather than raw
+value, the entire machinery of risk aversion
+(\cref{sec:risk-attitudes}) becomes available to quantify exactly how
+much a decision-maker should be willing to sacrifice to avoid
+uncertainty.
+\end{tcolorbox}
+
+% ============================================================
+\section{Variance and Standard Deviation}
+\label{sec:variance}
+% ============================================================
+
+Expected value alone cannot distinguish a sure \$50 from a coin flip
+between \$0 and \$100 --- both have the same mean. Something else is
+needed to capture \emph{how spread out} a distribution's outcomes are,
+which is exactly the piece of information a decision-maker needs
+before deciding whether that spread is tolerable.
+
+\begin{tcolorbox}[defbox,title={Definition 2.1 \enspace Variance and Standard Deviation (Recap)}]
+$\Var(X)\defeq\EE[(X-\mu)^2]=\EE[X^2]-\mu^2$, where $\mu=\EE[X]$; the
+\emph{standard deviation} is $\sigma\defeq\sqrt{\Var(X)}$, expressed in
+the same units as $X$ itself.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 2.2 \enspace Variance Under Scaling and Independence}]
+$\Var(aX+b)=a^2\Var(X)$ for constants $a,b$; and if $X\ind Y$, then
+$\Var(X+Y)=\Var(X)+\Var(Y)$.
+\end{tcolorbox}
+
+\textit{Proof sketch.} Expand $\EE[(aX+b-a\mu-b)^2]=a^2\EE[(X-\mu)^2]$
+for the first identity. For the second, expand
+$\Var(X+Y)=\EE[(X-\mu_X)^2]+\EE[(Y-\mu_Y)^2]+2\Cov(X,Y)$ and note
+independence forces $\Cov(X,Y)=0$. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 2.3 \enspace Same Mean, Different Risk}]
+Investment A returns \$50 for certain. Investment B returns \$0 or
+\$100 with equal probability. Both have $\EE[X]=50$. But
+$\Var(A)=0$ while $\Var(B)=\EE[X^2]-50^2=(0^2\cdot0.5+100^2\cdot0.5)-2500=5000-2500=2500$,
+so $\sigma_B=50$: investment B typically swings $\pm\$50$ around its
+mean, while investment A never moves at all. Expected value treats
+them as identical; variance immediately reveals they are not.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Variance as a Down Payment on Risk}]
+Standard deviation, not variance, is the number worth internalizing
+intuitively --- it is in the original units (dollars, not
+dollars-squared) and answers ``how far from average should I expect to
+land, typically?'' Variance's squaring is what makes it mathematically
+convenient (it decomposes additively under independence, as in
+Theorem 2.2) but it is also what erases the \emph{direction} of a
+deviation: a \$50 windfall and a \$50 loss contribute identically to
+$\Var(X)$. This symmetry is a modeling choice, not a law of nature ---
+and it is precisely the gap that a full theory of risk attitudes
+(\cref{sec:risk-attitudes}) must fill, since real decision-makers
+rarely treat upside and downside symmetrically. \emph{Takeaway:
+variance measures the size of typical deviations, not their
+desirability.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Semivariance and Downside Risk}]
+When only downside deviations matter (e.g., in portfolio risk
+management), the \emph{semivariance}
+$\EE\big[\min(X-\mu,0)^2\big]$ restricts the sum to below-average
+outcomes only. It is used less often than $\Var(X)$ mainly because it
+is harder to manipulate algebraically (Theorem 2.2's additivity under
+independence fails for semivariance), not because it is conceptually
+inferior.
+\end{tcolorbox}
+
+% ============================================================
+\section{Cumulative Distribution Functions}
+\label{sec:cdf}
+% ============================================================
+
+Mean and variance are two numbers; a full decision sometimes needs
+more resolution than two numbers can offer --- for instance, ``what is
+the worst outcome I should expect 95\% of the time?'' The cumulative
+distribution function carries the complete picture, and quantiles read
+directly off it answer exactly this kind of question.
+
+\begin{tcolorbox}[defbox,title={Definition 3.1 \enspace CDF and Quantile Function}]
+The \emph{cumulative distribution function} of $X$ is
+$F_X(x)\defeq\PP(X\leq x)$. For $p\in(0,1)$, the \emph{$p$-quantile}
+is $q_p\defeq\inf\{x:F_X(x)\geq p\}$; the \emph{median} is $q_{0.5}$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 3.2 \enspace Properties of the CDF}]
+$F_X$ is non-decreasing, right-continuous, with $\lim_{x\to-\infty}F_X(x)=0$
+and $\lim_{x\to\infty}F_X(x)=1$. For any $a<b$,
+$\PP(a<X\leq b)=F_X(b)-F_X(a)$.
+\end{tcolorbox}
+
+\textit{Proof sketch.} Monotonicity and the limiting values follow
+directly from monotonicity of $\PP$ (Theorem~1.2 of Lecture~1) applied
+to the nested events $\{X\leq x\}$ as $x$ increases. The interval
+formula follows by writing $\{X\leq b\}$ as the disjoint union of
+$\{X\leq a\}$ and $\{a<X\leq b\}$ and applying countable additivity.
+\hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 3.3 \enspace Reading Off a Median and a 90th Percentile}]
+A delivery time (in hours) has CDF
+$F(x)=0$ for $x<1$, $F(x)=(x-1)/8$ for $1\leq x<9$, and $F(x)=1$ for
+$x\geq9$ (a Uniform$(1,9)$ delivery window). The median solves
+$F(q_{0.5})=0.5\Rightarrow(q_{0.5}-1)/8=0.5\Rightarrow q_{0.5}=5$
+hours. The 90th percentile solves
+$(q_{0.9}-1)/8=0.9\Rightarrow q_{0.9}=8.2$ hours: 90\% of deliveries
+arrive within 8.2 hours.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- The CDF Is the Whole Distribution, Quantiles Are a Window Into It}]
+Unlike the PMF or PDF, the CDF is defined identically whether $X$ is
+discrete, continuous, or a mixture of both --- it never requires
+dividing by an infinitesimal width or worrying about which values have
+positive probability. Reading a quantile off a CDF is simply asking
+``at what $x$ does the accumulated probability reach $p$?'' --- draw a
+horizontal line at height $p$ and find where it meets the curve. The
+median is more robust to extreme outliers than the mean precisely
+because it depends only on which \emph{side} of it half the
+probability mass sits, not on how far into the tail that mass extends.
+\emph{Takeaway: when you need a specific worst-case or best-case
+threshold, read a quantile off the CDF --- don't try to infer it from
+the mean and variance alone.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Median--Mean Divergence Under Skew}]
+For a symmetric distribution, mean and median coincide. Under skew,
+they diverge --- income distributions are the classic example, where a
+few very large incomes pull the mean well above the median. Quoting
+``average income'' without specifying which of the two is meant is a
+common and consequential ambiguity in applied reporting.
+\end{tcolorbox}
+
+% ============================================================
+\section{Box Plots and Visualizing a Distribution}
+\label{sec:boxplots}
+% ============================================================
+
+Comparing many distributions at once --- test scores across several
+classrooms, delivery times across several routes --- by overlaying
+full histograms quickly becomes unreadable. A box plot compresses each
+distribution into five numbers and a simple picture, trading detail
+for the ability to compare dozens of groups side by side at a glance.
+
+\begin{tcolorbox}[defbox,title={Definition 4.1 \enspace The Five-Number Summary and the Box Plot}]
+The \emph{five-number summary} of a dataset is
+$(\min,\,Q_1,\,\text{median},\,Q_3,\,\max)$, where $Q_1=q_{0.25}$ and
+$Q_3=q_{0.75}$ are the first and third quartiles (Definition 3.1). The
+\emph{interquartile range} is $\text{IQR}\defeq Q_3-Q_1$. A
+\emph{box plot} draws a box from $Q_1$ to $Q_3$ with a line at the
+median, whiskers extending to the most extreme data point within
+$1.5\times\text{IQR}$ of the box, and any points beyond the whiskers
+plotted individually as \emph{outliers}.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 4.2 \enspace The IQR of a Gaussian}]
+For $X\sim N(\mu,\sigma^2)$, $\text{IQR}(X)=2\Phi^{-1}(0.75)\,\sigma\approx1.349\,\sigma$.
+\end{tcolorbox}
+
+\textit{Proof sketch.} By symmetry of the standard Normal CDF $\Phi$
+about 0, $\Phi^{-1}(0.25)=-\Phi^{-1}(0.75)$. Since $Q_3=\mu+\sigma\Phi^{-1}(0.75)$
+and $Q_1=\mu+\sigma\Phi^{-1}(0.25)=\mu-\sigma\Phi^{-1}(0.75)$,
+subtracting gives $\text{IQR}=2\sigma\Phi^{-1}(0.75)$; numerically
+$\Phi^{-1}(0.75)\approx0.6745$, giving the stated constant.
+\hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 4.3 \enspace Building a Box Plot by Hand}]
+Seven measurements, sorted: $\{2,4,4,7,9,12,21\}$. The median is the
+middle value, $7$. $Q_1$ is the median of the lower half $\{2,4,4\}$,
+so $Q_1=4$; $Q_3$ is the median of the upper half $\{9,12,21\}$, so
+$Q_3=12$. $\text{IQR}=12-4=8$, and $1.5\times\text{IQR}=12$, so the
+whiskers may extend as low as $4-12=-8$ (clipped to the minimum data
+value, $2$) and as high as $12+12=24$ (clipped to the maximum data
+value, $21$). No point falls outside $[-8,24]$, so there are no
+flagged outliers, and both whiskers reach the true min and max.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- A Compressed Snapshot of the CDF}]
+A box plot is nothing more than five specific points read off the CDF
+of \cref{sec:cdf}, redrawn as a picture: the box captures the middle
+50\% of the data (where most of the probability mass concentrates),
+its width (the IQR) summarizes spread the same way $\sigma$ does but
+without assuming any particular distributional shape, and the whiskers
+flag points unusually far from that central mass. Because it needs
+only five numbers, dozens of box plots can be placed side by side to
+compare groups at a glance --- exactly what a full histogram-per-group
+comparison cannot offer. \emph{Takeaway: a box plot trades resolution
+for scalability, and is most useful precisely when you need to compare
+many distributions at once.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Box Plots Hide Multimodality}]
+A distribution with two distinct clusters (e.g., delivery times that
+are fast on weekdays and slow on weekends, pooled together) can
+produce a perfectly unremarkable-looking box plot, because the five
+summary numbers say nothing about whether the data between $Q_1$ and
+$Q_3$ is unimodal or bimodal. Whenever a box plot looks suspiciously
+ordinary for data you expect to have structure, check a histogram
+before trusting it.
+\end{tcolorbox}
+
+% ============================================================
+\section{Jensen's Inequality}
+\label{sec:jensen}
+% ============================================================
+
+Chapter 1 asked whether ``average of the payoff'' and ``payoff of the
+average'' are the same thing; the honest answer is: only sometimes.
+Jensen's Inequality pins down exactly when, and in which direction,
+they differ --- and it turns out to be the single mathematical fact
+underlying nearly everything in the rest of this lecture, from risk
+aversion to the value of information.
+
+\begin{tcolorbox}[defbox,title={Definition 5.1 \enspace Convex and Concave Functions}]
+A function $\varphi:\RR\to\RR$ is \emph{convex} if for all $x,y$ and
+$\lambda\in[0,1]$, $\varphi(\lambda x+(1-\lambda)y)\leq\lambda\varphi(x)+(1-\lambda)\varphi(y)$
+(the graph lies below any chord); it is \emph{concave} if the reverse
+inequality holds. If $\varphi$ is twice differentiable, $\varphi$ is
+convex iff $\varphi''\geq0$ everywhere, and concave iff $\varphi''\leq0$
+everywhere.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 5.2 \enspace Jensen's Inequality}]
+If $\varphi$ is convex and $X$ is a random variable with $\EE[X]$
+finite, then
+\[
+  \varphi(\EE[X])\;\leq\;\EE[\varphi(X)] .
+\]
+If $\varphi$ is concave, the inequality reverses:
+$\varphi(\EE[X])\geq\EE[\varphi(X)]$. Equality holds iff $\varphi$ is
+affine on the support of $X$, or $X$ is constant almost surely.
+\end{tcolorbox}
+
+\textit{Proof sketch.} Every convex function lies above its tangent
+line at any point, in particular at $x=\EE[X]$:
+$\varphi(x)\geq\varphi(\EE[X])+\varphi'(\EE[X])(x-\EE[X])$ for all
+$x$. Substitute $x=X$ and take expectations of both sides; linearity
+of expectation collapses the right-hand side's tangent-line term to
+exactly $\varphi(\EE[X])$, since $\EE[X-\EE[X]]=0$. The full argument,
+including the case where $\varphi$ is not differentiable, is given in
+Appendix~B.1. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 5.3 \enspace The Gap, Computed}]
+Let $X=1$ or $X=9$, each with probability $1/2$, and
+$\varphi(x)=x^2$ (convex, since $\varphi''(x)=2>0$). Then
+$\EE[X]=5$, so $\varphi(\EE[X])=25$. But
+$\EE[\varphi(X)]=\tfrac12(1)^2+\tfrac12(9)^2=\tfrac12+\tfrac{81}{2}=41$.
+Indeed $25\leq41$, and the gap ($16$) is entirely due to how spread
+out $X$ is --- a less-spread-out $X$ with the same mean would close
+the gap.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Curvature Turns Spread Into a Systematic Bias}]
+``Average first, then apply $\varphi$'' and ``apply $\varphi$, then
+average'' are the same operation only when $\varphi$ is a straight
+line --- any curvature makes them disagree, and the direction of
+disagreement is fixed by the sign of that curvature. A convex
+$\varphi$ inflates the average by rewarding the extreme values in
+$X$'s spread disproportionately (since $\varphi$ grows faster than
+linearly out at the extremes); a concave $\varphi$ does the opposite,
+penalizing spread. This single fact, applied to a decision-maker's
+utility function, is precisely why concave utility implies risk
+aversion (\cref{sec:risk-attitudes}), and applied to the ``best action
+given information'' function, is precisely why more information is
+never harmful in expectation (\cref{sec:evpi}). \emph{Takeaway: Jensen's
+gap is the price (or reward) that variability exacts whenever it
+passes through a curved function.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- One Inequality, Many Disguises}]
+Every one of the following facts used later in these notes is Jensen's
+Inequality wearing a different costume: a risk-averse decision-maker's
+certainty equivalent falling below the expected payoff
+(\cref{sec:risk-attitudes}); the value of perfect information being
+non-negative (\cref{sec:evpi}); and even the arithmetic-mean/geometric-mean
+inequality from elementary algebra (apply Jensen to $\varphi=-\log$).
+Recognizing the pattern is often more useful than re-deriving it each
+time.
+\end{tcolorbox}
+
+% ============================================================
+\section{The Anatomy of an Optimization Problem}
+\label{sec:optimization}
+% ============================================================
+
+Every decision problem in the rest of this lecture --- which action
+maximizes expected utility, which portfolio minimizes risk for a
+target return, which experiment to run --- is, underneath its specific
+story, the same mathematical object. Naming its parts once, carefully,
+lets every later chapter reuse the same vocabulary instead of
+reinventing it.
+
+\begin{tcolorbox}[defbox,title={Definition 6.1 \enspace Decision Variables and the Objective Function}]
+The \emph{decision variables} $x\in\RR^n$ are the quantities the
+decision-maker directly controls. The \emph{objective function}
+$f:\RR^n\to\RR$ assigns a numeric value (to be maximized or minimized)
+to each possible choice of $x$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={Definition 6.2 \enspace Constraints and the Feasible Set}]
+A \emph{constraint} is a restriction of the form $g_i(x)\leq0$ or
+$h_j(x)=0$ that a valid decision must satisfy. The \emph{feasible set}
+$\calC\subseteq\RR^n$ is the set of all $x$ satisfying every
+constraint simultaneously: $\calC=\{x:g_i(x)\leq0\ \forall i,\ h_j(x)=0\ \forall j\}$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={Definition 6.3 \enspace The Optimization Problem}]
+An \emph{optimization problem} in canonical form is written
+\[
+  \max_{x}\ f(x)\quad\text{subject to}\quad x\in\calC .
+\]
+A point $x^\star\in\calC$ is \emph{optimal} if $f(x^\star)\geq f(x)$
+for every $x\in\calC$. Minimization is equivalent under the identity
+$\min_x f(x)=-\max_x\big(-f(x)\big)$, so every result stated for
+maximization applies to minimization after this sign flip.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 6.4 \enspace Weierstrass Extreme Value Theorem}]
+If $\calC\subseteq\RR^n$ is compact (closed and bounded) and $f$ is
+continuous on $\calC$, then an optimal $x^\star\in\calC$ exists.
+\end{tcolorbox}
+
+\textit{Proof sketch.} Continuity of $f$ on a compact set implies
+$f(\calC)$ is itself a compact (hence closed and bounded) subset of
+$\RR$, so it contains its own supremum; any $x^\star\in\calC$ with
+$f(x^\star)=\sup f(\calC)$ attains it. Boundedness of $\calC$ is
+essential --- without it, $f$ can increase without bound along an
+unbounded direction, and closedness is essential to guarantee the
+supremum is actually attained rather than merely approached.
+\hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 6.5 \enspace A Small Production-Planning Problem}]
+Maximize profit $f(x,y)=3x+5y$ subject to $x+2y\leq10$,
+$3x+y\leq15$, $x\geq0$, $y\geq0$. The feasible set $\calC$ is a
+polygon with vertices $(0,0)$, $(5,0)$, $(4,3)$, and $(0,5)$
+(the last two found by intersecting the two slanted constraints and
+each with an axis). Evaluating $f$ at each vertex:
+$f(0,0)=0$, $f(5,0)=15$, $f(0,5)=25$, $f(4,3)=12+15=27$. The maximum
+is at $(4,3)$ with $f=27$ --- and it is no accident that the optimum
+sits at a corner of $\calC$: for a linear objective over a polygon,
+the optimum always occurs at a vertex, since a linear function cannot
+have an interior local maximum.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Steering Wheel, Destination, and Road}]
+Think of the decision variables as the steering wheel, the objective
+function as a ranking of destinations by how much you want to be
+there, the constraints as the roads you are physically allowed to
+drive on, and the feasible set as every place those roads can actually
+take you. ``Solving the optimization problem'' is simply finding the
+best reachable destination, not the best destination in the abstract
+--- an option outside $\calC$ might score higher on $f$, but it is
+simply not on offer. This shared vocabulary is why a portfolio
+allocation problem, a scheduling problem, and a machine-learning
+training problem can all be handed to the same class of solvers.
+\emph{Takeaway: every optimization problem is a choice among what is
+reachable, ranked by what is wanted.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- When No Optimum Exists}]
+Drop either hypothesis of Theorem 6.4 and existence can fail: maximizing
+$f(x)=x$ over the unbounded set $\calC=\RR$ has no optimum (the
+objective increases without bound), and maximizing a discontinuous $f$
+over a compact $\calC$ can fail to attain its supremum. Every
+optimization problem posed in the remaining chapters implicitly
+assumes these pathologies have been ruled out.
+\end{tcolorbox}
+
+% ============================================================
+\section{Preferences and Utility Functions}
+\label{sec:preferences}
+% ============================================================
+
+Before assigning numbers to outcomes, it is worth asking what makes
+such an assignment possible at all. A \emph{utility function} is
+useful only if it faithfully represents how a decision-maker actually
+ranks outcomes --- which means the ranking itself, not the numbers,
+must obey some minimal consistency requirements first.
+
+\begin{tcolorbox}[defbox,title={Definition 7.1 \enspace Preference Relation}]
+A \emph{preference relation} $\succsim$ on a set of outcomes $Z$ is
+\emph{complete} if for all $x,y\in Z$, either $x\succsim y$ or
+$y\succsim x$ (or both); it is \emph{transitive} if $x\succsim y$ and
+$y\succsim z$ imply $x\succsim z$. A relation satisfying both is
+called a \emph{rational preference relation} (or weak order).
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 7.2 \enspace Existence of an Ordinal Utility Representation}]
+If $\succsim$ is a rational preference relation on a suitably regular
+outcome space (e.g., a continuous relation on $\RR^n$), there exists a
+function $u:Z\to\RR$ such that $x\succsim y\iff u(x)\geq u(y)$.
+Moreover, $u$ represents the same preferences after composition with
+any strictly increasing function $\phi$: $\phi(u(\cdot))$ represents
+$\succsim$ equally well.
+\end{tcolorbox}
+
+\textit{Proof sketch.} The construction (due in essence to Debreu)
+builds $u$ by embedding the ranking of $\succsim$-equivalence classes
+into the real line using a countable order-dense subset of $Z$ to fix
+relative positions, then extending continuously; completeness and
+transitivity are exactly what make ``the ranking'' well-defined enough
+to embed. The final claim (invariance under increasing transforms)
+follows immediately, since $\phi$ strictly increasing preserves the
+order of any two values $u(x)\geq u(y)\iff\phi(u(x))\geq\phi(u(y))$.
+\hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 7.3 \enspace A Utility Function Over Bundles}]
+Let outcomes be bundles $(x,y)$ of two goods, and suppose
+$u(x,y)=xy$ represents a decision-maker's preferences. Bundle $(4,4)$
+gives $u=16$; bundle $(2,10)$ gives $u=20$, so $(2,10)\succ(4,4)$
+despite having the same total quantity $x+y=12$. Any strictly
+increasing transform, e.g.\ $\tilde u=\log(xy)=\log x+\log y$,
+represents the identical ranking: $\log16\approx2.77<\log20\approx3.00$,
+the same ordering, confirming Theorem 7.2's invariance claim.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- A Ruler, Not a Thermometer}]
+An ordinal utility function is a ruler for \emph{ranking}, not a
+thermometer for \emph{measuring intensity}: only the order of the
+numbers it produces carries meaning, never their magnitude or the size
+of the gaps between them. Saying ``I like $A$ twice as much as $B$''
+is meaningless for the utility functions in this chapter --- $u(A)=20$
+and $u(B)=10$ carries no more information than $u(A)=3$ and
+$u(B)=1$, so long as the order is preserved. This is deliberately
+weaker than what is needed to evaluate a \emph{gamble} between
+outcomes, which is exactly the gap the next chapter closes.
+\emph{Takeaway: ordinal utility captures ranking over certain outcomes,
+nothing more.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Why This Is Not Yet Enough}]
+Nothing in Theorem 7.2 says how to rank a 50/50 gamble between $A$ and
+$B$ against a certain outcome $C$ --- ordinal utility is silent on
+lotteries entirely. Ranking gambles consistently requires strictly
+more structure on $\succsim$, which is exactly what the von
+Neumann--Morgenstern axioms of the next chapter add.
+\end{tcolorbox}
+
+% ============================================================
+\section{The von Neumann--Morgenstern Axioms and Expected Utility Maximization}
+\label{sec:vnm}
+% ============================================================
+
+Ordinal utility ranks sure outcomes. Real decisions usually involve
+gambles: a medical treatment with an uncertain outcome, an investment
+with an uncertain return. To rank \emph{lotteries} over outcomes
+consistently --- not just the outcomes themselves --- requires
+additional axioms strong enough to force a very specific numerical
+structure: expected utility.
+
+\begin{tcolorbox}[defbox,title={Definition 8.1 \enspace Lottery and the von Neumann--Morgenstern Axioms}]
+A \emph{lottery} $L$ is a probability distribution over a set of
+outcomes. In addition to completeness and transitivity
+(Definition~7.1), a preference relation $\succsim$ over lotteries
+satisfies:
+\begin{itemize}
+  \item \textbf{Continuity}: if $L\succ M\succ N$, there exists
+        $p\in(0,1)$ such that $M\sim pL+(1-p)N$.
+  \item \textbf{Independence}: for any lotteries $L,M,N$ and
+        $p\in(0,1)$, $L\succsim M\iff pL+(1-p)N\succsim pM+(1-p)N$.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 8.2 \enspace The Expected Utility Theorem}]
+If $\succsim$ over lotteries satisfies completeness, transitivity,
+continuity, and independence, there exists a function $u$ on outcomes
+such that lotteries are ranked by \emph{expected utility}:
+\[
+  L\succsim M \iff \sum_i p_i^L\,u(x_i)\;\geq\;\sum_i p_i^M\,u(x_i) .
+\]
+The function $u$ is unique up to a positive affine transformation:
+$u$ and $\alpha u+\beta$ (for $\alpha>0$) represent the same
+preferences over lotteries.
+\end{tcolorbox}
+
+\textit{Proof sketch.} Fix a best outcome $\bar x$ and worst outcome
+$\underline x$; for any outcome $x$, continuity guarantees a
+calibrating probability $u(x)\in[0,1]$ such that the decision-maker is
+indifferent between $x$ for certain and the lottery
+$u(x)\,\bar x+(1-u(x))\,\underline x$. Independence is what then forces
+this calibration to extend linearly across arbitrary lotteries ---
+without it, nothing would prevent the ranking of compound lotteries
+from depending on more than just each outcome's probability-weighted
+$u$-value. The uniqueness claim follows because any two valid
+calibrations of the same preferences must agree up to where $0$ and
+$1$ are anchored (an affine choice). The full construction is given in
+Appendix~B.2. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 8.3 \enspace Comparing Two Lotteries}]
+Let $u(x)=\sqrt{x}$. Lottery $A$: \$100 for certain, so
+$U(A)=\sqrt{100}=10$. Lottery $B$: \$0 or \$300, each with probability
+$0.5$, so $U(B)=0.5\sqrt0+0.5\sqrt{300}\approx0.5(17.32)=8.66$. Since
+$U(A)=10>U(B)=8.66$, this decision-maker strictly prefers the sure
+\$100 to the gamble, even though $\EE[\text{payoff of }B]=150>100$ ---
+already a preview of risk aversion (\cref{sec:risk-attitudes}).
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Independence Is the Engine}]
+The independence axiom says: mixing two lotteries with a common
+third lottery $N$, in the same proportion, cannot reverse their
+ranking. This sounds mild, but it is exactly the assumption that
+forces utility to aggregate \emph{linearly} in probabilities --- drop
+it, and a decision-maker could rank compound gambles in ways no
+single $u$ could ever capture. This is also where expected utility
+theory is most often challenged empirically: the \emph{Allais
+Paradox} presents choices where most people's stated preferences
+violate independence directly, revealing a real gap between the
+normative theory (how one \emph{should} choose, given these axioms)
+and descriptive behavior (how people \emph{actually} choose).
+\emph{Takeaway: expected utility is not a description of how people
+choose; it is what choosing consistently, in the axioms' precise
+sense, forces the numbers to look like.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Cardinal, Not Just Ordinal}]
+Unlike Theorem 7.2's ordinal utility, the $u$ in Theorem 8.2 is
+\emph{cardinal up to affine transformation}: the ratio of utility
+\emph{differences}, $\frac{u(x)-u(y)}{u(z)-u(w)}$, is now meaningful
+(invariant to which valid $u$ is used), even though the raw values of
+$u$ still are not. This extra structure is exactly what makes
+concavity of $u$ --- and hence risk aversion
+(\cref{sec:risk-attitudes}) --- a meaningful, non-arbitrary property,
+where it would have been meaningless for merely ordinal utility.
+\end{tcolorbox}
+
+% ============================================================
+\section{Decision Trees}
+\label{sec:decision-trees}
+% ============================================================
+
+Many real decisions are not one-shot: choose, observe what nature
+reveals, then possibly choose again. A decision tree makes this
+sequence --- and exactly what is known at each choice point --- fully
+explicit, and comes with a simple, always-correct algorithm for
+solving it.
+
+\begin{tcolorbox}[defbox,title={Definition 9.1 \enspace Decision Tree}]
+A \emph{decision tree} consists of \emph{decision nodes} (drawn as
+squares, where the decision-maker chooses a branch), \emph{chance
+nodes} (drawn as circles, where nature chooses a branch according to
+stated probabilities), and \emph{terminal payoffs} at the leaves.
+\emph{Backward induction} (``folding back'') solves the tree by
+computing, from the leaves toward the root: at each chance node, the
+probability-weighted average of its children's values; at each
+decision node, the maximum over its children's values.
+\end{tcolorbox}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Latex]
+\draw[navy,fill=navytint] (0,2) rectangle (0.8,2.8);
+\draw[pine,fill=pinetint] (3.4,3.4) circle (0.4);
+\draw[pine,fill=pinetint] (3.4,1.4) circle (0.4);
+\draw[->] (0.8,2.6) -- (3.0,3.4);
+\node[font=\scriptsize] at (1.7,3.25) {action 1};
+\draw[->] (0.8,2.2) -- (3.0,1.4);
+\node[font=\scriptsize] at (1.7,1.55) {action 2};
+\draw[->] (3.8,3.6) -- (6.2,4.2);
+\node[font=\scriptsize] at (5.0,4.05) {$p$};
+\draw[->] (3.8,3.2) -- (6.2,2.8);
+\node[font=\scriptsize] at (5.0,2.85) {$1{-}p$};
+\draw[->] (3.8,1.6) -- (6.2,2.2);
+\node[font=\scriptsize] at (5.0,2.05) {$q$};
+\draw[->] (3.8,1.2) -- (6.2,0.6);
+\node[font=\scriptsize] at (5.0,0.75) {$1{-}q$};
+\node[font=\small,anchor=west] at (6.2,4.2) {payoff $a$};
+\node[font=\small,anchor=west] at (6.2,2.8) {payoff $b$};
+\node[font=\small,anchor=west] at (6.2,2.2) {payoff $c$};
+\node[font=\small,anchor=west] at (6.2,0.6) {payoff $d$};
+\end{tikzpicture}
+\end{center}
+\begin{center}
+{\small\color{slate}Legend: the square is a \emph{decision node}; the circles are \emph{chance nodes}; the labeled leaves are terminal payoffs.}
+\end{center}
+
+\begin{tcolorbox}[thmbox,title={Theorem 9.2 \enspace Backward Induction Is Optimal}]
+The policy computed by folding back a decision tree (Definition~9.1)
+achieves the maximum expected utility among all policies for that
+tree.
+\end{tcolorbox}
+
+\textit{Proof sketch.} By induction on tree depth: at the deepest
+decision nodes, folding back literally computes the best available
+choice, since the children are leaves. Assume the claim for all
+subtrees of depth less than $d$; at a depth-$d$ decision node, each
+child subtree has already been optimally solved by the inductive
+hypothesis, so its folded-back value is the best achievable value
+\emph{given} that branch is taken, and taking the maximum over
+branches is therefore optimal for the whole subtree. This is the
+decision-tree instance of the dynamic-programming (Bellman) optimality
+principle. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 9.3 \enspace Test the Product, or Launch Directly?}]
+A firm can launch a product directly, or pay \$10 for a market test
+first. Prior success probability is $0.6$; success yields $+200$,
+failure yields $-100$. The test returns positive with
+$\PP(\text{pos})=0.6$, and $\PP(\text{success}\mid\text{pos})=0.8$,
+$\PP(\text{success}\mid\text{neg})=0.3$ (an application of Bayes'
+Theorem, Lecture~1, Section~8).
+
+\emph{No test:} $\EE[\text{launch}]=0.6(200)+0.4(-100)=80$.
+
+\emph{With test:} given a positive result,
+$\EE[\text{launch}\mid\text{pos}]=0.8(200)+0.2(-100)=140>0$, so launch;
+given a negative result, $\EE[\text{launch}\mid\text{neg}]=0.3(200)+0.7(-100)=-10<0$,
+so don't launch (value $0$). Folding back:
+$\EE[\text{test branch, pre-cost}]=0.6(140)+0.4(0)=84$, minus the \$10
+test cost gives $74$.
+
+Comparing the root's two options, $80>74$: the optimal policy is to
+\textbf{launch directly, without testing} --- the test's own
+information is worth only $84-80=4$ (compare \cref{sec:evsi}), which
+does not cover its \$10 cost.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Solve the Future First}]
+Backward induction works by refusing to evaluate any decision without
+first knowing how well every subsequent decision will be played ---
+exactly the discipline needed whenever today's choice's value depends
+on tomorrow's choices. This is the same idea, in miniature, behind
+every dynamic programming algorithm in computer science and every
+multi-period model in economics: solve the last stage first, because
+only then do you know what each earlier branch is actually worth.
+\emph{Takeaway: you cannot evaluate a sequential decision from the
+root outward --- you must fold it back from the leaves.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Trees Explode; Dynamic Programming Compresses}]
+A tree with $b$ branches at each of $d$ stages has $O(b^d)$ leaves ---
+explicit enumeration quickly becomes infeasible. Dynamic programming
+solves the identical backward-induction recursion without ever
+drawing the full tree, by exploiting the fact that many branches share
+identical subtrees (identical future states) and only need to be
+solved once.
+\end{tcolorbox}
+
+% ============================================================
+\section{Risk Attitudes: Aversion, Neutrality, and the Arrow--Pratt Measure}
+\label{sec:risk-attitudes}
+% ============================================================
+
+Example 8.3 already showed a decision-maker turning down a
+higher-expected-value gamble in favor of a certain, lower-expected-value
+payoff. Jensen's Inequality (\cref{sec:jensen}) explains exactly why,
+and gives a precise vocabulary --- and a precise number --- for how
+strong that aversion to risk is.
+
+\begin{tcolorbox}[defbox,title={Definition 10.1 \enspace Risk Aversion, Neutrality, Seeking}]
+A decision-maker with utility $u$ is \emph{risk averse} if, for every
+non-degenerate lottery $X$, $u(\EE[X])>\EE[u(X)]$; \emph{risk neutral}
+if equality always holds; \emph{risk seeking} if the inequality
+reverses. The \emph{certainty equivalent} $CE(X)$ solves
+$u(CE(X))=\EE[u(X)]$, and the \emph{risk premium} is
+$\pi(X)\defeq\EE[X]-CE(X)$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 10.2 \enspace Risk Aversion Is Concavity}]
+A decision-maker is risk averse for every lottery $X$ if and only if
+$u$ is concave; risk neutral iff $u$ is affine; risk seeking iff $u$
+is convex.
+\end{tcolorbox}
+
+\textit{Proof sketch.} This is Jensen's Inequality (Theorem~5.2)
+applied directly to $\varphi=u$: concavity of $u$ gives
+$u(\EE[X])\geq\EE[u(X)]$ for every $X$, which is exactly the
+definition of risk aversion, with equality (risk neutrality) exactly
+when $u$ is affine. \hfill$\square$
+
+\begin{tcolorbox}[defbox,title={Definition 10.3 \enspace The Arrow--Pratt Coefficient}]
+For a twice-differentiable, increasing utility function $u$, the
+\emph{coefficient of absolute risk aversion} is
+\[
+  A(x)\;\defeq\;-\frac{u''(x)}{u'(x)} .
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 10.4 \enspace Risk Premium for a Small Risk}]
+For a lottery $X=\mu+\varepsilon$ with $\EE[\varepsilon]=0$ and small
+variance $\sigma^2=\Var(\varepsilon)$, the risk premium satisfies the
+second-order approximation
+\[
+  \pi(X)\;\approx\;\tfrac12\,A(\mu)\,\sigma^2 .
+\]
+\end{tcolorbox}
+
+\textit{Proof sketch.} Taylor-expand $u(X)$ around $\mu$ to second
+order and take expectations to approximate $\EE[u(X)]$; separately
+Taylor-expand $u(CE(X))$ around $\mu$ to first order. Equate the two
+(by definition of $CE(X)$) and solve for $\mu-CE(X)=\pi(X)$. The full
+expansion is in Appendix~B.4. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 10.5 \enspace Constant Absolute Risk Aversion}]
+Let $u(x)=-e^{-ax}$ (exponential utility). Then $u'(x)=ae^{-ax}$,
+$u''(x)=-a^2e^{-ax}$, so $A(x)=-\dfrac{-a^2e^{-ax}}{ae^{-ax}}=a$: a
+\emph{constant} independent of $x$, which is why this family is called
+CARA (constant absolute risk aversion). For a gamble
+$\varepsilon=\pm\$10$ with equal probability ($\sigma^2=100$) and
+$a=0.05$, Theorem~10.4 gives
+$\pi\approx\tfrac12(0.05)(100)=\$2.50$: this decision-maker would pay
+up to about \$2.50 to avoid the gamble entirely.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Curvature You Can Put a Price On}]
+$A(x)$ measures how sharply $u$ bends at $x$, relative to its own
+slope there --- dividing by $u'(x)$ is what makes $A(x)$ invariant to
+the affine rescaling freedom left over from Theorem~8.2 (multiplying
+$u$ by a positive constant leaves $A(x)$ unchanged). A larger $A(x)$
+means a more sharply curved utility function locally, which Theorem~10.4
+converts directly into dollars: the risk premium is exactly
+proportional to $A(x)$ for small risks. CARA utility is popular in
+models precisely because it says risk aversion doesn't change with
+wealth; its cousin, \emph{constant relative} risk aversion (CRRA,
+$A(x)\propto1/x$), instead says risk aversion falls proportionally as
+wealth rises --- a more empirically plausible assumption for most
+decision-makers. \emph{Takeaway: Arrow--Pratt turns ``how averse to
+risk am I'' from a vague feeling into a number with dollar-denominated
+consequences.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Risk Aversion Can Depend on Wealth}]
+Nothing requires $A(x)$ to be constant. \emph{Decreasing} absolute
+risk aversion (DARA, $A'(x)<0$) matches the common intuition that
+wealthier decision-makers are willing to risk more dollars (though not
+necessarily a larger \emph{fraction} of their wealth) on the same
+gamble. Whether a model should assume CARA, DARA, or CRRA is a
+substantive modeling choice, not a mathematical necessity.
+\end{tcolorbox}
+
+% ============================================================
+\section{Bayesian Decision Theory and the Expected Value of Perfect Information}
+\label{sec:evpi}
+% ============================================================
+
+Every decision so far has been made with whatever information was
+already on hand. Before acquiring more information, it is worth asking
+what that information could possibly be worth --- and Bayesian
+decision theory gives an exact, dollar-denominated answer, starting
+with the best case: information that perfectly resolves all
+uncertainty.
+
+\begin{tcolorbox}[defbox,title={Definition 11.1 \enspace Bayesian Decision Problem and the Bayes Action}]
+A \emph{Bayesian decision problem} consists of states of the world
+$\theta$ with prior $\pi(\theta)$, an action set, and a payoff (or
+utility) $u(a,\theta)$. The \emph{Bayes action} is the one maximizing
+expected payoff under the prior:
+\[
+  a^\star\;\defeq\;\argmax_a\ \EE_\theta[u(a,\theta)] .
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={Definition 11.2 \enspace Expected Value of Perfect Information (EVPI)}]
+\[
+  \text{EVPI}\;\defeq\;\EE_\theta\Big[\max_a u(a,\theta)\Big]\;-\;\max_a\ \EE_\theta[u(a,\theta)] .
+\]
+The first term is the expected payoff of an ``oracle'' policy that
+learns $\theta$ before choosing $a$; the second is the Bayes action's
+value under the prior alone.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 11.3 \enspace EVPI Is Always Non-Negative}]
+$\text{EVPI}\geq0$ for every Bayesian decision problem: perfect
+information can never reduce expected payoff.
+\end{tcolorbox}
+
+\textit{Proof sketch.} For any fixed action $\bar a$ and every
+$\theta$, $\max_a u(a,\theta)\geq u(\bar a,\theta)$ by definition of
+the maximum, so taking expectations over $\theta$ preserves the
+inequality: $\EE_\theta[\max_a u(a,\theta)]\geq\EE_\theta[u(\bar a,\theta)]$.
+Since this holds for \emph{every} $\bar a$, it holds in particular for
+the maximizing choice, giving
+$\EE_\theta[\max_a u(a,\theta)]\geq\max_{\bar a}\EE_\theta[u(\bar a,\theta)]$
+--- exactly EVPI$\,\geq0$. The full argument, including the connection
+to Jensen's Inequality, is in Appendix~B.3. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 11.4 \enspace Pricing an Oracle}]
+States: Good market ($\pi=0.6$), Bad market ($\pi=0.4$). Actions:
+Invest (payoff $100$ if Good, $-40$ if Bad) or Don't Invest (payoff
+$0$ always). The Bayes action under the prior:
+$\EE[\text{Invest}]=0.6(100)+0.4(-40)=44>0=\EE[\text{Don't}]$, so
+invest, value $44$. With perfect information: if told Good, invest
+(get $100$); if told Bad, don't invest (get $0$ rather than $-40$).
+Expected value with perfect information $=0.6(100)+0.4(0)=60$.
+\[
+  \text{EVPI}=60-44=16 .
+\]
+A rational decision-maker should pay up to \$16 for a perfectly
+reliable forecast of the market, and not a penny more.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Information Only Has Value When It Changes Your Mind}]
+EVPI is not about how \emph{interesting} the information is --- it is
+about how much it would change what you \emph{do}. If Invest were
+optimal in both states (say, payoffs $100$ and $10$ instead of $100$
+and $-40$), perfect information would never change the decision, and
+EVPI would be exactly $0$, no matter how uncertain $\theta$ still
+felt. This is the same ``interchange of $\max$ and $\EE$'' structure
+that drives Jensen's Inequality (\cref{sec:jensen}): $\max_a u(a,\theta)$
+is, as a function of the random $\theta$, always at least as
+``spread out and favorable'' as any single fixed action's payoff, and
+averaging preserves that advantage. \emph{Takeaway: EVPI is the
+maximum a rational decision-maker should ever pay for a perfect oracle
+--- the benchmark against which every real, imperfect information
+source is measured.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- The Upper Bound on What Follows}]
+Real information sources are never perfect oracles --- surveys,
+diagnostic tests, and pilot studies are noisy signals about $\theta$,
+not $\theta$ itself. Valuing them requires the extension of this
+chapter's machinery taken up next: the expected value of \emph{sample}
+information.
+\end{tcolorbox}
+
+% ============================================================
+\section{The Expected Value of Sample Information}
+\label{sec:evsi}
+% ============================================================
+
+Perfect information is a useful benchmark but rarely available. Most
+real information --- a market survey, a diagnostic test, a pilot
+experiment --- is an imperfect, probabilistic signal about $\theta$.
+Valuing it requires folding Bayesian updating directly into the
+decision-value calculation.
+
+\begin{tcolorbox}[defbox,title={Definition 12.1 \enspace Expected Value of Sample Information (EVSI)}]
+Let $Y$ be a signal with likelihood $p(y\mid\theta)$. By Bayes'
+Theorem (Lecture~1, Section~8), observing $Y=y$ updates the
+prior to a posterior $\pi(\theta\mid y)$, under which the optimal
+action is $a^\star(y)\defeq\argmax_a\EE_{\theta\mid y}[u(a,\theta)]$.
+Then
+\[
+  \text{EVSI}\;\defeq\;\EE_y\Big[\max_a\EE_{\theta\mid y}[u(a,\theta)]\Big]\;-\;\max_a\ \EE_\theta[u(a,\theta)] .
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 12.2 \enspace EVSI Is Sandwiched Between $0$ and EVPI}]
+For any signal $Y$, $0\leq\text{EVSI}(Y)\leq\text{EVPI}$.
+\end{tcolorbox}
+
+\textit{Proof sketch.} The lower bound follows by the identical
+interchange-of-max-and-expectation argument as Theorem~11.3, applied
+conditionally on $y$ and then averaged over $y$. The upper bound holds
+because any policy that reacts optimally to the noisy signal $Y$ can,
+at best, only approach what a decision-maker who observed $\theta$
+directly could achieve: formally, $Y$ is a \emph{garbling} of
+$\theta$ (a randomized function of it), so no decision rule based on
+$Y$ can outperform, in expectation, the perfect-information policy
+that conditions on $\theta$ itself. The full argument is in
+Appendix~B.3. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 12.3 \enspace Valuing an Imperfect Survey}]
+Continue Example~11.4's setup ($\pi(\text{Good})=0.6$). A survey
+returns Positive or Negative, with
+$\PP(\text{pos}\mid\text{Good})=0.8$, $\PP(\text{pos}\mid\text{Bad})=0.3$.
+Then $\PP(\text{pos})=0.8(0.6)+0.3(0.4)=0.60$ and
+$\PP(\text{neg})=0.40$. By Bayes' Theorem,
+$\PP(\text{Good}\mid\text{pos})=0.48/0.60=0.8$ and
+$\PP(\text{Good}\mid\text{neg})=0.12/0.40=0.3$.
+
+Given a positive signal: $\EE[\text{Invest}\mid\text{pos}]=0.8(100)+0.2(-40)=80-8=72$,
+versus $0$ for Don't --- invest, value $72$. Given a negative signal:
+$\EE[\text{Invest}\mid\text{neg}]=0.3(100)+0.7(-40)=30-28=2>0$, so
+still invest, value $2$.
+
+\[
+  \EE_y[\cdot]=0.60(72)+0.40(2)=43.2+0.8=44.0,
+  \qquad
+  \text{EVSI}=44.0-44=0.0 .
+\]
+This particular survey never flips the decision away from ``Invest''
+in either outcome, so despite being informative about $\theta$, it has
+\emph{zero} decision-relevant value here --- a stark illustration of
+the intuition box below, and a very different survey design (one whose
+negative signal is strong enough to flip the decision, as in
+Example~9.3) would be needed to produce EVSI $>0$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Only Decision-Relevant Information Counts}]
+EVSI inherits EVPI's central lesson and sharpens it: a signal is
+valuable only to the extent that it is likely to change what a
+rational decision-maker \emph{does}, not merely what they
+\emph{believe}. Example~12.3's survey is genuinely informative about
+$\theta$ --- it shifts belief from 60\% to 80\% or down to 30\% --- yet
+is worth exactly \$0 in this decision problem, because ``Invest''
+remains optimal under either posterior. Contrast this with
+Example~9.3's product test, whose negative signal was informative
+enough to flip the decision to ``don't launch,'' producing a strictly
+positive EVSI of \$4. \emph{Takeaway: buy information when its cost is
+below its EVSI, and never confuse ``interesting'' with
+``decision-relevant.''}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Preposterior Analysis}]
+Computing EVSI \emph{before} running an experiment --- averaging over
+every possible signal outcome, weighted by how likely each is under
+the prior --- is called \emph{preposterior analysis}. It is exactly
+the calculation a clinical trial designer or a product team performs
+when deciding whether a proposed experiment is worth its cost before
+running it, the decision-theoretic mirror of the frequentist
+sample-size calculations from Lecture~1's treatment of $A/B$ testing.
+\end{tcolorbox}
+
+% ============================================================
+\section{Opportunity Cost and Pareto Efficiency}
+\label{sec:tradeoffs}
+% ============================================================
+
+A choice's worth is not just what it delivers, but also what it gives
+up in the process --- and once more than one objective (or more than
+one stakeholder) is in play, ``better'' itself stops being a single
+number and needs a more careful definition.
+
+\begin{tcolorbox}[defbox,title={Definition 13.1 \enspace Opportunity Cost}]
+The \emph{opportunity cost} of choosing action $x$ from feasible set
+$\calC$ is the payoff of the best forgone alternative:
+$\text{OppCost}(x)\defeq\max_{x'\in\calC}f(x')-f(x)$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={Definition 13.2 \enspace Pareto Dominance and Efficiency}]
+With multiple objectives $f_1,\ldots,f_k$ (or multiple agents' payoffs),
+$x$ \emph{Pareto dominates} $y$ if $f_i(x)\geq f_i(y)$ for every $i$
+and $f_j(x)>f_j(y)$ for at least one $j$. A feasible $x$ is
+\emph{Pareto efficient} if no feasible $y$ Pareto dominates it.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 13.3 \enspace Opportunity Cost of the Optimum Is Zero}]
+In a single-objective problem $\max_x f(x)$ subject to $x\in\calC$
+with optimum $x^\star$, $\text{OppCost}(x^\star)=0$, and
+$\text{OppCost}(x)=f(x^\star)-f(x)\geq0$ for every $x\in\calC$.
+\end{tcolorbox}
+
+\textit{Proof sketch.} By definition, $\max_{x'\in\calC}f(x')=f(x^\star)$,
+so $\text{OppCost}(x)=f(x^\star)-f(x)$ directly; this is $0$ exactly
+when $x=x^\star$ and strictly positive otherwise, since $x^\star$ is
+optimal. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 13.4 \enspace Two Job Offers, Two Objectives}]
+Offer $A$: salary \$90k, 10 vacation days. Offer $B$: salary \$80k, 25
+vacation days. Offer $C$: salary \$75k, 10 vacation days. Comparing
+$C$ to $A$: $A$ has both higher salary and equal vacation, so $A$
+Pareto dominates $C$ --- $C$ is inefficient, with opportunity cost
+(in salary terms alone) of \$15k for no compensating benefit. Comparing
+$A$ to $B$: $A$ has more salary but less vacation, and $B$ has more
+vacation but less salary --- neither dominates the other, so both are
+Pareto efficient. Pareto efficiency alone cannot say whether $A$ or
+$B$ is the better choice; that requires a utility function trading off
+salary against vacation (\cref{sec:preferences,sec:vnm}).
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- The Weakest Possible Notion of ``No Free Lunches Left''}]
+Opportunity cost reframes ``how much did this choice cost me'' as
+``what is the best thing I gave up,'' which is why it is the right
+lens whenever a resource (time, capital, attention) can only be spent
+one way at a time. Pareto efficiency is deliberately weak: it rules
+out options that are simply worse on every dimension (like $C$ above)
+without ever claiming to identify a single best option among the
+survivors. This is a feature, not a limitation --- it is the minimal
+claim that survives without needing to specify how a decision-maker
+weighs objectives against each other. \emph{Takeaway: Pareto
+efficiency filters out the clearly dominated options; it never
+finishes the job of picking one.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- Selecting a Point on the Frontier}]
+Picking a single point among Pareto-efficient options requires
+additional structure: a weighted combination of the objectives, a
+budget constraint that rules some of them out, or --- most
+principled of all --- a vNM utility function (\cref{sec:vnm}) defined
+directly over the full outcome bundle, which collapses the
+multi-objective problem back into the single-objective form of
+\cref{sec:optimization}.
+\end{tcolorbox}
+
+% ============================================================
+\section{Robust Decision Making: Minimax and Minimax Regret}
+\label{sec:robust}
+% ============================================================
+
+Bayesian decision theory (\cref{sec:evpi}) requires a prior
+$\pi(\theta)$. Sometimes no credible prior exists at all --- deep,
+Knightian uncertainty about which states are even plausible, let alone
+how likely. Robust decision rules are built to give guarantees that do
+not depend on getting any probability right.
+
+\begin{tcolorbox}[defbox,title={Definition 14.1 \enspace Minimax and Minimax Regret}]
+The \emph{minimax} action maximizes the worst-case payoff:
+$a^\star_{\text{mm}}\defeq\argmax_a\min_\theta u(a,\theta)$. The
+\emph{regret} of action $a$ in state $\theta$ is
+$\text{regret}(a,\theta)\defeq\max_{a'}u(a',\theta)-u(a,\theta)$, and
+the \emph{minimax regret} action minimizes the worst-case regret:
+$a^\star_{\text{mmr}}\defeq\argmin_a\max_\theta\text{regret}(a,\theta)$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[propbox,title={Proposition 14.2 \enspace Minimax Can Ignore Almost Everything}]
+The minimax action depends only on each action's single worst outcome
+across states --- it can therefore recommend an action that is
+Bayes-optimal under \emph{no} plausible prior, and can be insensitive
+to arbitrarily large improvements in an action's payoff in every state
+except the worst one.
+\end{tcolorbox}
+
+\textit{Proof sketch.} By Definition~14.1, $a^\star_{\text{mm}}$ is
+determined entirely by $\min_\theta u(a,\theta)$ for each $a$;
+increasing $u(a,\theta)$ for any $\theta$ that is not currently the
+minimizer leaves $\min_\theta u(a,\theta)$, and hence the minimax
+ranking, completely unchanged. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 14.3 \enspace Minimax and Minimax Regret Can Disagree}]
+\[
+\begin{array}{c|ccc}
+ & \theta_1 & \theta_2 & \theta_3\\\hline
+\text{Action }A & 10 & 10 & 10\\
+\text{Action }B & 0 & 15 & 40
+\end{array}
+\]
+Minimax: $\min_\theta u(A,\theta)=10$; $\min_\theta u(B,\theta)=0$.
+Since $10>0$, minimax chooses $A$ --- despite $B$ paying far more in
+two of the three states. Minimax regret: per-state best payoffs are
+$10,15,40$; regrets for $A$ are $0,5,30$ (worst $=30$); regrets for
+$B$ are $10,0,0$ (worst $=10$). Since $10<30$, minimax regret chooses
+$B$ --- the two robust criteria disagree, and a Bayesian with almost
+any reasonable prior favoring $\theta_2$ or $\theta_3$ would agree
+with minimax regret, not minimax.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Planning for an Adversary versus Minimizing Hindsight Regret}]
+Minimax treats nature as an adversary actively trying to minimize your
+payoff, and optimizes accordingly --- appropriate when you truly face
+a hostile or worst-case-realizing process, but needlessly pessimistic
+otherwise, since it fixates on an action's worst outcome and ignores
+everything else about it (Proposition~14.2). Minimax regret is gentler:
+it asks ``how bad will I feel, in hindsight, compared to the best
+choice I could have made in whichever state occurs?'' --- which lets an
+action with one catastrophic-but-avoidable-in-hindsight outcome be
+penalized less harshly than minimax would penalize it, so long as
+other actions would have fared just as badly in that same state.
+\emph{Takeaway: minimax defends against the worst payoff; minimax
+regret defends against the worst missed opportunity.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- When to Reach for Robust Criteria}]
+Minimax and minimax regret are exactly the tools to reach for when
+\cref{sec:evpi,sec:evsi}'s machinery cannot be trusted --- when no
+prior $\pi(\theta)$ is credible enough to compute an EVPI or a Bayes
+action. They trade the sharper, prior-dependent guarantees of Bayesian
+decision theory for guarantees that hold no matter which state turns
+out to be true.
+\end{tcolorbox}
+
+% ============================================================
+\section{Sensitivity Analysis: One-Way, Multi-Way, Threshold, and Tornado Diagrams}
+\label{sec:sensitivity}
+% ============================================================
+
+Every recommendation produced by the machinery of this lecture rests
+on numbers that were, themselves, estimates --- a probability, a
+payoff, a discount rate. Before trusting a recommendation, a
+disciplined decision-maker checks how much of it survives if those
+numbers turn out to be somewhat wrong.
+
+\begin{tcolorbox}[defbox,title={Definition 15.1 \enspace One-Way, Multi-Way, and Threshold Analysis}]
+\emph{One-way sensitivity analysis} varies a single input parameter
+over a plausible range, holding all others fixed, and traces how the
+optimal decision (and its value) responds. \emph{Multi-way sensitivity
+analysis} varies several parameters simultaneously (e.g., over a grid
+or jointly). A \emph{threshold value} is the parameter value at which
+the optimal decision switches from one action to another.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 15.2 \enspace Threshold of a Linear Crossing}]
+If two actions' expected payoffs $EV_A(p)$ and $EV_B(p)$ are each
+affine in a single parameter $p$ with different slopes, there is a
+unique threshold $p^\star$ solving $EV_A(p^\star)=EV_B(p^\star)$, and
+the optimal action switches exactly once as $p$ crosses $p^\star$.
+\end{tcolorbox}
+
+\textit{Proof sketch.} $EV_A(p)-EV_B(p)$ is itself affine in $p$ with
+a nonzero slope (since the two slopes differ), so it has exactly one
+root $p^\star$; being affine, it is strictly monotonic, so it changes
+sign exactly once, at $p^\star$, which is exactly where the ranking of
+the two actions flips. \hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 15.3 \enspace Finding a Launch Threshold}]
+A product launch succeeds with probability $p$, earning $\$300$k, or
+fails with probability $1-p$, losing $\$200$k; not launching earns
+$\$0$. Then $EV_{\text{launch}}(p)=300p-200(1-p)=500p-200$ and
+$EV_{\text{no-launch}}(p)=0$. Setting them equal:
+$500p^\star-200=0\Rightarrow p^\star=0.40$. By Theorem~15.2, the
+recommendation is: launch whenever your believed probability of
+success exceeds $40\%$, and don't launch otherwise --- a single
+number that replaces re-running the whole analysis for every possible
+belief about $p$.
+\end{tcolorbox}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node[font=\small\bfseries,color=navy] at (4,5.5) {Tornado Diagram --- Impact on Expected Value};
+\draw[dashed,navy] (4,0.4) -- (4,5.0);
+\draw[fill=gold!75,draw=navy] (1,3.7) rectangle (7,4.3);
+\node[anchor=east,font=\small] at (-0.5,4.0) {Success probability $p$};
+\draw[fill=gold!55,draw=navy] (2,2.7) rectangle (6,3.3);
+\node[anchor=east,font=\small] at (-0.5,3.0) {Revenue per unit};
+\draw[fill=gold!35,draw=navy] (3,1.7) rectangle (5.5,2.3);
+\node[anchor=east,font=\small] at (-0.5,2.0) {Fixed cost};
+\draw[fill=gold!20,draw=navy] (3.5,0.7) rectangle (4.8,1.3);
+\node[anchor=east,font=\small] at (-0.5,1.0) {Discount rate};
+\draw[->] (-0.3,0.35) -- (8.6,0.35);
+\node[font=\small,below] at (8.6,0.35) {value};
+\node[font=\small] at (0,0.0) {60};
+\node[font=\small] at (4,0.0) {100};
+\node[font=\small] at (8,0.0) {140};
+\end{tikzpicture}
+\end{center}
+
+\begin{tcolorbox}[intbox,title={Intuition --- Tornado Diagrams Rank What Actually Matters}]
+A tornado diagram is one-way sensitivity analysis, repeated for every
+uncertain input, with each input's resulting swing in the objective
+drawn as a horizontal bar and the bars stacked widest-on-top --- the
+characteristic tapering shape that gives the diagram its name. The
+figure above shows the pattern: \emph{success probability} swings the
+expected value the most, so it deserves the most scrutiny (better
+data, a dedicated sub-model, a wider sensitivity range), while
+\emph{discount rate} barely moves the outcome and can safely be
+treated as roughly known. \emph{Takeaway: a tornado diagram tells you
+where to spend your next hour of analysis, and where not to bother.}
+\end{tcolorbox}
+
+\begin{tcolorbox}[rembox,title={Remark --- A Cheap First Pass, Not the Final Word}]
+One-way and multi-way sensitivity analysis vary a handful of inputs by
+hand-picked amounts; they do not account for how likely each swing
+actually is, nor for correlations between inputs. A fuller treatment
+--- \emph{probabilistic sensitivity analysis}, typically via Monte
+Carlo simulation over each parameter's full distribution simultaneously
+--- is the more complete but computationally heavier companion,
+reserved for recommendations important enough to warrant it.
+\end{tcolorbox}
+
+\newpage
+% ============================================================
+\section*{Appendix A --- Mathematical Prerequisites}
+\addcontentsline{toc}{section}{Appendix A --- Mathematical Prerequisites}
+\label{sec:appA}
+% ============================================================
+
+\begin{tcolorbox}[thmbox,title={A.1 \enspace Second-Derivative Test for Convexity}]
+A twice-differentiable $\varphi:\RR\to\RR$ is convex on an interval
+iff $\varphi''\geq0$ throughout it, and concave iff $\varphi''\leq0$.
+\emph{Proof sketch:} $\varphi''\geq0$ means $\varphi'$ is
+non-decreasing, which by the Mean Value Theorem forces the secant
+slope between any two points to lie between the endpoint tangent
+slopes --- exactly the chord-above-graph condition defining convexity.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={A.2 \enspace Weierstrass Extreme Value Theorem (Restated)}]
+A continuous function on a compact set attains both a maximum and a
+minimum. \emph{Proof sketch:} continuity maps compact sets to compact
+sets (closed and bounded), and a closed bounded subset of $\RR$
+contains its own supremum and infimum.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={A.3 \enspace Taylor's Theorem with Remainder}]
+For $\varphi$ twice differentiable near $x_0$,
+$\varphi(x)=\varphi(x_0)+\varphi'(x_0)(x-x_0)+\tfrac12\varphi''(\xi)(x-x_0)^2$
+for some $\xi$ between $x_0$ and $x$. \emph{Proof sketch:} apply
+Rolle's Theorem to the remainder function
+$R(x)=\varphi(x)-\varphi(x_0)-\varphi'(x_0)(x-x_0)-c(x-x_0)^2$ with
+$c$ chosen so $R(x)=0$, then differentiate twice.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={A.4 \enspace Interchange of Maximum and Expectation}]
+For any function $u(a,\theta)$ and any fixed action $\bar a$,
+$\EE_\theta[\max_a u(a,\theta)]\geq\EE_\theta[u(\bar a,\theta)]$.
+\emph{Proof sketch:} $\max_a u(a,\theta)\geq u(\bar a,\theta)$
+pointwise in $\theta$ by definition of the maximum; expectation
+preserves pointwise inequalities.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={A.5 \enspace Bayes' Theorem (Restated from Lecture 1)}]
+$\PP(\theta\mid y)=\PP(y\mid\theta)\PP(\theta)/\PP(y)$, with
+$\PP(y)=\sum_\theta\PP(y\mid\theta)\PP(\theta)$. \emph{Proof sketch:}
+both sides of the defining identity equal $\PP(\theta\cap y)$; see
+Lecture~1, Theorem~8.2, for the full derivation.
+\end{tcolorbox}
+
+\newpage
+% ============================================================
+\section*{Appendix B --- Full Proofs of Main Theorems}
+\addcontentsline{toc}{section}{Appendix B --- Full Proofs of Main Theorems}
+\label{sec:appB}
+% ============================================================
+
+\begin{tcolorbox}[propbox,title={B.1 \enspace Full Proof --- Jensen's Inequality (Theorem 5.2)}]
+Let $\varphi$ be convex and differentiable, and let $\mu=\EE[X]$.
+Convexity implies $\varphi$ lies above every tangent line to its
+graph: for the tangent at $x=\mu$,
+\[
+  \varphi(x)\;\geq\;\varphi(\mu)+\varphi'(\mu)(x-\mu)\qquad\text{for all }x .
+\]
+(This inequality itself follows from Definition~5.1: for $x>\mu$, the
+chord from $\mu$ to $x$ lies above the tangent at $\mu$ by
+convexity of $\varphi$ restricted to $[\mu,x]$, and letting the chord's
+far endpoint approach $\mu$ recovers the tangent bound; the case
+$x<\mu$ is symmetric.) Substituting $x=X$ (a random variable) and
+taking expectations of both sides, using linearity of expectation:
+\[
+  \EE[\varphi(X)]\;\geq\;\EE\big[\varphi(\mu)+\varphi'(\mu)(X-\mu)\big]
+  =\varphi(\mu)+\varphi'(\mu)\big(\EE[X]-\mu\big)=\varphi(\mu),
+\]
+since $\EE[X]-\mu=0$ by definition of $\mu$. This is exactly
+$\EE[\varphi(X)]\geq\varphi(\EE[X])$. Equality requires the tangent-line
+inequality to hold with equality at every $x$ in the support of $X$,
+which (since $\varphi$ is convex, not affine, wherever it curves)
+forces either $\varphi$ to be affine there or $X$ to place no
+probability mass anywhere the tangent bound is strict --- i.e., $X$
+constant almost surely. For non-differentiable convex $\varphi$, the
+identical argument goes through using any subgradient of $\varphi$ at
+$\mu$ in place of $\varphi'(\mu)$. \hfill$\square$
+\end{tcolorbox}
+
+\begin{tcolorbox}[propbox,title={B.2 \enspace Full Proof --- The Expected Utility Theorem (Theorem 8.2)}]
+Fix a best outcome $\bar x$ and worst outcome $\underline x$ (which
+exist by completeness and transitivity applied to the finite or
+compact outcome set). For any outcome $x$, continuity guarantees a
+unique $u(x)\in[0,1]$ such that
+$x\sim u(x)\,\bar x+(1-u(x))\,\underline x$ --- the decision-maker is
+indifferent between $x$ for certain and a coin flip calibrated at
+$u(x)$ between the best and worst outcomes. This $u(x)$ is well
+defined (existence and uniqueness both following from continuity plus
+the monotonicity in $p$ of $p\,\bar x+(1-p)\,\underline x$, which
+itself follows from independence applied to comparisons against
+$\bar x$ and $\underline x$).
+
+To show $u$ represents $\succsim$ via expected value on arbitrary
+lotteries, apply independence repeatedly: for a lottery
+$L=\sum_ip_ix_i$, replace each outcome $x_i$ by its calibration lottery
+$u(x_i)\bar x+(1-u(x_i))\underline x$ one at a time; independence
+guarantees each replacement does not change the decision-maker's
+ranking relative to any fixed comparison lottery, since it replaces
+$x_i$ with something the decision-maker is indifferent to. After all
+replacements, $L$ is ranked identically to the compound lottery
+$\big(\sum_ip_iu(x_i)\big)\bar x+\big(1-\sum_ip_iu(x_i)\big)\underline x$,
+which by the same monotonicity used above is ranked purely by the
+scalar $\sum_ip_iu(x_i)=\EE_L[u(x)]$. Hence $L\succsim M$ iff
+$\EE_L[u(x)]\geq\EE_M[u(x)]$, as claimed. Uniqueness up to positive
+affine transformation follows because the construction depended only
+on the arbitrary choice of calibration endpoints $u(\underline x)=0$,
+$u(\bar x)=1$; any other choice of endpoints rescales $u$ affinely
+without changing the ranking it induces. \hfill$\square$
+\end{tcolorbox}
+
+\begin{tcolorbox}[propbox,title={B.3 \enspace Full Proof --- EVPI $\geq0$ and EVSI $\leq$ EVPI (Theorems 11.3, 12.2)}]
+\emph{EVPI $\geq0$:} for every $\theta$ and every fixed $\bar a$,
+$\max_au(a,\theta)\geq u(\bar a,\theta)$ by definition of the maximum.
+Taking $\EE_\theta[\cdot]$ of both sides preserves the inequality
+(expectation is monotone), giving
+$\EE_\theta[\max_au(a,\theta)]\geq\EE_\theta[u(\bar a,\theta)]$ for
+every $\bar a$; taking the supremum of the right-hand side over
+$\bar a$ preserves the inequality one more time, giving
+$\EE_\theta[\max_au(a,\theta)]\geq\max_{\bar a}\EE_\theta[u(\bar a,\theta)]$,
+which is exactly $\text{EVPI}\geq0$. The identical argument, applied
+conditionally on $Y=y$ and then averaged over $y$, gives
+$\text{EVSI}\geq0$.
+
+\emph{EVSI $\leq$ EVPI:} write $V^\star_{\text{sample}}\defeq\EE_y[\max_a\EE_{\theta|y}[u(a,\theta)]]$
+and $V^\star_{\text{perfect}}\defeq\EE_\theta[\max_au(a,\theta)]$. For
+any signal-contingent policy $a(y)$,
+$\EE_{\theta|y}[u(a(y),\theta)]\leq\max_au(a,\theta)$ is \emph{not}
+generally true pointwise in $\theta$ (the policy $a(y)$ is fixed once
+$y$ is observed, before $\theta$ is known), so the comparison must be
+made in expectation: for any policy $a(y)$,
+\[
+  \EE_y\EE_{\theta|y}[u(a(y),\theta)]
+  =\EE_\theta\EE_{y|\theta}[u(a(y),\theta)]
+  \leq\EE_\theta\Big[\max_au(a,\theta)\Big]=V^\star_{\text{perfect}},
+\]
+where the middle equality swaps the order of averaging over the joint
+distribution of $(\theta,y)$, and the inequality holds because, for
+each fixed $\theta$, averaging $u(a(y),\theta)$ over $y\mid\theta$ can
+never exceed the single best value $\max_au(a,\theta)$ available at
+that $\theta$. Taking $a(y)=a^\star(y)$ (the EVSI-optimal
+signal-contingent policy) on the left gives
+$V^\star_{\text{sample}}\leq V^\star_{\text{perfect}}$, and subtracting
+the common term $\max_a\EE_\theta[u(a,\theta)]$ from both sides gives
+$\text{EVSI}\leq\text{EVPI}$. \hfill$\square$
+\end{tcolorbox}
+
+\begin{tcolorbox}[propbox,title={B.4 \enspace Full Proof --- Risk Premium for a Small Risk (Theorem 10.4)}]
+Let $X=\mu+\varepsilon$ with $\EE[\varepsilon]=0$,
+$\Var(\varepsilon)=\sigma^2$. By Taylor's Theorem (A.3), expand $u(X)$
+around $\mu$ to second order:
+\[
+  u(X)\approx u(\mu)+u'(\mu)\varepsilon+\tfrac12u''(\mu)\varepsilon^2 .
+\]
+Taking expectations, using $\EE[\varepsilon]=0$ and
+$\EE[\varepsilon^2]=\sigma^2$:
+\[
+  \EE[u(X)]\approx u(\mu)+\tfrac12u''(\mu)\sigma^2 .
+\]
+Separately, expand $u(CE(X))$ around $\mu$ to first order:
+\[
+  u(CE(X))\approx u(\mu)+u'(\mu)\big(CE(X)-\mu\big).
+\]
+By the definition of the certainty equivalent (Definition~10.1),
+$u(CE(X))=\EE[u(X)]$; equating the two expansions,
+\[
+  u(\mu)+u'(\mu)\big(CE(X)-\mu\big)\approx u(\mu)+\tfrac12u''(\mu)\sigma^2
+  \;\Longrightarrow\;
+  CE(X)-\mu\approx\frac{u''(\mu)}{2u'(\mu)}\sigma^2 .
+\]
+Since $\pi(X)=\mu-CE(X)$ (Definition~10.1) and
+$A(\mu)=-u''(\mu)/u'(\mu)$ (Definition~10.3),
+\[
+  \pi(X)\approx-\frac{u''(\mu)}{2u'(\mu)}\sigma^2=\tfrac12A(\mu)\sigma^2 ,
+\]
+as claimed. \hfill$\square$
+\end{tcolorbox}
+
+\newpage
+% ============================================================
+\section*{Appendix C --- Glossary}
+\addcontentsline{toc}{section}{Appendix C --- Glossary}
+\label{sec:appC}
+% ============================================================
+
+\small
+\begin{longtable}{@{}>{\bfseries}p{4.3cm}p{9.5cm}@{}}
+\toprule
+\textbf{Term} & \textbf{Definition} \\
+\midrule
+\endhead
+Expected value $\EE[X]$ & The probability-weighted average of a random variable. \\
+Variance $\Var(X)$ / standard deviation $\sigma$ & The expected squared deviation from the mean, and its square root, measuring spread. \\
+Cumulative distribution function (CDF) & $F_X(x)=\PP(X\leq x)$; fully determines the distribution of $X$. \\
+Quantile / median & The value $q_p$ at which the CDF reaches height $p$; the median is $q_{0.5}$. \\
+Five-number summary / box plot & Min, $Q_1$, median, $Q_3$, max, and the corresponding whisker-and-box visualization. \\
+Interquartile range (IQR) & $Q_3-Q_1$; the width of the box in a box plot. \\
+Convex / concave function & A function whose graph lies below (convex) or above (concave) every chord. \\
+Jensen's Inequality & $\varphi(\EE[X])\leq\EE[\varphi(X)]$ for convex $\varphi$, reversed for concave $\varphi$. \\
+Decision variables & The quantities a decision-maker directly controls. \\
+Objective function & The function being maximized or minimized over the decision variables. \\
+Constraint / feasible set & A restriction on valid decisions; the set of all decisions satisfying every constraint. \\
+Optimization problem & The formal structure $\max_x f(x)$ subject to $x\in\calC$. \\
+Preference relation & A binary relation ranking outcomes; \emph{rational} if complete and transitive. \\
+Ordinal utility function & A numerical ranking of outcomes, unique up to any strictly increasing transform. \\
+Lottery & A probability distribution over outcomes. \\
+von Neumann--Morgenstern (vNM) axioms & Completeness, transitivity, continuity, and independence over lotteries. \\
+Expected utility & $\sum_ip_iu(x_i)$; the vNM-representable ranking criterion over lotteries. \\
+Decision tree & A diagram of decision nodes, chance nodes, and terminal payoffs, solved by backward induction. \\
+Backward induction & Solving a decision tree from the leaves toward the root: average at chance nodes, maximize at decision nodes. \\
+Risk aversion / neutrality / seeking & $u(\EE[X])$ greater than, equal to, or less than $\EE[u(X)]$, respectively. \\
+Certainty equivalent / risk premium & The sure amount as valuable as a lottery, and the gap between the lottery's mean and that amount. \\
+Arrow--Pratt coefficient $A(x)$ & $-u''(x)/u'(x)$; a local measure of the strength of risk aversion. \\
+Bayesian decision problem / Bayes action & States with a prior, an action set, and a payoff; the action maximizing expected payoff under the prior. \\
+Expected value of perfect information (EVPI) & The expected gain from knowing the true state before deciding, relative to the Bayes action. \\
+Expected value of sample information (EVSI) & The expected gain from an imperfect signal, computed via Bayesian updating. \\
+Opportunity cost & The payoff of the best forgone alternative, minus the payoff actually received. \\
+Pareto dominance / efficiency & Weakly better on every objective and strictly better on one; efficient if undominated. \\
+Minimax & The action maximizing the worst-case payoff across states. \\
+Minimax regret & The action minimizing the worst-case gap to the best-in-hindsight payoff. \\
+One-way / multi-way sensitivity analysis & Varying one, or several, uncertain inputs to trace their effect on the optimal decision. \\
+Threshold value & The input value at which the optimal decision switches from one action to another. \\
+Tornado diagram & A stacked bar chart of one-way sensitivity results, sorted by impact, widest bar on top. \\
+\bottomrule
+\end{longtable}
+
+\newpage
+% ============================================================
+\section*{Further Reading}
+\addcontentsline{toc}{section}{Further Reading}
+% ============================================================
+
+\subsection*{Introductory}
+\begin{itemize}
+\item R.~T.~Clemen and T.~Reilly, \emph{Making Hard Decisions with DecisionTools}, 3rd ed., Cengage Learning, 2013. A practical, example-driven treatment of decision trees, sensitivity analysis, and value of information.
+\item H.~R.~Varian, \emph{Intermediate Microeconomics: A Modern Approach}, 9th ed., W.~W.~Norton, 2014. Standard reference for the preference and utility material of Section 7.
+\item S.~Boyd and L.~Vandenberghe, \emph{Convex Optimization}, Cambridge University Press, 2004. The introductory chapters cover the optimization framing of Section 6 and the convexity facts of Section 5.
+\item R.~D.~Luce and H.~Raiffa, \emph{Games and Decisions: Introduction and Critical Survey}, Wiley, 1957. A classic, accessible introduction to utility theory and decision-making under uncertainty.
+\end{itemize}
+
+\subsection*{Intermediate}
+\begin{itemize}
+\item A.~Mas-Colell, M.~D.~Whinston, and J.~R.~Green, \emph{Microeconomic Theory}, Oxford University Press, 1995. The canonical graduate reference for the vNM axioms and expected utility theory of Section 8.
+\item H.~Raiffa, \emph{Decision Analysis: Introductory Lectures on Choices under Uncertainty}, Addison-Wesley, 1968. The foundational text on decision trees and the value of information (Sections 9, 11, 12).
+\item J.~W.~Pratt, ``Risk Aversion in the Small and in the Large,'' \emph{Econometrica}, 32(1/2), 1964. The original paper introducing the Arrow--Pratt measure of Section 10.
+\item R.~L.~Winkler, \emph{An Introduction to Bayesian Inference and Decision}, 2nd ed., Probabilistic Publishing, 2003. A thorough treatment of Bayesian decision theory.
+\end{itemize}
+
+\subsection*{Advanced}
+\begin{itemize}
+\item L.~J.~Savage, \emph{The Foundations of Statistics}, 2nd rev.\ ed., Dover, 1972. The foundational text on subjective probability and Bayesian decision theory.
+\item D.~Kahneman and A.~Tversky, ``Prospect Theory: An Analysis of Decision under Risk,'' \emph{Econometrica}, 47(2), 1979. The classic empirical departure from expected utility theory referenced in Section 8's remark on the Allais Paradox.
+\item J.~O.~Berger, \emph{Statistical Decision Theory and Bayesian Analysis}, 2nd ed., Springer, 1985. A rigorous treatment of EVPI, EVSI, and minimax decision theory.
+\item A.~Wald, \emph{Statistical Decision Functions}, Wiley, 1950. The origin of minimax decision theory, referenced in Section 14.
+\end{itemize}
+
+\end{document}

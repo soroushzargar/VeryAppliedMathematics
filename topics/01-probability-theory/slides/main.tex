@@ -1,0 +1,1121 @@
+% ============================================================
+%  Lecture 1 --- Probability and Statistics
+%  Slide Deck (Theory & Intuition Beamer style)
+%  Condensed from reference/main.tex
+% ============================================================
+
+\documentclass[11pt,aspectratio=169]{beamer}
+
+% ── FONTS ────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.95]{helvet}
+\usefonttheme{serif}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+
+% ── COLOR PALETTE ────────────────────────────────────────────
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{15,40,80}
+\definecolor{gold}{RGB}{180,140,50}
+\definecolor{slate}{RGB}{70,90,110}
+\definecolor{pine}{RGB}{30,90,60}
+\definecolor{wine}{RGB}{120,30,50}
+\definecolor{plum}{RGB}{80,40,100}
+\definecolor{navytint}{RGB}{240,243,250}
+\definecolor{goldtint}{RGB}{252,249,238}
+\definecolor{pinetint}{RGB}{240,250,244}
+\definecolor{winetint}{RGB}{252,240,242}
+\definecolor{plumtint}{RGB}{246,240,252}
+\definecolor{slatetint}{RGB}{242,245,248}
+
+% ── BEAMER THEME ─────────────────────────────────────────────
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{alerted text}{fg=wine}
+\setbeamercolor{example text}{fg=pine}
+\setbeamercolor{title}{fg=navy}
+\setbeamercolor{subtitle}{fg=slate}
+\setbeamercolor{author}{fg=slate}
+\setbeamercolor{institute}{fg=slate}
+\setbeamercolor{date}{fg=slate}
+\setbeamercolor{frametitle}{fg=navy,bg=white}
+\setbeamercolor{section in toc}{fg=navy}
+\setbeamercolor{subsection in toc}{fg=slate}
+\setbeamercolor{footline}{fg=slate,bg=white}
+\setbeamercolor{page number in head/foot}{fg=slate}
+\setbeamercolor{itemize item}{fg=gold}
+\setbeamercolor{itemize subitem}{fg=slate}
+\setbeamercolor{itemize subsubitem}{fg=slate}
+\setbeamertemplate{itemize item}{\textbullet}
+\setbeamertemplate{itemize subitem}{--}
+
+\setbeamercolor{block title}{fg=navy,bg=navytint}
+\setbeamercolor{block body}{fg=black,bg=navytint}
+\setbeamercolor{block title example}{fg=pine,bg=pinetint}
+\setbeamercolor{block body example}{fg=black,bg=pinetint}
+\setbeamercolor{block title alerted}{fg=wine,bg=winetint}
+\setbeamercolor{block body alerted}{fg=black,bg=winetint}
+\setbeamertemplate{blocks}[rounded][shadow=false]
+
+% ── FRAME TITLE ──────────────────────────────────────────────
+\setbeamerfont{frametitle}{series=\bfseries,size=\large}
+\setbeamertemplate{frametitle}{
+  \vspace{2pt}
+  \insertframetitle\\[-4pt]
+  {\color{gold}\rule{\linewidth}{1.2pt}}
+}
+
+% ── FOOTLINE ─────────────────────────────────────────────────
+\setbeamertemplate{footline}{
+  \leavevmode
+  \hbox{%
+    \begin{beamercolorbox}[wd=.38\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=8mm]{footline}
+      \usebeamerfont{footline}\scriptsize\itshape\insertshorttitle
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.44\paperwidth,ht=2.6ex,dp=1.2ex,center]{footline}
+      \usebeamerfont{footline}\scriptsize\insertsectionhead
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.18\paperwidth,ht=2.6ex,dp=1.2ex,right,rightskip=8mm]{footline}
+      \usebeamerfont{footline}\scriptsize\insertframenumber/\inserttotalframenumber
+    \end{beamercolorbox}%
+  }%
+  \color{gold!70}\hrule height 0.4pt
+}
+
+% ── TITLE PAGE ───────────────────────────────────────────────
+\setbeamertemplate{title page}{
+  \vfill
+  {\color{gold}\rule{\linewidth}{1.2pt}}\\[14pt]
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\\[4pt]
+  {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\itshape\insertsubtitle}\\[18pt]
+  {\color{gold}\rule{\linewidth}{1.2pt}}\\[18pt]
+  {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor}\\[4pt]
+  {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute}\\[10pt]
+  {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate}
+  \vfill
+}
+
+% ── SECTION DIVIDER ──────────────────────────────────────────
+\AtBeginSection[]{
+  \begin{frame}[plain,noframenumbering]
+    \begin{columns}[c]
+      \column{0.06\textwidth}
+        \color{gold}\rule{3pt}{2.2cm}
+      \column{0.9\textwidth}
+        {\usebeamerfont{title}\color{navy}\bfseries\LARGE
+         \thesection\quad\insertsectionhead}
+    \end{columns}
+  \end{frame}
+}
+
+% ── SIX-BOX TAXONOMY ──────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbset{
+  slidebox/.style={
+    enhanced, sharp corners, boxrule=0pt, leftrule=3pt,
+    left=8pt, right=6pt, top=5pt, bottom=5pt,
+    fonttitle=\bfseries\normalsize, coltitle=black,
+    attach boxed title to top left={yshift=-2pt, xshift=6pt},
+    boxed title style={sharp corners, colback=white,
+                        boxrule=0pt, left=2pt, right=2pt},
+  },
+  defbox/.style={slidebox, colback=navytint,  colframe=navy},
+  thmbox/.style={slidebox, colback=pinetint,  colframe=pine},
+  propbox/.style={slidebox,colback=winetint,  colframe=wine},
+  exbox/.style={ slidebox, colback=goldtint,  colframe=gold},
+  intbox/.style={slidebox, colback=plumtint,  colframe=plum},
+  rembox/.style={slidebox, colback=slatetint, colframe=slate},
+}
+
+% ── MATH MACROS ──────────────────────────────────────────────
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\defeq}{\coloneqq}
+\newcommand{\iid}{\text{i.i.d.}}
+\newcommand{\ind}{\perp\!\!\!\perp}
+
+\title[Probability \& Statistics]{Lecture 1 --- Probability and Statistics}
+\subtitle{Lecture Slides}
+\author{}
+\institute{}
+\date{\today}
+
+% ============================================================
+\begin{document}
+
+\begin{frame}[plain,noframenumbering]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Outline}
+  \tableofcontents
+\end{frame}
+
+% ============================================================
+\section{Probability as a Measure of Uncertainty}
+% ============================================================
+
+\begin{frame}{Why Probability Needs Axioms}
+  \textit{``Probability theory is nothing but common sense reduced to calculation.''} --- Laplace
+  \begin{itemize}
+    \item ``There is a 30\% chance of rain'' is a claim that must mean something precise, and combine consistently with other claims.
+    \item Probability theory supplies the rules that make numbers about uncertainty behave the way reasoning needs them to.
+    \item Goal: assign numbers to uncertain events in a mathematically consistent way.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Probability Space}
+  \begin{tcolorbox}[defbox,title={Definition 1.1 \enspace Probability Space}]
+  A \emph{probability space} is a triple $(\Omega,\calF,\PP)$:
+  \begin{itemize}
+    \item $\Omega$: the \emph{sample space} of all possible outcomes.
+    \item $\calF$: a $\sigma$-algebra of subsets of $\Omega$ called \emph{events}.
+    \item $\PP:\calF\to[0,1]$: a \emph{probability measure} satisfying
+    \begin{enumerate}
+      \item[(K1)] $\PP(A)\geq0$ for every $A\in\calF$.
+      \item[(K2)] $\PP(\Omega)=1$.
+      \item[(K3)] Countable additivity for pairwise disjoint events.
+    \end{enumerate}
+  \end{itemize}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Basic Consequences of the Axioms}
+  \begin{tcolorbox}[thmbox,title={Theorem 1.2 \enspace Basic Consequences}]
+  For any probability space and events $A,B\in\calF$:
+  \begin{enumerate}
+    \item $\PP(\emptyset)=0$.
+    \item Monotonicity: $A\subseteq B\Rightarrow\PP(A)\leq\PP(B)$.
+    \item Complement rule: $\PP(A^c)=1-\PP(A)$.
+    \item Inclusion--exclusion: $\PP(A\cup B)=\PP(A)+\PP(B)-\PP(A\cap B)$.
+  \end{enumerate}
+  \end{tcolorbox}
+  \textit{Proof idea:} all four follow directly from (K2) and (K3) applied to disjoint decompositions of the relevant sets.
+\end{frame}
+
+\begin{frame}{A Loaded Die}
+  \begin{tcolorbox}[exbox,title={Example 1.3 \enspace A Loaded Die}]
+  $\Omega=\{1,\ldots,6\}$, $\PP(\{6\})=0.30$, other faces equally likely
+  $\Rightarrow \PP(\{i\})=0.14$ for $i=1,\ldots,5$.
+  For $A=\{\text{even}\}=\{2,4,6\}$:
+  \[
+    \PP(A)=0.14+0.14+0.30=0.58 .
+  \]
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Probability as Area}
+  \begin{tcolorbox}[intbox,title={Intuition --- Probability as Area}]
+  Picture $\Omega$ as a shape of total area 1, and each event $A$ as a region inside it. $\PP(A)$ is the fraction of area $A$ covers.
+  \begin{itemize}
+    \item Areas cannot be negative (K1); the whole shape has area 1 (K2).
+    \item Non-overlapping regions add their areas (K3).
+    \item Inclusion--exclusion corrects for double-counting an overlap.
+  \end{itemize}
+  \emph{Takeaway: probability is a budget of size 1, distributed over possibilities.}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{The Frequentist Interpretation and the Law of Large Numbers}
+% ============================================================
+
+\begin{frame}{From Abstract Probability to Observed Frequency}
+  \begin{itemize}
+    \item ``The probability of heads is 0.5'' is uncontroversial as a number --- but what does it mean operationally?
+    \item You cannot observe a probability directly, only outcomes.
+    \item The frequentist view ties $\PP(A)$ to the fraction of times $A$ occurs over many repetitions.
+    \item For this to be coherent, that fraction must actually settle down near $\PP(A)$ --- this is a theorem, not an assumption.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Relative Frequency Estimator}
+  \begin{tcolorbox}[defbox,title={Definition 2.1 \enspace Relative Frequency Estimator}]
+  Let $X_1,\ldots,X_n$ be $\iid$ with $\EE[X_i]=\mu$, $\Var(X_i)=\sigma^2<\infty$. The \emph{sample mean}
+  \[
+    \bar X_n \defeq \frac{1}{n}\sum_{i=1}^n X_i
+  \]
+  is the relative frequency when each $X_i=\mathbf{1}[A\text{ on trial }i]$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Weak Law of Large Numbers}
+  \begin{tcolorbox}[thmbox,title={Theorem 2.2 \enspace Weak Law of Large Numbers}]
+  Under the conditions of Definition 2.1, for every $\varepsilon>0$,
+  \[
+    \PP\big(|\bar X_n-\mu|\geq\varepsilon\big)\;\longrightarrow\;0
+    \quad\text{as } n\to\infty .
+  \]
+  Equivalently, $\bar X_n\to\mu$ \emph{in probability}.
+  \end{tcolorbox}
+  \textit{Proof idea:} Chebyshev's inequality applied to $\bar X_n$ (variance $\sigma^2/n$) bounds the deviation probability by $\sigma^2/(n\varepsilon^2)\to0$.
+\end{frame}
+
+\begin{frame}{Coin Flips Converging}
+  \begin{tcolorbox}[exbox,title={Example 2.3 \enspace Coin Flips Converging}]
+  Fair coin ($\mu=0.5$), running fraction of heads $\bar X_n$:
+  \[
+  \begin{array}{c|cccc}
+  n & 10 & 100 & 10{,}000 & 1{,}000{,}000\\\hline
+  \text{typical }|\bar X_n-0.5| & \approx 0.15 & \approx 0.05 & \approx 0.005 & \approx 0.0005
+  \end{array}
+  \]
+  Error shrinks like $\sigma/\sqrt n$: $100\times$ more data $\Rightarrow$ only $10\times$ smaller error.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- What Settles Down, and What Does Not}
+  \begin{tcolorbox}[intbox,title={Intuition --- What Settles Down, and What Does Not}]
+  LLN is about the \emph{average}, not individual outcomes --- each new flip stays exactly as unpredictable as the first.
+  \begin{itemize}
+    \item The average becomes less sensitive to any single flip because it is diluted by all the flips before it.
+    \item This is why the \emph{gambler's fallacy} is a fallacy: convergence happens through future flips outnumbering the past, never through the coin ``correcting'' itself.
+  \end{itemize}
+  \emph{Takeaway: the average forgets outliers by outnumbering them, not by canceling them.}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Conditional Probability and Independence}
+% ============================================================
+
+\begin{frame}{Reasoning After Learning Something}
+  \begin{itemize}
+    \item Raw probabilities describe uncertainty in a vacuum; real reasoning happens \emph{after} learning something.
+    \item Question: given that $B$ happened, how should belief about $A$ change?
+    \item Conditioning = zooming in on the part of the sample space consistent with what is known.
+    \item Independence = the special case where zooming in changes nothing.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Conditional Probability and Independence}
+  \begin{tcolorbox}[defbox,title={Definition 3.1 \enspace Conditional Probability and Independence}]
+  For $A,B\in\calF$ with $\PP(B)>0$:
+  \[
+    \PP(A\mid B)\;\defeq\;\frac{\PP(A\cap B)}{\PP(B)} .
+  \]
+  $A,B$ are \emph{independent} ($A\ind B$) if $\PP(A\cap B)=\PP(A)\,\PP(B)$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Chain Rule and the Independence Criterion}
+  \begin{tcolorbox}[thmbox,title={Theorem 3.2 \enspace Chain Rule and Independence Criterion}]
+  \[
+    \PP(A_1\cap\cdots\cap A_n)
+    =\PP(A_1)\,\PP(A_2\mid A_1)\cdots\PP(A_n\mid A_1\cap\cdots\cap A_{n-1}).
+  \]
+  If $\PP(B)>0$: $A\ind B \iff \PP(A\mid B)=\PP(A)$.
+  \end{tcolorbox}
+  \textit{Proof idea:} the chain rule telescopes Definition 3.1; the criterion substitutes the product rule into the conditional-probability formula.
+\end{frame}
+
+\begin{frame}{Two Dice, Two Very Different Events}
+  \begin{tcolorbox}[exbox,title={Example 3.3 \enspace Two Dice, Two Very Different Events}]
+  Roll two dice. $A=\{$first die $=4\}$, $B=\{$sum $=7\}$: $\PP(A\mid B)=1/6=\PP(A)$, so $A\ind B$.
+  Now $C=\{$second die $=3\}$: $\PP(C\mid A)=\PP(C)$, but $\PP(C\mid A\cap B)=1\neq\PP(C)$.
+  Independence is \emph{not} transitive across conditioning events.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Conditioning Zooms In}
+  \begin{tcolorbox}[intbox,title={Intuition --- Conditioning Zooms In, Independence Means No News}]
+  Conditioning on $B$ replaces $\Omega$ with the region $B$, rescaling probabilities so the new universe sums to 1. Independence is the special case where zooming in leaves $A$'s relative share unchanged: learning $B$ is \emph{no news} about $A$.
+  \emph{Takeaway: independence is a property of a specific pair under a specific state of knowledge, not a permanent feature.}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Remark --- Pairwise Is Not Mutual}
+  \begin{tcolorbox}[rembox,title={Remark --- Pairwise Is Not Mutual}]
+  Events $A_1,\ldots,A_n$ are \emph{mutually} independent only if \emph{every} subcollection satisfies the product rule simultaneously, not merely every pair.
+  \begin{itemize}
+    \item It is possible to build three events that are pairwise independent yet not mutually independent.
+    \item This distinction matters once conditioning on multiple pieces of evidence at once (Bayes' Theorem).
+  \end{itemize}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Probability Distributions}
+% ============================================================
+
+\begin{frame}{Packaging an Entire Pattern of Uncertainty}
+  \begin{itemize}
+    \item A single event answers one yes/no question; usually we care about a whole numeric outcome (score, wait time, count).
+    \item A probability distribution packages the entire pattern of uncertainty into one mathematical object.
+    \item That object can be manipulated, compared, summarized, and fit to data.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Random Variable, PMF, PDF, CDF}
+  \begin{tcolorbox}[defbox,title={Definition 4.1 \enspace Random Variable, PMF, PDF, CDF}]
+  A \emph{random variable} $X:\Omega\to\RR$. Its \emph{CDF} is $F_X(x)\defeq\PP(X\leq x)$.
+  Countable range $\Rightarrow$ \emph{PMF} $p_X(x)\defeq\PP(X=x)$.
+  $F_X$ differentiable $\Rightarrow$ \emph{PDF} $f_X(x)\defeq F_X'(x)$, with $\PP(a\leq X\leq b)=\int_a^b f_X(x)\,dx$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Moments: Mean, Variance, MGF}
+  \begin{tcolorbox}[defbox,title={Definition 4.2 \enspace Moments: Mean, Variance, MGF}]
+  \emph{Mean:} $\mu\defeq\EE[X]=\sum_x x\,p_X(x)$ (or $\int xf_X(x)\,dx$).\\
+  \emph{Variance:} $\sigma^2\defeq\Var(X)=\EE[(X-\mu)^2]$.\\
+  \emph{MGF:} $M_X(t)\defeq\EE[e^{tX}]$, finite in a neighborhood of $t=0$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Linearity of Expectation and Variance Scaling}
+  \begin{tcolorbox}[thmbox,title={Theorem 4.3 \enspace Linearity of Expectation, Variance Scaling}]
+  For $X,Y$ and constants $a,b\in\RR$:
+  \[
+    \EE[aX+bY]=a\EE[X]+b\EE[Y],\qquad
+    \Var(aX+b)=a^2\Var(X).
+  \]
+  If $X\ind Y$: $\Var(X+Y)=\Var(X)+\Var(Y)$.
+  \end{tcolorbox}
+  \textit{Proof idea:} linearity follows from linearity of the sum/integral defining $\EE[\cdot]$; independence kills the cross-covariance term in $\Var(X+Y)$.
+\end{frame}
+
+\begin{frame}{Mean and Variance of a Loaded Die}
+  \begin{tcolorbox}[exbox,title={Example 4.4 \enspace Mean and Variance of a Loaded Die}]
+  $p_X(6)=0.30$, $p_X(i)=0.14$ for $i=1,\ldots,5$:
+  \[
+    \mu=0.14(1{+}2{+}3{+}4{+}5)+6(0.30)=3.9,\qquad
+    \sigma^2=18.5-3.9^2=3.29 .
+  \]
+  Compare to a fair die ($\mu=3.5$): loading face 6 pulls the mean upward.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- CDF as Area, Mean as Balance Point}
+  \begin{tcolorbox}[intbox,title={Intuition --- CDF as Accumulated Area, Mean as Balance Point}]
+  The CDF is a running total of probability: starts at 0, ends at 1, never decreases.
+  The mean is the \emph{balance point} of the distribution --- cut the PMF/PDF out of cardboard, and it balances at $\mu$.
+  The MGF is a distribution's ``fingerprint'': every moment is read off by differentiating at $t=0$, and it uniquely determines the distribution.
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{A Catalog of Distributions and What They Encode}
+% ============================================================
+
+\begin{frame}{Recognizing the Generating Mechanism}
+  \begin{itemize}
+    \item Every distribution family is a compressed hypothesis about how data was generated.
+    \item Recognizing the mechanism --- a count, a duration, a proportion, a sum of small effects --- lets you pick the right distribution instead of fitting one blindly.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Seven Distributions Everyone Should Know}
+  \begin{tcolorbox}[defbox,title={Definition 5.1 \enspace Seven Distributions Everyone Should Know}]
+  \small
+  \begin{tabularx}{\linewidth}{@{}l l l X@{}}
+  \toprule
+  \textbf{Name} & \textbf{Mean} & \textbf{Var} & \textbf{Encodes} \\
+  \midrule
+  Bernoulli$(p)$ & $p$ & $p(1{-}p)$ & A single yes/no trial. \\
+  Binomial$(n,p)$ & $np$ & $np(1{-}p)$ & Successes in $n$ independent trials. \\
+  Geometric$(p)$ & $1/p$ & $(1{-}p)/p^2$ & Trials until first success. \\
+  Poisson$(\lambda)$ & $\lambda$ & $\lambda$ & Rare, independent events in a window. \\
+  Uniform$(a,b)$ & $\tfrac{a+b}{2}$ & $\tfrac{(b-a)^2}{12}$ & Total ignorance in a bounded range. \\
+  Exponential$(\lambda)$ & $1/\lambda$ & $1/\lambda^2$ & Continuous wait to next rare event. \\
+  Gaussian$(\mu,\sigma^2)$ & $\mu$ & $\sigma^2$ & Sum of many small independent effects. \\
+  \bottomrule
+  \end{tabularx}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Binomial as a Sum, Poisson as Its Limit}
+  \begin{tcolorbox}[thmbox,title={Theorem 5.2 \enspace Binomial as a Sum, Poisson as Its Limit}]
+  If $X_1,\ldots,X_n\iid$ Bernoulli$(p)$, then $\sum_i X_i\sim\text{Binomial}(n,p)$.
+  As $n\to\infty$, $p\to0$ with $np=\lambda$ fixed:
+  \[
+    \binom{n}{k}p^k(1-p)^{n-k}\;\longrightarrow\;\frac{\lambda^k e^{-\lambda}}{k!}.
+  \]
+  \end{tcolorbox}
+  \textit{Proof idea:} substitute $p=\lambda/n$ into the Binomial PMF; the falling-factorial term $\to1$ and $(1-\lambda/n)^{n-k}\to e^{-\lambda}$.
+\end{frame}
+
+\begin{frame}{Website Visits}
+  \begin{tcolorbox}[exbox,title={Example 5.3 \enspace Website Visits}]
+  Visits $\sim$ Poisson$(3)$ per minute. Probability of exactly 5 visits:
+  \[
+    \PP(X=5)=\frac{3^5 e^{-3}}{5!}\approx0.1008 .
+  \]
+  About a 10\% chance of exactly five visits in a given minute.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Matching Mechanism to Distribution}
+  \begin{tcolorbox}[intbox,title={Intuition --- Matching Mechanism to Distribution}]
+  Bernoulli is one coin flip; Binomial counts successes over many flips; Geometric asks ``how long until the first success,'' the discrete cousin of Exponential's continuous-time waiting.
+  Poisson is what Binomial becomes when trials are frequent and success rare --- only the rate $\lambda=np$ survives.
+  Gaussian is different in kind: tied to \emph{aggregation}, not one mechanism.
+  \emph{Takeaway: ask ``what generated this number?'' before ``what formula fits this number?''}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Remark --- Memorylessness}
+  \begin{tcolorbox}[rembox,title={Remark --- Memorylessness}]
+  Geometric and Exponential share $\PP(X>s+t\mid X>s)=\PP(X>t)$: having waited $s$ units tells you nothing about how much longer.
+  They are the \emph{only} discrete/continuous distributions with this property --- mathematically convenient, but often an unrealistic assumption (bus arrivals, component wear-out are not memoryless).
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Concentration Inequalities: From Chebyshev to Hoeffding}
+% ============================================================
+
+\begin{frame}{Quantifying ``Eventually''}
+  \begin{itemize}
+    \item LLN says $\bar X_n$ eventually gets close to $\mu$ --- but not \emph{how close, for how large an $n$}.
+    \item Concentration inequalities turn ``eventually'' into an explicit, computable bound at every finite $n$.
+    \item Workhorse behind confidence intervals, $A/B$ sample-size formulas, and ML generalization guarantees.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Markov's and Chebyshev's Inequalities}
+  \begin{tcolorbox}[defbox,title={Definition 6.1 \enspace Markov's and Chebyshev's Inequalities}]
+  Markov ($Y\geq0$, $a>0$): $\displaystyle\PP(Y\geq a)\leq\frac{\EE[Y]}{a}$.
+
+  Chebyshev ($X$ mean $\mu$, variance $\sigma^2$, $k>0$):
+  \[
+    \PP(|X-\mu|\geq k\sigma)\leq\frac{1}{k^2}.
+  \]
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Hoeffding's Inequality}
+  \begin{tcolorbox}[thmbox,title={Theorem 6.2 \enspace Hoeffding's Inequality}]
+  $X_1,\ldots,X_n$ independent, $X_i\in[a,b]$ a.s., $\bar X_n=\frac1n\sum_i X_i$, $\mu=\EE[\bar X_n]$. For every $t>0$:
+  \[
+    \PP\big(|\bar X_n-\mu|\geq t\big)\;\leq\;2\exp\!\left(-\frac{2nt^2}{(b-a)^2}\right).
+  \]
+  \end{tcolorbox}
+  \textit{Proof idea:} a Chernoff argument --- bound $e^{-snt}\EE[e^{s\sum(X_i-\mu_i)}]$ via Hoeffding's Lemma, then optimize over $s$.
+\end{frame}
+
+\begin{frame}{Two Bounds, Compared}
+  \begin{tcolorbox}[exbox,title={Example 6.3 \enspace Two Bounds, Compared}]
+  Fair coin, $n=100$, $\PP(|\bar X_n-0.5|\geq0.05)$: Chebyshev gives $\leq1.0$ (vacuous); Hoeffding gives $\leq1.21$ (also vacuous).
+  At $n=1000$: Hoeffding $\approx0.0135$ vs.\ Chebyshev $\approx0.10$ --- Hoeffding's exponential decay dominates once data accumulates.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- A Quantified LLN}
+  \begin{tcolorbox}[intbox,title={Intuition --- Concentration Inequalities Are a Quantified LLN}]
+  LLN is qualitative (``it converges''); concentration inequalities make the promise actionable (``within $t$ of the true mean, with this much confidence, using this many samples'').
+  Chebyshev needs only two moments and holds for \emph{any} distribution, but decays only polynomially. Hoeffding trades generality (boundedness) for an \emph{exponential} rate.
+  \emph{Takeaway: more structural assumptions buy exponentially faster guarantees.}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{The Central Limit Theorem}
+% ============================================================
+
+\begin{frame}{Why a Universal Bell Curve?}
+  \begin{itemize}
+    \item Averages of very different quantities --- exam scores, measurement errors, sums of dice --- tend to look the same once enough are combined: bell-shaped, symmetric, Gaussian.
+    \item Remarkable because the ingredients can be Bernoulli, Uniform, Exponential, or anything with finite variance.
+    \item The CLT explains why this single shape is the universal destination of averaging.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Standardized Sum}
+  \begin{tcolorbox}[defbox,title={Definition 7.1 \enspace Standardized Sum}]
+  For $\iid$ $X_1,\ldots,X_n$ with mean $\mu$, variance $\sigma^2<\infty$:
+  \[
+    Z_n\;\defeq\;\frac{\bar X_n-\mu}{\sigma/\sqrt{n}} .
+  \]
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Central Limit Theorem}
+  \begin{tcolorbox}[thmbox,title={Theorem 7.2 \enspace Central Limit Theorem (Lindeberg--L\'evy)}]
+  As $n\to\infty$: $Z_n \xrightarrow{\ d\ } N(0,1)$, i.e., $\PP(Z_n\leq z)\to\Phi(z)$ for every $z\in\RR$ --- \emph{regardless} of the shape of the $X_i$, so long as $\sigma^2<\infty$.
+  \end{tcolorbox}
+  \textit{Proof idea:} the MGF of $Z_n$ converges pointwise to $e^{t^2/2}$, the MGF of $N(0,1)$; since MGFs determine distributions, convergence follows.
+\end{frame}
+
+\begin{frame}{Averaging Twelve Uniforms}
+  \begin{tcolorbox}[exbox,title={Example 7.3 \enspace Averaging Twelve Uniforms}]
+  $U_1,\ldots,U_{12}\iid\sim\text{Uniform}(0,1)$: $S=\sum_i U_i$ has mean $6$, variance $1$.
+  Even with just $n=12$ terms from a distribution as different from Gaussian as Uniform$(0,1)$, $S-6$ is visually indistinguishable from $N(0,1)$ in its bulk.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Why a Universal Shape?}
+  \begin{tcolorbox}[intbox,title={Intuition --- Why a Universal Shape?}]
+  Averaging is smoothing: extremes in one direction from some terms are offset by extremes in the other from others. The Gaussian is the unique ``fixed point'' of this process --- averaging two independent Gaussians gives back a Gaussian.
+  \emph{Takeaway: you rarely need to know the details of what you're summing --- only that you're summing many small, roughly independent things.}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Remark --- What Can Go Wrong}
+  \begin{tcolorbox}[rembox,title={Remark --- What Can Go Wrong}]
+  The CLT requires $\sigma^2<\infty$: Cauchy or heavy-tailed Pareto sums converge to other, heavier-tailed ``stable'' distributions instead.
+  Even when the CLT applies, the Berry--Ess\'een theorem gives error $O(1/\sqrt n)$ scaled by skewness --- highly skewed data (e.g., income) needs much larger $n$ before the Gaussian approximation is trustworthy.
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Bayes' Theorem}
+% ============================================================
+
+\begin{frame}{Inverting the Direction of Conditioning}
+  \begin{itemize}
+    \item Conditional probability computes $\PP(A\mid B)$ directly when you know the joint structure of $A,B$.
+    \item Often the information runs the \emph{other} way: you know $\PP(B\mid A)$ for each explanation $A$, and want $\PP(A\mid B)$.
+    \item Bayes' Theorem is exactly that inversion.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Prior, Likelihood, Posterior, Evidence}
+  \begin{tcolorbox}[defbox,title={Definition 8.1 \enspace Prior, Likelihood, Posterior, Evidence}]
+  For $A,B$ with $\PP(B)>0$: \emph{prior} $\PP(A)$, \emph{likelihood} $\PP(B\mid A)$, \emph{posterior} $\PP(A\mid B)$, \emph{evidence} $\PP(B)$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Bayes' Theorem}
+  \begin{tcolorbox}[thmbox,title={Theorem 8.2 \enspace Bayes' Theorem}]
+  \[
+    \PP(A\mid B)=\frac{\PP(B\mid A)\,\PP(A)}{\PP(B)} .
+  \]
+  If $A_1,\ldots,A_k$ partition $\Omega$ (law of total probability):
+  \[
+    \PP(A_j\mid B)=\frac{\PP(B\mid A_j)\PP(A_j)}{\sum_{i=1}^k\PP(B\mid A_i)\PP(A_i)} .
+  \]
+  \end{tcolorbox}
+  \textit{Proof idea:} $\PP(A\mid B)\PP(B)=\PP(A\cap B)=\PP(B\mid A)\PP(A)$; divide by $\PP(B)$.
+\end{frame}
+
+\begin{frame}{A Spam Filter}
+  \begin{tcolorbox}[exbox,title={Example 8.3 \enspace A Spam Filter}]
+  $\PP(\text{spam})=0.2$; ``free money'' appears in 40\% of spam, 1\% of legit mail.
+  \[
+    \PP(B)=0.4(0.2)+0.01(0.8)=0.088,\quad
+    \PP(\text{spam}\mid B)=\frac{0.08}{0.088}\approx0.909 .
+  \]
+  A moderately rare phrase plus a substantial prior $\Rightarrow$ posterior $\approx91\%$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Bayes as a Pivot}
+  \begin{tcolorbox}[intbox,title={Intuition --- Bayes as a Pivot Weighted by Diagnosticity}]
+  Bayes' Theorem swings belief from prior $\PP(A)$ toward posterior $\PP(A\mid B)$, and how far it swings depends on how \emph{diagnostic} the evidence is --- how much more likely $B$ is under $A$ than under the alternative.
+  \emph{Takeaway: how much evidence should move you depends on how differently it would appear under competing explanations, not merely on how surprising it is.}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Maximum Likelihood Estimation}
+% ============================================================
+
+\begin{frame}{Which Parameter Makes the Data Least Surprising?}
+  \begin{itemize}
+    \item Choosing a distribution family still leaves an unknown parameter --- the $p$ of a Bernoulli, the $\mu,\sigma^2$ of a Gaussian.
+    \item MLE is the default recipe: which parameter value makes the observed data the \emph{least surprising}?
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Likelihood and the MLE}
+  \begin{tcolorbox}[defbox,title={Definition 9.1 \enspace Likelihood and the MLE}]
+  Given $\iid$ data $x_1,\ldots,x_n\sim f(x;\theta)$:
+  \[
+    L(\theta)\;\defeq\;\prod_{i=1}^n f(x_i;\theta),\qquad
+    \hat\theta_{\text{MLE}}\defeq\arg\max_\theta L(\theta),
+  \]
+  equivalently maximizing $\ell(\theta)=\log L(\theta)=\sum_i\log f(x_i;\theta)$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{MLE for the Bernoulli Mean}
+  \begin{tcolorbox}[thmbox,title={Theorem 9.2 \enspace MLE for the Bernoulli Mean}]
+  For $\iid$ Bernoulli$(p)$ data with $k=\sum_i x_i$ successes: $\hat p_{\text{MLE}}=k/n$.
+  More generally, under regularity conditions, the MLE is consistent and asymptotically Normal with the smallest variance among unbiased estimators (Cram\'er--Rao bound).
+  \end{tcolorbox}
+  \textit{Proof idea:} set $\ell'(p)=k/p-(n-k)/(1-p)=0$, solve for $p=k/n$; the second derivative confirms a maximum.
+\end{frame}
+
+\begin{frame}{Estimating a Coin's Bias}
+  \begin{tcolorbox}[exbox,title={Example 9.3 \enspace Estimating a Coin's Bias}]
+  10 flips, 7 heads, $\iid$ Bernoulli$(p)$: $\hat p_{\text{MLE}}=7/10=0.7$.
+  Direct check: $\ell'(p)=7/p-3/(1-p)=0\Rightarrow p=0.7$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- MLE as a Scorecard}
+  \begin{tcolorbox}[intbox,title={Intuition --- MLE as a Scorecard Over Parameter Space}]
+  The likelihood function is a scorecard: for every candidate $\theta$, how probable would the observed data have been? MLE reads off the highest score --- it never requires deciding in advance which values are more plausible.
+  \emph{Takeaway: MLE picks the explanation that makes your data look as unsurprising as possible.}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Remark --- Small Samples Are Where MLE Struggles}
+  \begin{tcolorbox}[rembox,title={Remark --- Small Samples Are Where MLE Struggles}]
+  With $n=10$, observing 0 heads gives $\hat p_{\text{MLE}}=0$ --- an overconfident claim that the coin can \emph{never} land heads.
+  MLE has no built-in mechanism to temper such conclusions; incorporating a prior belief is exactly the idea behind MAP estimation, next.
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Maximum a Posteriori Estimation}
+% ============================================================
+
+\begin{frame}{Folding in Prior Knowledge}
+  \begin{itemize}
+    \item MLE treats every candidate parameter value as equally plausible before seeing the data.
+    \item Often too permissive: prior experience (a coin looks fair, a disease is rare) should count for something, especially with scarce data.
+    \item MAP estimation folds prior knowledge into the estimate via Bayes' Theorem.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{The MAP Estimator}
+  \begin{tcolorbox}[defbox,title={Definition 10.1 \enspace The MAP Estimator}]
+  Prior density $\pi(\theta)$, likelihood $L(\theta;x)$: posterior $\pi(\theta\mid x)\propto L(\theta;x)\,\pi(\theta)$, and
+  \[
+    \hat\theta_{\text{MAP}}\;\defeq\;\arg\max_\theta\;L(\theta;x)\,\pi(\theta).
+  \]
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Beta--Bernoulli Conjugacy}
+  \begin{tcolorbox}[thmbox,title={Theorem 10.2 \enspace Beta--Bernoulli Conjugacy}]
+  $p\sim\text{Beta}(a,b)$ prior, $\iid$ Bernoulli$(p)$ data with $k$ successes: posterior $p\mid x\sim\text{Beta}(a+k,\,b+n-k)$, mode
+  \[
+    \hat p_{\text{MAP}}=\frac{a+k-1}{a+b+n-2} \;\longrightarrow\; \hat p_{\text{MLE}}\ \text{as } n\to\infty .
+  \]
+  \end{tcolorbox}
+  \textit{Proof idea:} Beta prior $\times$ Bernoulli likelihood $\propto p^{a+k-1}(1-p)^{b+n-k-1}$ --- the Beta$(a{+}k,b{+}n{-}k)$ kernel.
+\end{frame}
+
+\begin{frame}{Regularizing the Coin Estimate}
+  \begin{tcolorbox}[exbox,title={Example 10.3 \enspace Regularizing the Coin Estimate}]
+  7 heads/10 flips, prior $p\sim\text{Beta}(2,2)$ (mean 0.5): posterior $\text{Beta}(9,5)$,
+  \[
+    \hat p_{\text{MAP}}=\frac{8}{12}=0.667 .
+  \]
+  MAP (0.667) sits between MLE (0.7) and the prior mean (0.5) --- the expected ``compromise.''
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- MAP as MLE with a Nudge}
+  \begin{tcolorbox}[intbox,title={Intuition --- MAP as MLE with a Regularizing Nudge}]
+  MAP is MLE with a thumb gently placed on the scale, in the direction the prior favors, with force proportional to prior confidence.
+  Ridge regression's $L_2$ penalty and Laplace smoothing are both, under the hood, MAP estimates with a Gaussian or Dirichlet prior.
+  \emph{Takeaway: MAP is what MLE looks like once you refuse to treat every parameter value as equally plausible in advance.}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Remark --- A Point Estimate Is Still Just a Point}
+  \begin{tcolorbox}[rembox,title={Remark --- A Point Estimate Is Still Just a Point}]
+  MLE and MAP both collapse the posterior distribution to a single number, discarding how \emph{confident} the estimate is.
+  A MAP estimate of $0.667$ from 10 flips or from 10{,}000 flips can be numerically identical while representing wildly different certainty.
+  Recovering that missing uncertainty is the job of confidence intervals, next.
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Confidence Intervals and the Bootstrap}
+% ============================================================
+
+\begin{frame}{How Sure Am I?}
+  \begin{itemize}
+    \item A point estimate answers ``what is my best guess?'' but not ``how sure am I?''
+    \item Two experiments can give the same point estimate while warranting very different trust.
+    \item A confidence interval reports a range with a stated success rate; the bootstrap builds such a range without a closed-form formula.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Confidence Interval}
+  \begin{tcolorbox}[defbox,title={Definition 11.1 \enspace Confidence Interval}]
+  A $(1-\alpha)$ confidence interval for $\theta$ is $[L(x),U(x)]$ such that
+  \[
+    \PP_\theta\big(\theta\in[L(x),U(x)]\big)\;\geq\;1-\alpha
+  \]
+  for every true $\theta$. The randomness is in the interval, not in $\theta$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{CLT-Based Confidence Interval for a Mean}
+  \begin{tcolorbox}[thmbox,title={Theorem 11.2 \enspace CLT-Based Confidence Interval for a Mean}]
+  For $\iid$ data with known $\sigma^2$:
+  \[
+    \bar X_n\;\pm\;z_{\alpha/2}\,\frac{\sigma}{\sqrt n}
+  \]
+  is an asymptotic $(1-\alpha)$ CI for $\mu$ ($z_{0.025}=1.96$ for 95\%).
+  \end{tcolorbox}
+  \textit{Proof idea:} $Z_n\approx N(0,1)$ by the CLT; solving $-z_{\alpha/2}\leq Z_n\leq z_{\alpha/2}$ for $\mu$ gives the interval.
+\end{frame}
+
+\begin{frame}{The Bootstrap}
+  \begin{tcolorbox}[defbox,title={Definition 11.3 \enspace The Bootstrap}]
+  Given a sample and statistic $\hat\theta=g(x_1,\ldots,x_n)$ with no convenient closed form:
+  \begin{enumerate}
+    \item Draw $B$ resamples of size $n$ \emph{with replacement}.
+    \item Recompute $\hat\theta^{*(1)},\ldots,\hat\theta^{*(B)}$.
+    \item Use their empirical distribution as an approximate sampling distribution.
+  \end{enumerate}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Bootstrapping a Median}
+  \begin{tcolorbox}[exbox,title={Example 11.4 \enspace Bootstrapping a Median}]
+  Sample $\{2,4,4,9,12\}$ (median $=4$), no formula for the median's sampling distribution.
+  Resample with replacement thousands of times, e.g. $\{4,2,9,4,4\}\to4$; $\{12,9,9,2,4\}\to9$ --- the spread of resampled medians estimates the uncertainty in the original.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Pulling Yourself Up by Your Bootstraps}
+  \begin{tcolorbox}[intbox,title={Intuition --- Pulling Yourself Up by Your Bootstraps}]
+  Treat the observed sample as a stand-in for the population: resampling with replacement simulates ``what if I'd drawn a slightly different sample?'' without ever touching the population again.
+  \emph{Takeaway: when you can't derive a statistic's uncertainty analytically, simulate it by resampling the data you already have.}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Calibration and Reliability Diagrams}
+% ============================================================
+
+\begin{frame}{A Checkable Promise}
+  \begin{itemize}
+    \item A model outputting probabilities makes a specific, checkable promise: ``events I call 70\% likely should happen about 70\% of the time.''
+    \item Calibration is the property of keeping that promise.
+    \item A reliability diagram is the standard tool for checking it visually.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Calibration}
+  \begin{tcolorbox}[defbox,title={Definition 12.1 \enspace Calibration}]
+  $\hat p(x)\in[0,1]$ predicts binary $Y\in\{0,1\}$. Perfectly calibrated if, for every $p\in[0,1]$,
+  \[
+    \PP\big(Y=1\mid\hat p(X)=p\big)=p .
+  \]
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Calibration Is Necessary but Not Sufficient}
+  \begin{tcolorbox}[propbox,title={Proposition 12.2 \enspace Calibration Is Necessary but Not Sufficient}]
+  A predictor that always outputs the base rate is perfectly calibrated, yet ignores $x$ entirely and cannot distinguish cases.
+  Calibration must be paired with \emph{sharpness} to be useful.
+  \end{tcolorbox}
+  \textit{Proof idea:} a constant predictor makes $\{\hat p(X)=p\}$ the whole sample space, so calibration holds trivially while conveying zero information.
+\end{frame}
+
+\begin{frame}{Building a Reliability Diagram}
+  \begin{tcolorbox}[exbox,title={Example 12.3 \enspace Building a Reliability Diagram}]
+  \[
+  \begin{array}{c|c|c}
+  \text{Bin} & \text{Mean predicted } \hat p & \text{Observed freq.\ } Y{=}1\\\hline
+  {[}0.60,0.70{)} & 0.65 & 0.52\\
+  {[}0.80,0.90{)} & 0.85 & 0.86
+  \end{array}
+  \]
+  Bin 1 is \emph{overconfident} (0.65 predicted, 0.52 observed); bin 2 is well calibrated.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Promises vs. Deliveries}
+  \begin{tcolorbox}[intbox,title={Intuition --- A Scatter Plot of Promises versus Deliveries}]
+  A reliability diagram plots what a model promised against what happened, bin by bin. Below the diagonal: overconfidence. Above: underconfidence.
+  Systematic miscalibration is correctable after the fact (Platt scaling, isotonic regression) without retraining.
+  \emph{Takeaway: a probability is only as trustworthy as its track record of matching reality, bin by bin.}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Hypothesis Testing and $p$-values}
+% ============================================================
+
+\begin{frame}{Is the Data Compatible with a Default Explanation?}
+  \begin{itemize}
+    \item Often the question isn't ``what is the parameter?'' but ``is the data compatible with a specific default explanation at all?''
+    \item Does a new drug do \emph{nothing} more than placebo? Does a coin have $p=0.5$?
+    \item Hypothesis testing formalizes this as a decision procedure with a controlled, quantified error rate.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Hypotheses, Test Statistic, $p$-value}
+  \begin{tcolorbox}[defbox,title={Definition 13.1 \enspace Hypotheses, Test Statistic, $p$-value}]
+  $H_0$: default explanation; $H_1$: competing claim. Test statistic $T$: extreme values are evidence against $H_0$.
+  \[
+    p\;\defeq\;\PP_{H_0}\big(T\text{ at least as extreme as observed}\big).
+  \]
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Neyman--Pearson Lemma}
+  \begin{tcolorbox}[thmbox,title={Theorem 13.2 \enspace Neyman--Pearson Lemma}]
+  For simple $H_0:\theta=\theta_0$ vs.\ $H_1:\theta=\theta_1$ at level $\alpha$: the likelihood-ratio test (reject when $\Lambda(x)=f(x;\theta_1)/f(x;\theta_0)>k$) is the \emph{most powerful} level-$\alpha$ test.
+  \end{tcolorbox}
+  \textit{Proof idea:} on the region where any other level-$\alpha$ test disagrees with the LR test, the LR test's rejection region always favors the trade-off that maximizes power.
+\end{frame}
+
+\begin{frame}{A $z$-Test for a Mean}
+  \begin{tcolorbox}[exbox,title={Example 13.3 \enspace A $z$-Test for a Mean}]
+  $\mu_0=500$mL, $n=36$, $\bar x=497$mL, $\sigma=9$mL. Testing $H_0:\mu=500$:
+  \[
+    z=\frac{497-500}{9/6}=-2.0,\qquad p=2(1-\Phi(2.0))\approx0.046 .
+  \]
+  Below the conventional $\alpha=0.05$ threshold.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- A Surprise-o-Meter, Not a Verdict}
+  \begin{tcolorbox}[intbox,title={Intuition --- A $p$-value Is a Surprise-o-Meter, Not a Verdict}]
+  A $p$-value answers exactly one question: \emph{if $H_0$ were true, how surprising would data this extreme be?}
+  It is emphatically \textbf{not} $\PP(H_0\text{ true})$, not the probability of a fluke, and not a measure of effect size.
+  \emph{Takeaway: a $p$-value measures tension between data and $H_0$, not the probability $H_0$ is right or wrong.}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Remark --- The ASA's Warning}
+  \begin{tcolorbox}[rembox,title={Remark --- The ASA's Warning}]
+  In 2016 the American Statistical Association formally warned against exactly these misinterpretations, and against treating $p<0.05$ as an automatic, context-free bright line for truth.
+  Effect size, study design, and prior plausibility all matter alongside the $p$-value.
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{Type I and Type II Errors}
+% ============================================================
+
+\begin{frame}{Two Structurally Different Mistakes}
+  \begin{itemize}
+    \item Any test built from noisy data can be wrong in two ways: rejecting a true $H_0$, or failing to reject a false one.
+    \item These are not the same mistake, do not have the same consequences, and reducing one generally increases the other.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Type I Error, Type II Error, Power}
+  \begin{tcolorbox}[defbox,title={Definition 14.1 \enspace Type I Error, Type II Error, Power}]
+  \[
+    \alpha\defeq\PP(\text{reject }H_0\mid H_0\text{ true}),\qquad
+    \beta\defeq\PP(\text{fail to reject }H_0\mid H_1\text{ true}),
+  \]
+  \emph{power} $=1-\beta=\PP(\text{reject }H_0\mid H_1\text{ true})$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Power of a One-Sided $z$-Test}
+  \begin{tcolorbox}[thmbox,title={Theorem 14.2 \enspace Power of a One-Sided $z$-Test}]
+  $H_0:\mu=\mu_0$ vs.\ $H_1:\mu=\mu_1>\mu_0$, known $\sigma$, sample size $n$, level $\alpha$:
+  \[
+    1-\beta=\Phi\!\left(\frac{(\mu_1-\mu_0)\sqrt n}{\sigma}-z_\alpha\right),
+  \]
+  increasing in effect size, $n$, and $\alpha$.
+  \end{tcolorbox}
+  \textit{Proof idea:} standardize the rejection threshold under $H_1$'s distribution ($\bar X_n\sim N(\mu_1,\sigma^2/n)$) via the CLT.
+\end{frame}
+
+\begin{frame}{Computing a Power}
+  \begin{tcolorbox}[exbox,title={Example 14.3 \enspace Computing a Power}]
+  $\sigma=9$, $\mu_1-\mu_0=3$, $n=36$, $\alpha=0.05$:
+  \[
+    1-\beta=\Phi(2.0-1.645)=\Phi(0.355)\approx0.639 .
+  \]
+  Only a 64\% chance of detecting a true effect at this sample size.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- The Courtroom Analogy}
+  \begin{tcolorbox}[intbox,title={Intuition --- The Courtroom Analogy and the Dial}]
+  $H_0$ = ``innocent.'' Type I error convicts the innocent; Type II acquits the guilty. No test eliminates both risks at once: lowering $\alpha$ protects the innocent but raises $\beta$.
+  \emph{Takeaway: $\alpha$ and $\beta$ are two dials on the same machine, and turning one turns the other.}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{$e$-values: An Anytime-Valid Alternative to $p$-values}
+% ============================================================
+
+\begin{frame}{The Cost of Peeking}
+  \begin{itemize}
+    \item A $p$-value is computed for a \emph{fixed} sample size decided in advance.
+    \item In practice, experimenters peek as data accumulates and stop early --- silently inflating the true Type I error rate.
+    \item $e$-values are built explicitly to remain valid under continuous monitoring.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{$e$-value and $e$-process}
+  \begin{tcolorbox}[defbox,title={Definition 15.1 \enspace $e$-value and $e$-process}]
+  An \emph{$e$-value} for $H_0$: non-negative $E$ with $\EE_{H_0}[E]\leq1$.
+  An \emph{$e$-process} $(E_t)$: running $e$-values forming a non-negative supermartingale under $H_0$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Ville's Inequality}
+  \begin{tcolorbox}[thmbox,title={Theorem 15.2 \enspace Ville's Inequality}]
+  If $(E_t)$ is an $e$-process with $E_0=1$, for every $\alpha\in(0,1)$:
+  \[
+    \PP_{H_0}\!\left(\sup_{t\geq1}E_t\geq\frac1\alpha\right)\;\leq\;\alpha .
+  \]
+  ``Reject when $E_t\geq1/\alpha$'' controls Type I error \emph{simultaneously over all stopping times}.
+  \end{tcolorbox}
+  \textit{Proof idea:} apply the optional stopping theorem to the supermartingale, then Markov's inequality at the stopping time.
+\end{frame}
+
+\begin{frame}{Peeking Safely}
+  \begin{tcolorbox}[exbox,title={Example 15.3 \enspace Peeking Safely}]
+  Testing $p=0.5$ vs.\ $p=0.6$: a likelihood-ratio $e$-process lets an analyst check after \emph{every} flip and stop once $E_t\geq20$ ($\alpha=0.05$), valid no matter how many times they looked.
+  The naive $p<0.05$ rule, repeated after every flip, inflates the false-positive rate past 20\%.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Evidence as a Betting Score}
+  \begin{tcolorbox}[intbox,title={Intuition --- Evidence as a Betting Score}]
+  A skeptic starts with \$1 and bets against $H_0$ at every step. An $e$-value is their wealth: it grows on average only if $H_0$ is false.
+  Bonus: $e$-values from independent experiments multiply together with no correction needed --- unlike $p$-values.
+  \emph{Takeaway: an $e$-value is evidence you're allowed to check anytime, because it behaves like honest gambling wealth.}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{$A/B$ Testing in Practice}
+% ============================================================
+
+\begin{frame}{Where Testing Meets Product Decisions}
+  \begin{itemize}
+    \item An $A/B$ test is where hypothesis testing, power, and sample-size planning meet everyday product decisions.
+    \item Does a new website design increase conversion compared to the old one?
+    \item Randomization is what lets a simple two-sample test answer a \emph{causal} question, not just a correlational one.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{$A/B$ Test}
+  \begin{tcolorbox}[defbox,title={Definition 16.1 \enspace $A/B$ Test}]
+  Randomly assign each unit to \emph{control} (A) or \emph{treatment} (B), measure an outcome metric, and test $H_0:$ equal population means/proportions --- typically a two-sample $z$-test on $\hat p_B-\hat p_A$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Sample Size for a Two-Proportion Test}
+  \begin{tcolorbox}[thmbox,title={Theorem 16.2 \enspace Sample Size for a Two-Proportion Test}]
+  To detect $\Delta$ between two proportions near $\bar p$, level $\alpha$, power $1-\beta$:
+  \[
+    n\;\approx\;\frac{2\,\bar p(1-\bar p)\,(z_{\alpha/2}+z_\beta)^2}{\Delta^2} .
+  \]
+  \end{tcolorbox}
+  \textit{Proof idea:} apply the CLT to $\hat p_B-\hat p_A$ (variance $2\bar p(1-\bar p)/n$) and invert the power calculation for $n$.
+\end{frame}
+
+\begin{frame}{Planning a Checkout Redesign Test}
+  \begin{tcolorbox}[exbox,title={Example 16.3 \enspace Planning a Checkout Redesign Test}]
+  $p_A=0.10\to p_B=0.12$ ($\Delta=0.02$), $\alpha=0.05$, power $0.80$:
+  \[
+    n\approx\frac{2(0.11)(0.89)(1.96+0.84)^2}{0.02^2}\approx3{,}838
+  \]
+  per arm --- roughly 7{,}700 visitors total.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- Randomization Is the Whole Point}
+  \begin{tcolorbox}[intbox,title={Intuition --- Randomization Is the Whole Point}]
+  Random assignment ensures the two groups are identical in expectation --- traffic source, device, prior behavior --- except for the one thing controlled.
+  Detecting small effects requires $n$ growing like $1/\Delta^2$: quadratically punishing.
+  \emph{Takeaway: an $A/B$ test buys causal interpretation through randomization, and sensitivity to small effects only through large $n$.}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Remark --- Where Real $A/B$ Tests Break}
+  \begin{tcolorbox}[rembox,title={Remark --- Where Real $A/B$ Tests Break}]
+  Three common failure modes:
+  \begin{itemize}
+    \item \emph{Interference}: treatment-arm users affect control-arm users (e.g., shared social feed).
+    \item \emph{Novelty effects}: an effect fades once the change is no longer new.
+    \item \emph{Uncontrolled peeking}: checking results before the planned sample size, re-inflating false positives --- exactly what $e$-values fix.
+  \end{itemize}
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section{$p$-Hacking and the Multiple Comparisons Problem}
+% ============================================================
+
+\begin{frame}{When One Test Becomes Many}
+  \begin{itemize}
+    \item A single, pre-registered test at $\alpha=0.05$ has exactly a 5\% false positive rate by construction.
+    \item Run many tests --- metrics, subgroups, analysis choices --- and that guarantee evaporates.
+    \item $p$-hacking is the (often unintentional) practice of searching until a significant result is found.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Family-Wise Error Rate and False Discovery Rate}
+  \begin{tcolorbox}[defbox,title={Definition 17.1 \enspace FWER and FDR}]
+  \emph{FWER}: $\PP(\text{at least one false rejection among }m\text{ tests})$.\\
+  \emph{FDR}: $\EE[V/R]$, expected proportion of rejections that are false ($V$ false rejections, $R$ total rejections).
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Compounding Error and the Bonferroni Correction}
+  \begin{tcolorbox}[thmbox,title={Theorem 17.2 \enspace Compounding Error and the Bonferroni Correction}]
+  $m$ independent level-$\alpha$ tests, true global null: $\PP(\text{$\geq$1 false rejection})=1-(1-\alpha)^m$.
+  Testing each at level $\alpha/m$ (\emph{Bonferroni}) guarantees $\text{FWER}\leq\alpha$, even under dependence.
+  \end{tcolorbox}
+  \textit{Proof idea:} independence gives $(1-\alpha)^m$ directly; Bonferroni follows from the union bound, no independence needed.
+\end{frame}
+
+\begin{frame}{Twenty Tests, No Real Effect}
+  \begin{tcolorbox}[exbox,title={Example 17.3 \enspace Twenty Tests, No Real Effect}]
+  $m=20$ independent tests, $\alpha=0.05$, no true effects:
+  \[
+    \PP(\text{at least one ``significant'' result})=1-0.95^{20}\approx0.642 .
+  \]
+  A 64\% false-alarm chance, not 5\%. Bonferroni ($\alpha/20=0.0025$) restores $\leq0.05$.
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Intuition --- The Garden of Forking Paths}
+  \begin{tcolorbox}[intbox,title={Intuition --- The Garden of Forking Paths}]
+  $p$-hacking rarely looks like fraud --- it looks like trying several metrics, subgroups, and modeling choices, then reporting whichever crossed $p<0.05$.
+  Every analytical choice that \emph{could have gone differently} is another fork, another chance for noise to produce a headline result.
+  \emph{Takeaway: the relevant $m$ is every analytical choice silently available, not just the tests explicitly run.}
+  \end{tcolorbox}
+\end{frame}
+
+\begin{frame}{Remark --- Cheaper Fixes Than Bonferroni}
+  \begin{tcolorbox}[rembox,title={Remark --- Cheaper Fixes Than Bonferroni}]
+  Bonferroni is conservative for large $m$. Benjamini--Hochberg instead controls FDR, tolerating a small known proportion of false discoveries.
+  Two further remedies: \emph{pre-registration} closes off the garden of forking paths before data is seen; \emph{$e$-values} combine or monitor evidence across looks without FWER blowing up.
+  \end{tcolorbox}
+\end{frame}
+
+% ============================================================
+\section*{Further Reading}
+\addcontentsline{toc}{section}{Further Reading}
+% ============================================================
+
+\begin{frame}{Further Reading}
+  \begin{itemize}
+    \item J.~K.~Blitzstein, J.~Hwang, \emph{Introduction to Probability}, 2nd ed., CRC Press, 2019.
+    \item S.~Ross, \emph{A First Course in Probability}, 10th ed., Pearson, 2019.
+    \item L.~Wasserman, \emph{All of Statistics}, Springer, 2004.
+    \item B.~Efron, R.~J.~Tibshirani, \emph{An Introduction to the Bootstrap}, Chapman \& Hall/CRC, 1994.
+    \item R.~Kohavi, D.~Tang, Y.~Xu, \emph{Trustworthy Online Controlled Experiments}, Cambridge University Press, 2020.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[plain,noframenumbering]
+  \begin{center}
+    \vfill
+    {\color{gold}\rule{6cm}{1.2pt}}\\[16pt]
+    {\usebeamerfont{title}\color{navy}\Large Thank You}\\[8pt]
+    {\color{slate}\itshape Questions?}
+    \vfill
+  \end{center}
+\end{frame}
+
+\end{document}
