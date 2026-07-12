@@ -1,7 +1,7 @@
 % ============================================================
 %  BEAMER STYLE ANCHOR
 %  "Theory & Intuition" Slide Companion
-%  Matches: monograph_preamble.tex (same fonts, same palette)
+%  Matches: monograph-style.sty (same fonts, same palette)
 % ============================================================
 %
 %  PURPOSE
@@ -9,11 +9,16 @@
 %  A simple, usable Beamer theme that reuses the exact typography
 %  and color system of the Theory & Intuition monograph, so slides
 %  built from a tutorial paper feel like the same document family.
+%  This file is a self-documenting demo that compiles standalone.
 %
 %  HOW TO USE
 %  ----------
-%  1. Copy everything up to \begin{document} into a new .tex file.
-%  2. Fill in \title, \subtitle, \author, \date in the TITLE block.
+%  1. The actual style lives in `beamer-style.sty` at the project
+%     root. Load it with `\usepackage{...}` (see below) — do not
+%     copy a preamble into a new deck.
+%  2. Fill in \title, \subtitle, \author, \institute, \date in the
+%     TITLE block. Use a literal "~" instead of "{}" if left blank
+%     — beamer mishandles a fully empty \author/\institute.
 %  3. Write frames. Use plain \begin{block}/\begin{exampleblock}/
 %     \begin{alertblock} for everyday content — they are already
 %     recolored to navy/pine/wine. Use the six named boxes
@@ -26,169 +31,11 @@
 
 \documentclass[11pt,aspectratio=169]{beamer}
 
-% ── FONTS ────────────────────────────────────────────────────
-%  Same choice as the monograph: Palatino (mathpazo) everywhere,
-%  including headers — \usefonttheme{serif} stops Beamer from
-%  falling back to its default sans-serif for titles/structure.
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{mathpazo}
-\usepackage[scaled=0.95]{helvet}
-\usefonttheme{serif}
-
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{bm}
-\usepackage{booktabs}
-
-% ── COLOR PALETTE ────────────────────────────────────────────
-%  Identical RGB values to monograph_preamble.tex, so a slide
-%  deck and its source paper always share one palette.
-\usepackage{xcolor}
-\definecolor{navy}{RGB}{15,40,80}
-\definecolor{gold}{RGB}{180,140,50}
-\definecolor{slate}{RGB}{70,90,110}
-\definecolor{pine}{RGB}{30,90,60}
-\definecolor{wine}{RGB}{120,30,50}
-\definecolor{plum}{RGB}{80,40,100}
-\definecolor{navytint}{RGB}{240,243,250}
-\definecolor{goldtint}{RGB}{252,249,238}
-\definecolor{pinetint}{RGB}{240,250,244}
-\definecolor{winetint}{RGB}{252,240,242}
-\definecolor{plumtint}{RGB}{246,240,252}
-\definecolor{slatetint}{RGB}{242,245,248}
-
-% ── BEAMER THEME (built plain, not from a packaged theme) ────
-%  RATIONALE: packaged Beamer themes (Madrid, Berlin, ...) bring
-%  their own color/shape opinions that fight the monograph look.
-%  Starting from \usetheme{default} and restyling only navigation,
-%  frame title, footline, and block colors keeps the deck simple
-%  and keeps every visual decision traceable to one place below.
-\usetheme{default}
-\setbeamertemplate{navigation symbols}{}
-\setbeamersize{text margin left=8mm,text margin right=8mm}
-
-\setbeamercolor{normal text}{fg=black,bg=white}
-\setbeamercolor{structure}{fg=navy}
-\setbeamercolor{alerted text}{fg=wine}
-\setbeamercolor{example text}{fg=pine}
-\setbeamercolor{title}{fg=navy}
-\setbeamercolor{subtitle}{fg=slate}
-\setbeamercolor{author}{fg=slate}
-\setbeamercolor{institute}{fg=slate}
-\setbeamercolor{date}{fg=slate}
-\setbeamercolor{frametitle}{fg=navy,bg=white}
-\setbeamercolor{section in toc}{fg=navy}
-\setbeamercolor{subsection in toc}{fg=slate}
-\setbeamercolor{footline}{fg=slate,bg=white}
-\setbeamercolor{page number in head/foot}{fg=slate}
-\setbeamercolor{itemize item}{fg=gold}
-\setbeamercolor{itemize subitem}{fg=slate}
-\setbeamercolor{itemize subsubitem}{fg=slate}
-\setbeamertemplate{itemize item}{\textbullet}
-\setbeamertemplate{itemize subitem}{--}
-
-% Blocks: reuse the box taxonomy's three commonest colors so the
-% everyday \begin{block}/exampleblock/alertblock triad already
-% matches defbox/thmbox/propbox without extra syntax to learn.
-\setbeamercolor{block title}{fg=navy,bg=navytint}
-\setbeamercolor{block body}{fg=black,bg=navytint}
-\setbeamercolor{block title example}{fg=pine,bg=pinetint}
-\setbeamercolor{block body example}{fg=black,bg=pinetint}
-\setbeamercolor{block title alerted}{fg=wine,bg=winetint}
-\setbeamercolor{block body alerted}{fg=black,bg=winetint}
-\setbeamertemplate{blocks}[rounded][shadow=false]
-
-% ── FRAME TITLE ──────────────────────────────────────────────
-%  A bold navy title with a thin gold underrule — the slide-sized
-%  echo of the monograph's section-heading bar-and-rule motif.
-\setbeamerfont{frametitle}{series=\bfseries,size=\large}
-\setbeamertemplate{frametitle}{
-  \vspace{2pt}
-  \insertframetitle\\[-4pt]
-  {\color{gold}\rule{\linewidth}{1.2pt}}
-}
-
-% ── FOOTLINE ─────────────────────────────────────────────────
-%  Short title left, section middle, slide number right — all in
-%  slate, all small — echoing the monograph's slate running header.
-\setbeamertemplate{footline}{
-  \leavevmode
-  \hbox{%
-    \begin{beamercolorbox}[wd=.38\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=8mm]{footline}
-      \usebeamerfont{footline}\scriptsize\itshape\insertshorttitle
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.44\paperwidth,ht=2.6ex,dp=1.2ex,center]{footline}
-      \usebeamerfont{footline}\scriptsize\insertsectionhead
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.18\paperwidth,ht=2.6ex,dp=1.2ex,right,rightskip=8mm]{footline}
-      \usebeamerfont{footline}\scriptsize\insertframenumber/\inserttotalframenumber
-    \end{beamercolorbox}%
-  }%
-  \color{gold!70}\hrule height 0.4pt
-}
-
-% ── TITLE PAGE ───────────────────────────────────────────────
-%  Two gold rules framing navy title / slate subtitle, mirroring
-%  the monograph title page's restraint (no panels, no gradients).
-\setbeamertemplate{title page}{
-  \vfill
-  {\color{gold}\rule{\linewidth}{1.2pt}}\\[14pt]
-  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\\[4pt]
-  {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\itshape\insertsubtitle}\\[18pt]
-  {\color{gold}\rule{\linewidth}{1.2pt}}\\[18pt]
-  {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor}\\[4pt]
-  {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute}\\[10pt]
-  {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate}
-  \vfill
-}
-
-% ── SECTION DIVIDER ──────────────────────────────────────────
-%  Every \section{} gets an automatic divider slide: gold sidebar
-%  + navy section title, the slide equivalent of the monograph's
-%  section-heading bar.
-\AtBeginSection[]{
-  \begin{frame}[plain,noframenumbering]
-    \begin{columns}[c]
-      \column{0.06\textwidth}
-        \color{gold}\rule{3pt}{2.2cm}
-      \column{0.9\textwidth}
-        {\usebeamerfont{title}\color{navy}\bfseries\LARGE
-         \thesection\quad\insertsectionhead}
-    \end{columns}
-  \end{frame}
-}
-
-% ── OPTIONAL: THE SIX-BOX TAXONOMY ───────────────────────────
-%  Only needed when porting content directly from the monograph.
-%  Same names, same colors, same left-bar-plus-tint look — sized
-%  down slightly (tighter padding, no "breakable") for slides.
-\usepackage[most]{tcolorbox}
-\tcbset{
-  slidebox/.style={
-    enhanced, sharp corners, boxrule=0pt, leftrule=3pt,
-    left=8pt, right=6pt, top=5pt, bottom=5pt,
-    fonttitle=\bfseries\normalsize, coltitle=black,
-    attach boxed title to top left={yshift=-2pt, xshift=6pt},
-    boxed title style={sharp corners, colback=white,
-                        boxrule=0pt, left=2pt, right=2pt},
-  },
-  defbox/.style={slidebox, colback=navytint,  colframe=navy},
-  thmbox/.style={slidebox, colback=pinetint,  colframe=pine},
-  propbox/.style={slidebox,colback=winetint,  colframe=wine},
-  exbox/.style={ slidebox, colback=goldtint,  colframe=gold},
-  intbox/.style={slidebox, colback=plumtint,  colframe=plum},
-  rembox/.style={slidebox, colback=slatetint, colframe=slate},
-}
-
-% ── MATH MACROS ──────────────────────────────────────────────
-%  Same notation conventions as the monograph, so formulas copy
-%  over without edits.
-\newcommand{\RR}{\mathbb{R}}
-\newcommand{\NN}{\mathbb{N}}
-\newcommand{\EE}{\mathbb{E}}
-\newcommand{\PP}{\mathbb{P}}
-\newcommand{\bs}[1]{\boldsymbol{#1}}
-\newcommand{\defeq}{\coloneqq}
+% The style (fonts, colors, beamer theme, frame title, footline,
+% title page, section divider, box taxonomy, math macros) is defined
+% once in beamer-style.sty at the project root and shared by every
+% topic. The path below is relative to this file's own location.
+\usepackage{../../../../beamer-style}
 
 \title{Beamer Style Anchor}
 \subtitle{Theory \& Intuition Slide Template}

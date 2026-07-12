@@ -37,17 +37,34 @@ tell the user to generate it first (e.g. via the `tutorial-generator` skill).
    the user this topic has no reference yet; do not fabricate slide content from
    scratch under this skill.
 
-## Step 2 — Read the Style Anchor
+## Step 2 — Load the Style
 
-Read the Beamer preamble from:
-`{project_root}/.claude/skills/tutorial-generator/templates/beamer_template.tex`
+The Beamer style lives in a single reusable package at the project root:
+`{project_root}/beamer-style.sty`
 
-Copy its preamble (everything up to `\begin{document}`) verbatim into the new slide
-deck — do not modify colors, fonts, block styling, footline, or the section-divider
-template. Only change:
-- `\title`, `\subtitle`, `\author`, `\institute`, `\date` in the title block.
+Do not copy a preamble into the new deck. Instead, load the style with
+`\usepackage{...}`, using a relative path back to the project root (e.g.
+`../../../beamer-style` for a file at `topics/<topic>/slides/main.tex`). Then set
+`\title`, `\subtitle`, `\author`, `\institute`, `\date` as usual.
 
-The template already provides, ready to use:
+```latex
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{../../../beamer-style}
+
+\title{...}
+\subtitle{Lecture Slides}
+\author{~}       % use a literal "~", not "{}" -- beamer mishandles a fully
+\institute{~}     % empty \author/\institute and throws a cryptic error
+\date{\today}
+
+\begin{document}
+...
+```
+
+Do not modify `beamer-style.sty` itself for a single deck — it is shared across
+every topic.
+
+The style already provides, ready to use:
 - `block` / `exampleblock` / `alertblock` (navy / pine / wine) for everyday content.
 - The six named boxes `defbox`, `thmbox`, `propbox`, `exbox`, `intbox`, `rembox`,
   color-matched to the monograph so ported content looks identical to its source.
@@ -150,7 +167,9 @@ Structure, in order:
 
 Before presenting the deck, verify:
 
-- [ ] Preamble copied verbatim from `beamer_template.tex` (fonts/colors untouched)?
+- [ ] Style loaded via `\usepackage{.../beamer-style}` (fonts/colors untouched, no
+      preamble copy-pasted)?
+- [ ] `\author{~}` / `\institute{~}` used instead of empty braces if left blank?
 - [ ] Every retained reference section has its own divider slide plus 3–6 content
       frames — no section skipped without reason, no section bloated past 6 frames?
 - [ ] Appendix-style reference sections (Prerequisites, Proofs, Glossary, Further
@@ -171,7 +190,7 @@ User: Make slides for decision theory.
 Agent:
 1. Resolves "decision theory" -> topics/02-decision-theory (fuzzy match).
 2. Confirms topics/02-decision-theory/reference/main.tex exists.
-3. Reads the beamer style anchor from the tutorial-generator skill.
+3. Loads the style with `\usepackage{../../../beamer-style}`.
 4. Parses the reference's 15 sections, drops none (no appendix sections present
    in this particular reference), condenses each into 3-6 frames.
 5. Assembles topics/02-decision-theory/slides/main.tex.

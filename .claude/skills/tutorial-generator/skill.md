@@ -71,19 +71,37 @@ than 10 (too shallow) or more than 20 (too fragmented).
 
 ---
 
-### Step 2 — Load the Preamble Template
+### Step 2 — Load the Style
 
-Read the preamble from:
-`{skill_dir}/templates/monograph_preamble.tex`
+The style lives in a single reusable package at the project root:
+`{project_root}/monograph-style.sty`
 
-This file contains the complete LaTeX preamble (fonts, colors, box styles, theorem
-environments, section formatting, headers, hyperref, macros). **Copy it verbatim**
-into the new document — do not modify the preamble except:
-- Update `pdftitle` in the hyperref block to the actual topic title.
-- Update the running header text in the fancyhdr block.
-- Update the title page content.
+Do not copy a preamble into the new document. Instead, load the style with
+`\usepackage{...}`, using a relative path from the new file back to the project
+root (e.g. `../../../monograph-style` for a file at `topics/<topic>/reference/main.tex`).
+Then set the two per-document hooks:
+- `\hypersetup{pdftitle={...}}` — the actual topic title, called *after* `\usepackage`.
+- `\renewcommand{\MonographHeaderTitle}{...}` — the running header text.
 
-The preamble defines the six box types:
+```latex
+\documentclass[11pt,a4paper,oneside]{article}
+\usepackage{../../../monograph-style}
+\hypersetup{pdftitle={My Topic: Reference Notes}}
+\renewcommand{\MonographHeaderTitle}{My Topic}
+
+% Document-specific macros (notation not already provided by the style) go here.
+\newcommand{\calF}{\mathcal{F}}
+
+\begin{document}
+...
+```
+
+Do not modify `monograph-style.sty` itself for a single document — it is shared
+across every topic. If a document needs a macro the style doesn't define, add the
+macro locally in the document, not by editing the shared style (unless the macro
+is truly generic and should apply to all future documents too).
+
+The style defines the six box types:
 ```
 defbox   → Definitions       (navy left bar)
 thmbox   → Theorems/Lemmas  (pine/green left bar)
@@ -246,7 +264,10 @@ This governs how sentences and paragraphs are written throughout:
 
 ### Step 7 — Title Page, Abstract, TOC
 
-**Title page** (copy the structure from `monograph_preamble.tex`):
+**Title page** (the `titlepage` environment is document content, not part of
+`monograph-style.sty` — copy the concrete `\begin{titlepage}...\end{titlepage}`
+block from `{skill_dir}/templates/monograph_preamble.tex` into the new document
+and edit the text):
 - Two gold rules top and bottom
 - Vertical gold sidebar
 - Title in large navy bold
@@ -325,7 +346,7 @@ Before presenting output, verify:
 ## Style Anchor Reference
 
 The visual design is fully specified in:
-`{skill_dir}/templates/monograph_preamble.tex`
+`{project_root}/monograph-style.sty`
 
 That file is the authoritative source for:
 - Fonts: `mathpazo` (Palatino), 11pt, `\linespread{1.08}`
@@ -339,7 +360,8 @@ That file is the authoritative source for:
 - TOC: navy bold for sections, slate for subsections
 - Notation: `\bs{}` for vectors, `\mathcal{}` for sets, `\defeq` for definitions
 
-**Do not reinvent the preamble.** Read it; copy it; fill in the content.
+**Do not reinvent the style.** Load it with `\usepackage{...}`; never paste its
+contents into a document.
 
 ---
 
@@ -353,7 +375,7 @@ Agent:
    discrete OT and the transportation polytope, entropic regularization and Sinkhorn,
    gradient flows, applications (domain adaptation, generative models), open problems.
 2. Confirms outline (or proceeds if clear).
-3. Reads monograph_preamble.tex.
+3. Loads the style with `\usepackage{../../../monograph-style}`.
 4. Writes optimal-transport.tex chapter by chapter.
 5. Compiles three times.
 6. Presents optimal-transport.pdf and optimal-transport.tex.

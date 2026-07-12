@@ -1,0 +1,792 @@
+% ============================================================
+%  Mathematics for the Modern World
+%  Full Lecture Plan
+%  (Theory & Intuition monograph style, adapted for a syllabus)
+% ============================================================
+
+\documentclass[11pt,a4paper,oneside]{article}
+
+% ── Fonts ────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.95]{helvet}
+\linespread{1.08}
+
+% ── Page Layout ──────────────────────────────────────────────
+\usepackage[top=3cm,bottom=3cm,left=3.2cm,right=3.2cm,headheight=15pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+% ── Colors ───────────────────────────────────────────────────
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{15,40,80}
+\definecolor{gold}{RGB}{180,140,50}
+\definecolor{slate}{RGB}{70,90,110}
+\definecolor{pine}{RGB}{30,90,60}
+\definecolor{wine}{RGB}{120,30,50}
+\definecolor{plum}{RGB}{80,40,100}
+\definecolor{navytint}{RGB}{240,243,250}
+\definecolor{goldtint}{RGB}{252,249,238}
+\definecolor{pinetint}{RGB}{240,250,244}
+\definecolor{winetint}{RGB}{252,240,242}
+\definecolor{plumtint}{RGB}{246,240,252}
+\definecolor{slatetint}{RGB}{242,245,248}
+
+% ── tcolorbox ────────────────────────────────────────────────
+%  This document has no formal math content, so the usual
+%  defbox/thmbox/propbox taxonomy does not apply. Instead:
+%    qbox   (gold)  --- the lecture's motivating question
+%    appbox (pine)  --- the real-world application(s)
+%    databox(slate) --- data sources
+\usepackage[most]{tcolorbox}
+\tcbset{
+  monographbox/.style={enhanced,breakable,sharp corners,boxrule=0pt,
+    leftrule=3pt,left=10pt,right=8pt,top=7pt,bottom=7pt,
+    fonttitle=\bfseries\small,coltitle=black,
+    attach boxed title to top left={yshift=-2pt,xshift=6pt},
+    boxed title style={sharp corners,colback=white,boxrule=0pt,left=2pt,right=2pt}},
+  qbox/.style={monographbox,colback=goldtint,colframe=gold},
+  appbox/.style={monographbox,colback=pinetint,colframe=pine},
+  databox/.style={monographbox,colback=slatetint,colframe=slate},
+}
+
+% ── Lists, Tables ────────────────────────────────────────────
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.4em,topsep=3pt,itemsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em,topsep=3pt,itemsep=1pt,parsep=0pt}
+\usepackage{booktabs,array,tabularx,multirow,longtable}
+
+% ── Section Formatting ───────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{navy}}
+  {\color{gold}\rule[-3pt]{3pt}{14pt}\hspace{6pt}\thesection}{0.6em}{}
+  [\vspace{2pt}{\color{navy!30}\hrule height 0.4pt}\vspace{2pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{slate}}{}{0em}{}
+\titleformat{\subsubsection}{\normalsize\itshape\color{slate}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+
+% ── Header / Footer ──────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textit{Mathematics for the Modern World --- Lecture Plan}}
+\fancyhead[R]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\color{gold!70}\hrule height\headrulewidth}
+
+% ── TOC ──────────────────────────────────────────────────────
+\usepackage{tocloft}
+\renewcommand{\cftsecfont}{\bfseries\color{navy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{navy}}
+\renewcommand{\cftsubsecfont}{\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\color{slate}}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.5em}
+\setcounter{tocdepth}{2}
+
+% ── TikZ ─────────────────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+
+% ── Hyperref ─────────────────────────────────────────────────
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=pine,urlcolor=plum,
+  bookmarks=true,pdftitle={Mathematics for the Modern World -- Full Lecture Plan}]{hyperref}
+\usepackage{cleveref}
+
+% ── Abstract ─────────────────────────────────────────────────
+\usepackage{abstract}
+\renewcommand{\abstractnamefont}{\bfseries\color{navy}}
+\renewcommand{\abstracttextfont}{\small\itshape}
+
+% ── Macros ───────────────────────────────────────────────────
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+
+\hfuzz=15pt
+\tolerance=1500
+\emergencystretch=1.5em
+
+% ============================================================
+\begin{document}
+
+% ── Title Page ───────────────────────────────────────────────
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace{0.3cm}
+
+\begin{minipage}[t]{0.04\textwidth}
+\color{gold}\rule{3pt}{8cm}
+\end{minipage}
+\hspace{0.015\textwidth}
+\begin{minipage}[t]{0.92\textwidth}
+\vspace{0.3cm}
+{\fontsize{28}{34}\selectfont\bfseries\color{navy}
+Mathematics for the\\[4pt] Modern World}\\[1.2em]
+{\Large\color{slate}\itshape Full Lecture Plan}\\[2.5em]
+{\normalsize\color{slate}
+A nine-lecture course for general audiences, built around real-world\\
+policy and social problems --- from election polling to AI governance.}
+\end{minipage}
+
+\vfill
+\begin{center}
+\color{gold}\rule{3cm}{0.5pt}\quad$\diamond$\quad\rule{3cm}{0.5pt}
+\end{center}
+\vspace{1.2cm}
+\begin{center}
+{\small\color{slate}
+\textit{Course design document: motivating questions, applications,}\\
+\textit{topics, and data sources for each lecture.}\\[1.8em]
+{\color{navy!50}\rule{4cm}{0.3pt}}\\[1em]
+\today}
+\end{center}
+\vspace{0.8cm}
+\end{titlepage}
+
+\newpage
+\thispagestyle{fancy}
+\begin{abstract}
+A nine-lecture course for general audiences with a high school
+mathematics background. Each lecture is a self-contained chapter built
+around a real-world policy or social problem. The goal is not
+mathematical fluency but mathematical literacy --- the ability to
+recognize these ideas in the world, ask the right questions, and use
+AI tools intelligently to analyze real problems. Every lecture follows
+the same arc: open with a motivating real-world question, build
+intuition through examples and stories, introduce the formal
+mathematical structure, apply it to real data via a Python demo
+notebook, and close with key takeaways and connections to other
+lectures.
+\end{abstract}
+
+\vspace{1em}
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Lecture 1 --- Probability and Statistics}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+When a poll says 35\% of Germans will vote for the AfD, what does that
+actually mean --- and can we trust it?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Application}]
+German Federal Election 2025 --- vote share by district, polling
+accuracy, and the relationship between education level and voting
+behavior.
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Secondary Application}]
+P-hacking demo using the same dataset --- testing 20+ variables to
+show false positives emerge by chance.
+\end{tcolorbox}
+
+\subsection*{Topics}
+\begin{itemize}
+  \item Probability as a measure of uncertainty; ground truth vs.\ estimation
+  \item Frequentist interpretation and the Law of Large Numbers
+  \item Sampling bias and the danger of small samples
+  \item Conditional probability: how information updates probability
+  \item Bayes' Theorem in plain language
+  \item Calibration: are our probability estimates actually right?
+  \item Maximum likelihood estimation
+  \item Maximum a posteriori estimation and the role of priors
+  \item Hypothesis testing: $p$-values and statistical significance
+  \item $A/B$ testing and experimental design
+  \item Type I and Type II errors
+  \item $P$-hacking and the multiple comparisons problem
+\end{itemize}
+
+\begin{tcolorbox}[databox,title={Data Sources}]
+\begin{itemize}
+  \item Bundeswahlleiter 2025 district-level results
+  \item Destatis socioeconomic data by district
+  \item Pre-election polling data (Wahlrecht.de)
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+\section{Lecture 2 --- Decision Theory}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+You have 10 million vaccine doses and 80 million citizens. Who gets
+vaccinated first --- and how do you justify that choice
+mathematically?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Application}]
+COVID-19 vaccination rollout --- prioritizing age groups, comparing
+strategies under uncertainty, and evaluating the AstraZeneca pause
+decision.
+\end{tcolorbox}
+
+\subsection{Distributions and Summary Statistics}
+\begin{itemize}
+  \item Expected value and its limits
+  \item Variance, standard deviation, and spread
+  \item Cumulative distribution functions
+  \item Box plots and visualization tools
+  \item Jensen's Inequality: the mean of a function is not the function of the mean
+\end{itemize}
+
+\subsection{Optimization Framing}
+\begin{itemize}
+  \item Objective functions: what are we maximizing or minimizing?
+  \item Decision variables: what can we control?
+  \item Constraints and the feasible set
+  \item Framing a decision as: maximize $f(x)$ subject to $x\in C$
+\end{itemize}
+
+\subsection{Utility Theory}
+\begin{itemize}
+  \item Preference representation
+  \item Von Neumann--Morgenstern axioms
+  \item Utility functions and marginal utility
+\end{itemize}
+
+\subsection{Expected Utility}
+\begin{itemize}
+  \item Expected utility maximization
+  \item Decision trees
+\end{itemize}
+
+\subsection{Risk}
+\begin{itemize}
+  \item Risk aversion, risk neutrality, and risk seeking
+  \item Concavity and convexity of utility functions
+  \item Arrow--Pratt measure of risk aversion
+\end{itemize}
+
+\subsection{Value of Information}
+\begin{itemize}
+  \item Expected value of perfect information (EVPI)
+  \item Expected value of sample information (EVSI)
+  \item Bayesian decision theory
+\end{itemize}
+
+\subsection{Trade-offs and Costs}
+\begin{itemize}
+  \item Opportunity cost
+  \item Pareto efficiency
+\end{itemize}
+
+\subsection{Robust Decision Making}
+\begin{itemize}
+  \item Regret minimization
+  \item Minimax decisions
+\end{itemize}
+
+\subsection{Sensitivity Analysis}
+\begin{itemize}
+  \item One-way and multi-way sensitivity analysis
+  \item Threshold analysis
+  \item Tornado diagrams
+\end{itemize}
+
+\begin{tcolorbox}[databox,title={Data Sources}]
+\begin{itemize}
+  \item Our World in Data COVID mortality by age
+  \item Our World in Data vaccination rates by country
+  \item Oxford COVID-19 Government Response Tracker
+  \item WHO and EMA vaccine efficacy reports
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+\section{Lecture 3 --- Game Theory}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+Every country knows climate change will be catastrophic if no one
+acts. Every country also knows cutting emissions is expensive. So
+every country waits. Why --- and is there a way out?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Applications}]
+\begin{itemize}
+  \item Climate negotiations as a multiplayer prisoner's dilemma
+  \item Voting systems and strategic behavior
+  \item Platform competition and winner-take-all markets
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Game Setup}
+\begin{itemize}
+  \item Players, strategies, and payoff matrices
+  \item Simultaneous vs.\ sequential games
+  \item Perfect vs.\ imperfect information
+\end{itemize}
+
+\subsection{Equilibrium}
+\begin{itemize}
+  \item Nash equilibrium and best-response analysis
+  \item Dominant strategies
+  \item Multiple equilibria
+  \item Pareto efficiency vs.\ Nash equilibrium
+\end{itemize}
+
+\subsection{The Prisoner's Dilemma}
+\begin{itemize}
+  \item Prisoner's dilemma structure and the tragedy of the commons
+  \item Collective action failures: arms races, overfishing, antibiotic resistance
+\end{itemize}
+
+\subsection{Repeated Games}
+\begin{itemize}
+  \item Finite vs.\ infinite horizon games
+  \item The Folk Theorem
+  \item Tit-for-tat and reputation mechanisms
+  \item Discount factors and the value of the future
+\end{itemize}
+
+\subsection{Mixed Strategies}
+\begin{itemize}
+  \item Pure vs.\ mixed strategies
+  \item Mixed strategy Nash equilibria
+  \item Zero-sum games and the minimax theorem
+  \item Inspection games
+\end{itemize}
+
+\subsection{Voting Systems}
+\begin{itemize}
+  \item Sincere vs.\ strategic voting
+  \item Plurality, Borda count, and Condorcet winner
+  \item Arrow's Impossibility Theorem
+  \item Duverger's Law
+\end{itemize}
+
+\subsection{Platform Competition}
+\begin{itemize}
+  \item Network effects and coordination games
+  \item Tipping points and winner-take-all dynamics
+  \item Switching costs and lock-in
+\end{itemize}
+
+\subsection{Bridge to Mechanism Design}
+\begin{itemize}
+  \item The limits of game theory: it describes what will happen
+  \item The mechanism design question: can we design better games?
+\end{itemize}
+
+\begin{tcolorbox}[databox,title={Data Sources}]
+\begin{itemize}
+  \item Our World in Data CO2 emissions by country
+  \item Climate Action Tracker compliance data
+  \item Bundeswahlleiter 2025 and post-election preference surveys
+  \item Our World in Data social media platform user data
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+\section{Lecture 4 --- Mechanism Design}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+How do you design a tax system, a voting rule, or a carbon market so
+that when everyone acts in their own self-interest, the collective
+outcome is good?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Applications}]
+\begin{itemize}
+  \item Auctions: carbon permit markets (EU ETS) and the Vickrey auction
+  \item Voting system design: approval voting and quadratic voting
+  \item Tax system design: optimal income taxation and the Laffer curve
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{The Mechanism Design Problem}
+\begin{itemize}
+  \item Social choice and private information
+  \item The revelation problem: getting agents to report truthfully
+  \item Mechanisms as rules mapping reports to outcomes
+\end{itemize}
+
+\subsection{Incentive Compatibility}
+\begin{itemize}
+  \item Dominant strategy incentive compatibility (DSIC)
+  \item Bayesian incentive compatibility
+  \item Why incentive compatibility is the core design requirement
+\end{itemize}
+
+\subsection{The Revelation Principle}
+\begin{itemize}
+  \item Direct vs.\ indirect mechanisms
+  \item The Revelation Principle: no loss of generality from direct mechanisms
+\end{itemize}
+
+\subsection{Truthful Mechanisms --- Auctions}
+\begin{itemize}
+  \item The four classic auction formats: English, Dutch, first-price, second-price
+  \item Why the Vickrey auction is truthful: the dominance argument
+  \item Revenue equivalence theorem
+  \item The winner's curse in common-value auctions
+  \item VCG mechanism for multiple goods
+\end{itemize}
+
+\subsection{Budget Balance}
+\begin{itemize}
+  \item Weak vs.\ strong budget balance
+  \item Myerson--Satterthwaite impossibility: efficiency, IC, and budget
+        balance cannot all be achieved simultaneously
+  \item Information rents: the cost of truthful revelation
+\end{itemize}
+
+\subsection{Optimal Mechanism Design}
+\begin{itemize}
+  \item Myerson's optimal auction and virtual valuations
+  \item Reserve prices and deliberate inefficiency
+  \item Social welfare maximization vs.\ revenue maximization
+\end{itemize}
+
+\subsection{Voting Mechanism Design}
+\begin{itemize}
+  \item Gibbard--Satterthwaite theorem: no non-trivial voting rule is
+        strategy-proof with three or more candidates
+  \item Approval voting and quadratic voting as partial solutions
+\end{itemize}
+
+\subsection{Tax System Design}
+\begin{itemize}
+  \item Optimal income taxation (Mirrlees framework)
+  \item The Laffer curve: revenue as a function of tax rate
+  \item Deadweight loss and efficiency cost of taxation
+  \item Carbon tax vs.\ cap-and-trade as competing mechanisms
+\end{itemize}
+
+\begin{tcolorbox}[databox,title={Data Sources}]
+\begin{itemize}
+  \item EU ETS carbon permit auction prices (EEX)
+  \item OECD marginal tax rate data by country
+  \item German election preference data (reused from Lecture 3)
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+\section{Lecture 5 --- Networks}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+Why did COVID spread explosively in northern Italy in February 2020
+while barely moving elsewhere in Europe at the same moment?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Applications}]
+\begin{itemize}
+  \item Social networks: community structure, polarization, and misinformation spread
+  \item Financial networks: interbank contagion and systemic risk
+  \item COVID contact networks and mobility-based policy
+  \item Brief: air transport and infrastructure network resilience
+\end{itemize}
+\end{tcolorbox}
+
+\subsection{Network Basics}
+\begin{itemize}
+  \item Nodes, edges, directed and weighted networks
+  \item Adjacency matrix representation
+  \item Network density
+\end{itemize}
+
+\subsection{Network Metrics}
+\begin{itemize}
+  \item Degree and degree distribution
+  \item Average path length and diameter
+  \item Clustering coefficient
+  \item Centrality: degree, betweenness, eigenvector, closeness
+\end{itemize}
+
+\subsection{Network Structures}
+\begin{itemize}
+  \item Random networks (Erd\H{o}s--R\'enyi)
+  \item Small-world networks (Watts--Strogatz): high clustering, short paths
+  \item Scale-free networks (Barab\'asi--Albert): power-law degree
+        distribution, preferential attachment
+  \item Core-periphery structure
+  \item Community structure and modularity
+\end{itemize}
+
+\subsection{Spreading Processes}
+\begin{itemize}
+  \item The SIR epidemic model: susceptible, infected, recovered
+  \item Basic reproduction number $R_0$
+  \item Herd immunity threshold
+  \item How network structure changes $R_0$
+  \item Network-adjusted vaccination: targeted vs.\ random strategies
+  \item Threshold models for information and behavior spread
+  \item Cascade failures
+\end{itemize}
+
+\subsection{Social Networks}
+\begin{itemize}
+  \item Homophily: like connects to like
+  \item Echo chambers and filter bubbles
+  \item Opinion dynamics (DeGroot model)
+  \item Polarization as a network phenomenon
+  \item Misinformation and hub amplification
+\end{itemize}
+
+\subsection{Financial Networks}
+\begin{itemize}
+  \item Counterparty risk and financial contagion
+  \item Fire-sale contagion
+  \item Systemic importance and too-interconnected-to-fail
+  \item The diversification paradox
+\end{itemize}
+
+\subsection{COVID as a Network Policy Problem}
+\begin{itemize}
+  \item Mobility data and contact network structure
+  \item How lockdowns changed network topology
+  \item Contact tracing as network surgery
+  \item Heterogeneous mixing by age group
+\end{itemize}
+
+\begin{tcolorbox}[databox,title={Data Sources}]
+\begin{itemize}
+  \item Stanford SNAP social network datasets
+  \item Google COVID-19 Community Mobility Reports
+  \item Our World in Data $R_{\text{eff}}$ estimates
+  \item Oxford COVID-19 Government Response Tracker
+  \item OpenFlights airport and route data
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+\section{Lecture 6 --- Complex Systems}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+Scientists have understood the physics of climate change for fifty
+years. Why does the system keep producing surprises --- and why is it
+so hard to govern?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Application}]
+Climate feedbacks, tipping points, and irreversibility as a complex
+system; energy technology adoption as an emergence phenomenon.
+\end{tcolorbox}
+
+\subsection{Emergence and Non-Equilibrium Dynamics}
+\begin{itemize}
+  \item Emergence: the whole is qualitatively different from the sum of its parts
+  \item Equilibrium vs.\ non-equilibrium systems
+  \item Dissipative structures: self-organized patterns maintained by energy flow
+  \item The atmosphere as a dissipative structure
+\end{itemize}
+
+\subsection{Feedback Loops}
+\begin{itemize}
+  \item Positive (amplifying) feedback: examples and dynamics
+  \item Negative (stabilizing) feedback: examples and dynamics
+  \item Causal loop diagrams
+  \item Delays and oscillations
+  \item Nonlinear feedback
+  \item Climate feedbacks: ice-albedo, water vapor, permafrost-methane,
+        Planck response, cloud feedbacks
+  \item Equilibrium climate sensitivity (ECS) and the feedback factor
+\end{itemize}
+
+\subsection{Tipping Points and Bifurcations}
+\begin{itemize}
+  \item Stable vs.\ unstable equilibria: the marble-in-a-bowl analogy
+  \item Bifurcation theory: qualitative change as parameters change
+  \item Saddle-node bifurcation (fold catastrophe)
+  \item Bifurcation diagrams: stable and unstable branches
+  \item IPCC tipping points: West Antarctic Ice Sheet, Greenland,
+        Amazon, AMOC, permafrost
+\end{itemize}
+
+\subsection{Hysteresis and Path Dependence}
+\begin{itemize}
+  \item Hysteresis: history-dependent system behavior
+  \item The hysteresis loop: forward and return paths differ
+  \item Path dependence in technology and institutions
+  \item Irreversibility and the cost of overshoot
+  \item Policy implications of irreversibility: the precautionary argument
+\end{itemize}
+
+\subsection{Critical Slowing Down}
+\begin{itemize}
+  \item Resilience as return rate
+  \item Critical slowing down near bifurcations
+  \item Statistical signatures: increasing variance and autocorrelation
+  \item Early warning signals in Arctic sea ice data
+  \item Limits of early warning: false positives and detection lag
+\end{itemize}
+
+\subsection{Agent-Based Models}
+\begin{itemize}
+  \item Agents, states, rules, and environment
+  \item Conway's Game of Life as minimal emergence
+  \item Schelling's segregation model: segregation without preferences for it
+  \item Climate models as agent-based models
+  \item Energy technology adoption as an ABM with network effects
+\end{itemize}
+
+\subsection{Power Laws and Extreme Events}
+\begin{itemize}
+  \item Power law distributions: $\PP(X>x)\sim x^{-\alpha}$
+  \item Self-organized criticality
+  \item Fat tails vs.\ Gaussian tails: why extremes matter more than intuition suggests
+  \item How mean shifts change tail probabilities
+  \item Cascading failures as the mechanism behind power laws
+\end{itemize}
+
+\subsection{Resilience and Adaptation}
+\begin{itemize}
+  \item Engineering resilience: return rate after disturbance
+  \item Ecological resilience: size of basin of attraction
+  \item Sources of resilience: diversity, redundancy, modularity
+  \item Sources of fragility: monoculture, tight coupling, efficiency optimization
+  \item Panarchy and adaptive cycles
+  \item Mitigation vs.\ adaptation as a resilience choice
+\end{itemize}
+
+\begin{tcolorbox}[databox,title={Data Sources}]
+\begin{itemize}
+  \item NOAA Mauna Loa CO2 record
+  \item NASA GISTEMP global temperature anomalies
+  \item NSIDC Arctic sea ice extent (September minimum)
+  \item European Climate Assessment extreme temperature data
+  \item IPCC AR6 tipping point assessments
+\end{itemize}
+\end{tcolorbox}
+
+% ============================================================
+\section{Lecture 7 --- Artificial Intelligence and Trustworthy AI}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+When an AI system decides whether you get a loan, a job, or a medical
+diagnosis --- how do you know whether to trust it?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Application}]
+AI in high-stakes decisions --- what AI is, how it learns, and the
+mathematics of trustworthiness: robustness, calibration, fairness, and
+interpretability.
+\end{tcolorbox}
+
+\subsection*{Topics \textit{(to be finalized in design session)}}
+\begin{itemize}
+  \item What AI is: optimization over a loss function
+  \item Supervised learning and generalization
+  \item Overfitting and the bias--variance tradeoff
+  \item Uncertainty quantification in AI predictions
+  \item Calibration of AI systems (connection to Lecture 1)
+  \item Adversarial robustness
+  \item Fairness definitions and their mathematical incompatibilities
+  \item Interpretability: feature importance and SHAP values
+  \item Reinforcement learning and reward specification
+  \item AI alignment as a mechanism design problem (connection to Lecture 4)
+\end{itemize}
+
+% ============================================================
+\section{Lecture 8 --- Ethics of Technology}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+When an algorithm shapes who gets a loan, who goes to prison, who sees
+which news, and who gets which medical treatment --- who is
+responsible, and how do we decide what is fair?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Application}]
+Algorithmic fairness in criminal justice and hiring; social media and
+democratic discourse; AI governance.
+\end{tcolorbox}
+
+\subsection*{Topics \textit{(to be finalized in design session)}}
+\begin{itemize}
+  \item Formal fairness definitions: demographic parity, equalized
+        odds, individual fairness, counterfactual fairness
+  \item Mathematical incompatibility of fairness criteria
+  \item Causality vs.\ correlation in fairness analysis
+  \item Arrow's Impossibility Theorem revisited (connection to Lecture 3)
+  \item Social welfare functions and preference aggregation
+  \item The limits of optimization for normative goals
+  \item Measurement theory: the problem of quantifying values
+  \item Risk scores and distributional effects
+\end{itemize}
+
+% ============================================================
+\section{Lecture 9 --- Optimization}
+% ============================================================
+
+\begin{tcolorbox}[qbox,title={Motivating Question}]
+How do companies route delivery trucks, how does your phone find the
+fastest path, and how do governments allocate scarce resources ---
+and what are the limits of these methods?
+\end{tcolorbox}
+
+\begin{tcolorbox}[appbox,title={Application}]
+Supply chain logistics, urban mobility, resource allocation under
+constraints, and gradient descent as the engine of AI.
+\end{tcolorbox}
+
+\subsection*{Topics \textit{(to be finalized in design session)}}
+\begin{itemize}
+  \item Objective functions and feasible sets
+  \item Unconstrained optimization: gradients and first-order conditions
+  \item Constrained optimization: Lagrange multipliers
+  \item Linear programming and the simplex method
+  \item Integer programming and combinatorial optimization
+  \item Convexity and why it matters
+  \item Gradient descent as the engine of machine learning
+  \item Multi-objective optimization and Pareto frontiers (connection to Lecture 2)
+  \item Computational complexity: why some problems are easy and others are hard
+  \item Heuristics and approximation algorithms
+\end{itemize}
+
+% ============================================================
+\section{Cross-Lecture Connections}
+% ============================================================
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{5cm}X@{}}
+\toprule
+\textbf{Theme} & \textbf{Lectures} \\
+\midrule
+Probability and uncertainty & 1, 2, 3, 6, 7 \\
+Optimization and objective functions & 2, 4, 7, 9 \\
+Utility and values & 2, 4, 7, 8 \\
+Nash equilibrium and incentives & 3, 4, 7 \\
+Bayesian reasoning & 1, 2, 5 \\
+Networks and cascades & 5, 6 \\
+Power laws and fat tails & 1, 5, 6 \\
+Tipping points and irreversibility & 3, 6, 8 \\
+Fairness and aggregation impossibility & 3, 4, 8 \\
+AI as a system & 6, 7, 8, 9 \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+% ============================================================
+\section{What Students Will Be Able to Do}
+% ============================================================
+
+\begin{enumerate}
+  \item Read a statistical claim and evaluate whether it is trustworthy
+  \item Frame a policy decision as a formal optimization problem with
+        objectives, uncertainties, and constraints
+  \item Recognize prisoner's dilemma and collective action structures
+        in real policy
+  \item Evaluate whether an institution is well-designed given its goals
+  \item Analyze how network structure affects spreading dynamics
+  \item Identify feedback loops, tipping points, and early warning
+        signals in complex systems
+  \item Ask an AI to perform quantitative analysis and critically
+        evaluate the result
+  \item Articulate the mathematical basis of fairness claims and
+        understand why they sometimes conflict
+\end{enumerate}
+
+\end{document}

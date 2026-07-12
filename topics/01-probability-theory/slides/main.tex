@@ -6,153 +6,19 @@
 
 \documentclass[11pt,aspectratio=169]{beamer}
 
-% ── FONTS ────────────────────────────────────────────────────
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{mathpazo}
-\usepackage[scaled=0.95]{helvet}
-\usefonttheme{serif}
+\usepackage{../../../beamer-style}
 
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{bm}
-\usepackage{booktabs}
-\usepackage{tabularx}
-
-% ── COLOR PALETTE ────────────────────────────────────────────
-\usepackage{xcolor}
-\definecolor{navy}{RGB}{15,40,80}
-\definecolor{gold}{RGB}{180,140,50}
-\definecolor{slate}{RGB}{70,90,110}
-\definecolor{pine}{RGB}{30,90,60}
-\definecolor{wine}{RGB}{120,30,50}
-\definecolor{plum}{RGB}{80,40,100}
-\definecolor{navytint}{RGB}{240,243,250}
-\definecolor{goldtint}{RGB}{252,249,238}
-\definecolor{pinetint}{RGB}{240,250,244}
-\definecolor{winetint}{RGB}{252,240,242}
-\definecolor{plumtint}{RGB}{246,240,252}
-\definecolor{slatetint}{RGB}{242,245,248}
-
-% ── BEAMER THEME ─────────────────────────────────────────────
-\usetheme{default}
-\setbeamertemplate{navigation symbols}{}
-\setbeamersize{text margin left=8mm,text margin right=8mm}
-
-\setbeamercolor{normal text}{fg=black,bg=white}
-\setbeamercolor{structure}{fg=navy}
-\setbeamercolor{alerted text}{fg=wine}
-\setbeamercolor{example text}{fg=pine}
-\setbeamercolor{title}{fg=navy}
-\setbeamercolor{subtitle}{fg=slate}
-\setbeamercolor{author}{fg=slate}
-\setbeamercolor{institute}{fg=slate}
-\setbeamercolor{date}{fg=slate}
-\setbeamercolor{frametitle}{fg=navy,bg=white}
-\setbeamercolor{section in toc}{fg=navy}
-\setbeamercolor{subsection in toc}{fg=slate}
-\setbeamercolor{footline}{fg=slate,bg=white}
-\setbeamercolor{page number in head/foot}{fg=slate}
-\setbeamercolor{itemize item}{fg=gold}
-\setbeamercolor{itemize subitem}{fg=slate}
-\setbeamercolor{itemize subsubitem}{fg=slate}
-\setbeamertemplate{itemize item}{\textbullet}
-\setbeamertemplate{itemize subitem}{--}
-
-\setbeamercolor{block title}{fg=navy,bg=navytint}
-\setbeamercolor{block body}{fg=black,bg=navytint}
-\setbeamercolor{block title example}{fg=pine,bg=pinetint}
-\setbeamercolor{block body example}{fg=black,bg=pinetint}
-\setbeamercolor{block title alerted}{fg=wine,bg=winetint}
-\setbeamercolor{block body alerted}{fg=black,bg=winetint}
-\setbeamertemplate{blocks}[rounded][shadow=false]
-
-% ── FRAME TITLE ──────────────────────────────────────────────
-\setbeamerfont{frametitle}{series=\bfseries,size=\large}
-\setbeamertemplate{frametitle}{
-  \vspace{2pt}
-  \insertframetitle\\[-4pt]
-  {\color{gold}\rule{\linewidth}{1.2pt}}
-}
-
-% ── FOOTLINE ─────────────────────────────────────────────────
-\setbeamertemplate{footline}{
-  \leavevmode
-  \hbox{%
-    \begin{beamercolorbox}[wd=.38\paperwidth,ht=2.6ex,dp=1.2ex,leftskip=8mm]{footline}
-      \usebeamerfont{footline}\scriptsize\itshape\insertshorttitle
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.44\paperwidth,ht=2.6ex,dp=1.2ex,center]{footline}
-      \usebeamerfont{footline}\scriptsize\insertsectionhead
-    \end{beamercolorbox}%
-    \begin{beamercolorbox}[wd=.18\paperwidth,ht=2.6ex,dp=1.2ex,right,rightskip=8mm]{footline}
-      \usebeamerfont{footline}\scriptsize\insertframenumber/\inserttotalframenumber
-    \end{beamercolorbox}%
-  }%
-  \color{gold!70}\hrule height 0.4pt
-}
-
-% ── TITLE PAGE ───────────────────────────────────────────────
-\setbeamertemplate{title page}{
-  \vfill
-  {\color{gold}\rule{\linewidth}{1.2pt}}\\[14pt]
-  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle}\\[4pt]
-  {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\itshape\insertsubtitle}\\[18pt]
-  {\color{gold}\rule{\linewidth}{1.2pt}}\\[18pt]
-  {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor}\\[4pt]
-  {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute}\\[10pt]
-  {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate}
-  \vfill
-}
-
-% ── SECTION DIVIDER ──────────────────────────────────────────
-\AtBeginSection[]{
-  \begin{frame}[plain,noframenumbering]
-    \begin{columns}[c]
-      \column{0.06\textwidth}
-        \color{gold}\rule{3pt}{2.2cm}
-      \column{0.9\textwidth}
-        {\usebeamerfont{title}\color{navy}\bfseries\LARGE
-         \thesection\quad\insertsectionhead}
-    \end{columns}
-  \end{frame}
-}
-
-% ── SIX-BOX TAXONOMY ──────────────────────────────────────────
-\usepackage[most]{tcolorbox}
-\tcbset{
-  slidebox/.style={
-    enhanced, sharp corners, boxrule=0pt, leftrule=3pt,
-    left=8pt, right=6pt, top=5pt, bottom=5pt,
-    fonttitle=\bfseries\normalsize, coltitle=black,
-    attach boxed title to top left={yshift=-2pt, xshift=6pt},
-    boxed title style={sharp corners, colback=white,
-                        boxrule=0pt, left=2pt, right=2pt},
-  },
-  defbox/.style={slidebox, colback=navytint,  colframe=navy},
-  thmbox/.style={slidebox, colback=pinetint,  colframe=pine},
-  propbox/.style={slidebox,colback=winetint,  colframe=wine},
-  exbox/.style={ slidebox, colback=goldtint,  colframe=gold},
-  intbox/.style={slidebox, colback=plumtint,  colframe=plum},
-  rembox/.style={slidebox, colback=slatetint, colframe=slate},
-}
-
-% ── MATH MACROS ──────────────────────────────────────────────
-\newcommand{\RR}{\mathbb{R}}
-\newcommand{\NN}{\mathbb{N}}
-\newcommand{\EE}{\mathbb{E}}
-\newcommand{\PP}{\mathbb{P}}
+% ── Document-specific macros ─────────────────────────────────
 \newcommand{\Var}{\operatorname{Var}}
 \newcommand{\Cov}{\operatorname{Cov}}
 \newcommand{\calF}{\mathcal{F}}
-\newcommand{\bs}[1]{\boldsymbol{#1}}
-\newcommand{\defeq}{\coloneqq}
 \newcommand{\iid}{\text{i.i.d.}}
 \newcommand{\ind}{\perp\!\!\!\perp}
 
 \title[Probability \& Statistics]{Lecture 1 --- Probability and Statistics}
 \subtitle{Lecture Slides}
-\author{}
-\institute{}
+\author{~}
+\institute{~}
 \date{\today}
 
 % ============================================================

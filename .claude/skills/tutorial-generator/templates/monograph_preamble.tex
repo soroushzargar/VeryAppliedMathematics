@@ -6,17 +6,20 @@
 %
 %  PURPOSE
 %  -------
-%  This file is a self-documenting style anchor. It captures every
-%  design decision made in the Game Theory & Mechanism Design
-%  monograph so that the same look, feel, and content philosophy
-%  can be faithfully reproduced in any future technical document.
+%  This file is a self-documenting demo of the shared monograph
+%  style. It explains every design decision made in the Game Theory
+%  & Mechanism Design monograph so the same look, feel, and content
+%  philosophy can be faithfully reproduced in any future document —
+%  and it compiles standalone as a worked example of the style.
 %
 %  HOW TO USE
 %  ----------
-%  1. Copy the PREAMBLE section (up to \begin{document}) verbatim
-%     into your new document.
-%  2. Read the DESIGN RATIONALE sections to understand WHY each
-%     choice was made — so you can adapt intelligently, not blindly.
+%  1. The actual style lives in `monograph-style.sty` at the project
+%     root. Load it with `\usepackage{...}` (see below) — do not
+%     copy a preamble into a new document.
+%  2. Read the DESIGN RATIONALE sections below to understand WHY
+%     each choice was made — so you can adapt intelligently, not
+%     blindly.
 %  3. Use the BOX TAXONOMY table to decide which box type to use
 %     for each piece of content.
 %  4. Follow the WRITING PHILOSOPHY section for prose and structure.
@@ -25,259 +28,13 @@
 
 \documentclass[11pt,a4paper,oneside]{article}
 
-% ── FONTS ────────────────────────────────────────────────────
-%
-%  CHOICE: mathpazo (Palatino) for body and math.
-%
-%  RATIONALE: Palatino was designed by Hermann Zapf for long-form
-%  reading. Its wider letterforms and generous x-height make it
-%  more readable than Computer Modern at 11pt. Mathpazo extends
-%  Palatino into math mode so symbols match the text font
-%  seamlessly. The helvet package provides a sans-serif companion
-%  (used only for tiny labels, never body text). linespread=1.08
-%  adds breathing room without the excess whitespace of 1.5.
-%
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{mathpazo}
-\usepackage[scaled=0.95]{helvet}
-\linespread{1.08}
-
-% ── PAGE GEOMETRY ────────────────────────────────────────────
-%
-%  CHOICE: 3cm top/bottom, 3.2cm left/right.
-%
-%  RATIONALE: The classic rule of thumb is that the text block
-%  should occupy roughly 60-65% of the page width. At A4 (210mm),
-%  3.2cm margins give a 148mm text block — close to the golden
-%  ratio. Wider margins than default LaTeX (which is notoriously
-%  narrow) improve readability and give the page air. headheight
-%  must be set explicitly when using fancyhdr with a non-default
-%  font size.
-%
-\usepackage[
-  top=3cm, bottom=3cm,
-  left=3.2cm, right=3.2cm,
-  headheight=15pt
-]{geometry}
-
-% ── MATH PACKAGES ────────────────────────────────────────────
-\usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage{bm}   % \bm for bold math symbols (vectors, matrices)
-
-% ── COLOR PALETTE ────────────────────────────────────────────
-%
-%  CHOICE: Deep navy + muted gold as primaries; pine, wine, plum,
-%  slate as box-type accents.
-%
-%  RATIONALE: The palette is built around a single primary hue
-%  (navy, RGB 15/40/80) and a single accent (gold, RGB 180/140/50).
-%  These are desaturated versions of the classic academic navy/gold
-%  found in university branding — professional without being garish.
-%  Each box type gets its own accent from the same cool-warm family:
-%  pine (definitions), gold (examples), wine (propositions), plum
-%  (intuition), slate (remarks). All tints are computed at ~95%
-%  white so backgrounds never overwhelm text. The system is
-%  memorable: green=definitions, gold=examples, purple=intuition.
-%
-\usepackage{xcolor}
-\definecolor{navy}{RGB}{15,40,80}       % primary: section headers, links
-\definecolor{gold}{RGB}{180,140,50}     % accent: rules, section bar, examples
-\definecolor{slate}{RGB}{70,90,110}     % neutral: subsection headers, footers
-\definecolor{pine}{RGB}{30,90,60}       % theorem/definition boxes
-\definecolor{wine}{RGB}{120,30,50}      % proposition/warning boxes
-\definecolor{plum}{RGB}{80,40,100}      % intuition boxes
-% Tints (near-white backgrounds for boxes)
-\definecolor{navytint}{RGB}{240,243,250}
-\definecolor{goldtint}{RGB}{252,249,238}
-\definecolor{pinetint}{RGB}{240,250,244}
-\definecolor{winetint}{RGB}{252,240,242}
-\definecolor{plumtint}{RGB}{246,240,252}
-\definecolor{slatetint}{RGB}{242,245,248}
-
-% ── TCOLORBOX — THE BOX SYSTEM ───────────────────────────────
-%
-%  CHOICE: Left-bar boxes with tinted backgrounds.
-%
-%  RATIONALE: Heavy full-color boxes (common in textbooks) draw
-%  too much attention and interrupt reading flow. A thin 3pt left
-%  rule with a near-white tinted background marks the box type
-%  without shouting. The title floats above the left edge on a
-%  white background — this avoids the awkward colored-title-bar
-%  look of many tcolorbox styles. breakable=true allows boxes to
-%  span page breaks cleanly.
-%
-%  BOX TAXONOMY:
-%  ┌──────────┬───────────┬──────────────────────────────────┐
-%  │ Box type │ Color     │ Use for                          │
-%  ├──────────┼───────────┼──────────────────────────────────┤
-%  │ defbox   │ navy/blue │ Formal definitions               │
-%  │ thmbox   │ pine/green│ Theorems, lemmas, corollaries    │
-%  │ propbox  │ wine/red  │ Propositions, negative results   │
-%  │ exbox    │ gold      │ Examples, worked problems        │
-%  │ intbox   │ plum      │ Intuition, informal explanations │
-%  │ rembox   │ slate     │ Remarks, caveats, asides         │
-%  └──────────┴───────────┴──────────────────────────────────┘
-%
-\usepackage[most]{tcolorbox}
-\tcbset{
-  monographbox/.style={
-    enhanced, breakable, sharp corners,
-    boxrule=0pt, leftrule=3pt,
-    left=10pt, right=8pt, top=7pt, bottom=7pt,
-    fonttitle=\bfseries\small, coltitle=black,
-    attach boxed title to top left={yshift=-2pt, xshift=6pt},
-    boxed title style={sharp corners, colback=white,
-                       boxrule=0pt, left=2pt, right=2pt},
-  },
-  defbox/.style={monographbox, colback=navytint,  colframe=navy},
-  thmbox/.style={monographbox, colback=pinetint,  colframe=pine},
-  propbox/.style={monographbox,colback=winetint,  colframe=wine},
-  exbox/.style={ monographbox, colback=goldtint,  colframe=gold},
-  intbox/.style={monographbox, colback=plumtint,  colframe=plum},
-  rembox/.style={monographbox, colback=slatetint, colframe=slate},
-}
-
-% ── THEOREM ENVIRONMENTS ─────────────────────────────────────
-%
-%  RATIONALE: amsthm environments are used for internal LaTeX
-%  cross-referencing (cleveref, hyperref) but are NOT rendered
-%  directly. Instead, content is placed inside the tcolorbox
-%  environments above, which provide the visual styling. The
-%  theorem counter is shared ([theorem]) to give a single unified
-%  numbering stream: Definition 2.1, Theorem 2.2, Example 2.3 —
-%  making cross-references unambiguous without section repetition.
-%
-\newtheoremstyle{myplain}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{.5em}{}
-\theoremstyle{myplain}
-\newtheorem{theorem}{Theorem}[section]
-\newtheorem{proposition}[theorem]{Proposition}
-\newtheorem{lemma}[theorem]{Lemma}
-\newtheorem{corollary}[theorem]{Corollary}
-\newtheoremstyle{mydef}{5pt}{5pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
-\theoremstyle{mydef}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{example}[theorem]{Example}
-\newtheorem{remark}[theorem]{Remark}
-
-% ── LISTS ────────────────────────────────────────────────────
-\usepackage{enumitem}
-\setlist[itemize]{leftmargin=1.4em, topsep=3pt, itemsep=1pt, parsep=0pt}
-\setlist[enumerate]{leftmargin=1.4em, topsep=3pt, itemsep=1pt, parsep=0pt}
-
-% ── TABLES ───────────────────────────────────────────────────
-\usepackage{booktabs, array, tabularx, multirow}
-
-% ── SECTION FORMATTING ───────────────────────────────────────
-%
-%  CHOICE: Vertical gold bar beside section number; navy bold title;
-%  thin navy rule underneath. Subsections in slate, no decorations.
-%
-%  RATIONALE: The gold bar serves as a visual anchor for the eye
-%  when scanning the page. It connects section numbers to titles
-%  without extra whitespace. The thin underrule separates the
-%  heading from body text at a single horizontal line, keeping the
-%  design clean. Subsections lose the bar to indicate hierarchy.
-%  All heading text is colored (never black) to reinforce the
-%  navy/slate palette throughout.
-%
-\usepackage{titlesec}
-\titleformat{\section}
-  {\large\bfseries\color{navy}}
-  {\color{gold}\rule[-3pt]{3pt}{14pt}\hspace{6pt}\thesection}
-  {0.6em}{}
-  [\vspace{2pt}{\color{navy!30}\hrule height 0.4pt}\vspace{2pt}]
-\titleformat{\subsection}
-  {\normalsize\bfseries\color{slate}}{\thesubsection}{0.6em}{}
-\titleformat{\subsubsection}
-  {\normalsize\itshape\color{slate}}{\thesubsubsection}{0.6em}{}
-\titlespacing*{\section}{0pt}{18pt}{8pt}
-\titlespacing*{\subsection}{0pt}{12pt}{5pt}
-
-% ── HEADER / FOOTER ──────────────────────────────────────────
-%
-%  CHOICE: Document title (italic, slate) on left; page number on
-%  right; thin gold rule as separator.
-%
-%  RATIONALE: Running headers orient the reader in a long document.
-%  Slate keeps them visually subordinate to the body. The gold rule
-%  echoes the section heading bars, tying the design together. No
-%  footer — page numbers in the header are sufficient.
-%
-\usepackage{fancyhdr}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[L]{\small\color{slate}\textit{Theory \& Intuition Monograph}}
-\fancyhead[R]{\small\color{slate}\thepage}
-\renewcommand{\headrulewidth}{0.3pt}
-\renewcommand{\headrule}{\color{gold!70}\hrule height\headrulewidth}
-
-% ── TABLE OF CONTENTS ────────────────────────────────────────
-\usepackage{tocloft}
-\renewcommand{\cftsecfont}{\bfseries\color{navy}}
-\renewcommand{\cftsecpagefont}{\bfseries\color{navy}}
-\renewcommand{\cftsubsecfont}{\color{slate}}
-\renewcommand{\cftsubsecpagefont}{\color{slate}}
-\setlength{\cftsecindent}{0pt}
-\setlength{\cftsubsecindent}{1.5em}
-
-% ── TIKZ ─────────────────────────────────────────────────────
-\usepackage{tikz}
-\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
-
-% ── HYPERREF ─────────────────────────────────────────────────
-%
-%  RATIONALE: Internal links in navy (matches headings); citation
-%  links in pine (matches theorem boxes); URL links in plum.
-%  Bookmarks enabled for PDF navigation. Always load hyperref last
-%  (except cleveref which must follow it).
-%
-\usepackage[
-  colorlinks=true,
-  linkcolor=navy,
-  citecolor=pine,
-  urlcolor=plum,
-  bookmarks=true,
-  pdftitle={Style Anchor — Theory and Intuition Monograph}
-]{hyperref}
-\usepackage{cleveref}
-
-% ── ABSTRACT ─────────────────────────────────────────────────
-\usepackage{abstract}
-\renewcommand{\abstractnamefont}{\bfseries\color{navy}}
-\renewcommand{\abstracttextfont}{\small\itshape}
-
-% ── EPIGRAPH ─────────────────────────────────────────────────
-\usepackage{epigraph}
-\setlength{\epigraphwidth}{0.62\textwidth}
-\renewcommand{\epigraphflush}{center}
-
-% ── MATH MACROS ──────────────────────────────────────────────
-%
-%  NOTATION CONVENTIONS (must be preserved in all derivatives):
-%  \bs{x}     bold symbol — vectors and matrices
-%  \mathcal{} calligraphic — sets, spaces, mechanisms
-%  \mathbb{}  blackboard bold — number sets (R, N, E, P)
-%  \defeq     := definition equality (from mathtools)
-%
-\newcommand{\RR}{\mathbb{R}}
-\newcommand{\NN}{\mathbb{N}}
-\newcommand{\EE}{\mathbb{E}}
-\newcommand{\PP}{\mathbb{P}}
-\newcommand{\bs}[1]{\boldsymbol{#1}}
-\newcommand{\defeq}{\coloneqq}
-
-% ── LINE BREAKING ────────────────────────────────────────────
-%
-%  RATIONALE: LaTeX's default hyphenation is strict. \hfuzz=15pt
-%  suppresses overfull-hbox warnings for minor overruns (< 15pt).
-%  \tolerance and \emergencystretch let TeX stretch inter-word
-%  spacing slightly before declaring a bad line, reducing ugly
-%  hyphenation in justified text.
-%
-\hfuzz=15pt
-\tolerance=1500
-\emergencystretch=1.5em
+% The style (fonts, colors, box types, theorem environments, section
+% formatting, headers, hyperref, math macros) is defined once in
+% monograph-style.sty at the project root and shared by every topic.
+% The path below is relative to this file's own location.
+\usepackage{../../../../monograph-style}
+\hypersetup{pdftitle={Style Anchor — Theory and Intuition Monograph}}
+\renewcommand{\MonographHeaderTitle}{Theory \& Intuition Monograph}
 
 % ============================================================
 \begin{document}

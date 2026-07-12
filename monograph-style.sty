@@ -1,0 +1,207 @@
+% ============================================================
+%  monograph-style.sty
+%  "Theory & Intuition" Academic Monograph style
+%  Derived from: Game Theory & Mechanism Design (v3)
+% ============================================================
+%
+%  USAGE
+%  -----
+%    \documentclass[11pt,a4paper,oneside]{article}
+%    \usepackage{../../../monograph-style}   % path relative to topics/<topic>/reference/
+%    \hypersetup{pdftitle={Your Document Title}}
+%    \renewcommand{\MonographHeaderTitle}{Your Running Header}
+%    \begin{document}
+%    ...
+%
+%  Defines the six box types (defbox, thmbox, propbox, exbox, intbox,
+%  rembox), theorem environments, section/header formatting, the
+%  navy/gold/slate/pine/wine/plum palette, and the standard math
+%  macros (\RR, \NN, \EE, \PP, \bs, \defeq). Document-specific
+%  macros (e.g. \Var, \calF) belong in the calling .tex file, not here.
+%
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{monograph-style}[2026/07/12 Theory & Intuition monograph style]
+
+% ── FONTS ────────────────────────────────────────────────────
+%  Palatino (mathpazo) for body and math: wider letterforms and a
+%  generous x-height read better than Computer Modern at 11pt, and
+%  mathpazo keeps math symbols visually consistent with the body text.
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{mathpazo}
+\RequirePackage[scaled=0.95]{helvet}
+\linespread{1.08}
+
+% ── PAGE GEOMETRY ────────────────────────────────────────────
+%  3.2cm side margins keep the text block near the classic ~60-65%
+%  of page width recommended for readability.
+\RequirePackage[
+  top=3cm, bottom=3cm,
+  left=3.2cm, right=3.2cm,
+  headheight=15pt
+]{geometry}
+
+% ── MATH PACKAGES ────────────────────────────────────────────
+\RequirePackage{amsmath,amssymb,amsthm,mathtools}
+\RequirePackage{bm}   % \bm for bold math symbols (vectors, matrices)
+
+% ── COLOR PALETTE ────────────────────────────────────────────
+%  Navy + gold as primaries; pine, wine, plum, slate as box accents.
+%  green=definitions/theorems, gold=examples, purple=intuition.
+\RequirePackage{xcolor}
+\definecolor{navy}{RGB}{15,40,80}       % primary: section headers, links
+\definecolor{gold}{RGB}{180,140,50}     % accent: rules, section bar, examples
+\definecolor{slate}{RGB}{70,90,110}     % neutral: subsection headers, footers
+\definecolor{pine}{RGB}{30,90,60}       % theorem/definition boxes
+\definecolor{wine}{RGB}{120,30,50}      % proposition/warning boxes
+\definecolor{plum}{RGB}{80,40,100}      % intuition boxes
+\definecolor{navytint}{RGB}{240,243,250}
+\definecolor{goldtint}{RGB}{252,249,238}
+\definecolor{pinetint}{RGB}{240,250,244}
+\definecolor{winetint}{RGB}{252,240,242}
+\definecolor{plumtint}{RGB}{246,240,252}
+\definecolor{slatetint}{RGB}{242,245,248}
+
+% ── TCOLORBOX — THE BOX SYSTEM ───────────────────────────────
+%  Left-bar boxes with tinted backgrounds mark content type without
+%  the visual noise of full-color boxes.
+%
+%  BOX TAXONOMY:
+%    defbox   navy/blue  -- formal definitions
+%    thmbox   pine/green -- theorems, lemmas, corollaries
+%    propbox  wine/red   -- propositions, negative results
+%    exbox    gold       -- examples, worked problems
+%    intbox   plum       -- intuition, informal explanations
+%    rembox   slate      -- remarks, caveats, asides
+\RequirePackage[most]{tcolorbox}
+\tcbset{
+  monographbox/.style={
+    enhanced, breakable, sharp corners,
+    boxrule=0pt, leftrule=3pt,
+    left=10pt, right=8pt, top=7pt, bottom=7pt,
+    fonttitle=\bfseries\small, coltitle=black,
+    attach boxed title to top left={yshift=-2pt, xshift=6pt},
+    boxed title style={sharp corners, colback=white,
+                       boxrule=0pt, left=2pt, right=2pt},
+  },
+  defbox/.style={monographbox, colback=navytint,  colframe=navy},
+  thmbox/.style={monographbox, colback=pinetint,  colframe=pine},
+  propbox/.style={monographbox,colback=winetint,  colframe=wine},
+  exbox/.style={ monographbox, colback=goldtint,  colframe=gold},
+  intbox/.style={monographbox, colback=plumtint,  colframe=plum},
+  rembox/.style={monographbox, colback=slatetint, colframe=slate},
+}
+
+% ── THEOREM ENVIRONMENTS ─────────────────────────────────────
+%  amsthm environments exist for cross-referencing (cleveref,
+%  hyperref) only; content is placed inside the tcolorbox
+%  environments above, which provide the visual styling. A single
+%  shared counter ([theorem]) gives one unified numbering stream.
+\newtheoremstyle{myplain}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{myplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{mydef}{5pt}{5pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{mydef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+% ── LISTS ────────────────────────────────────────────────────
+\RequirePackage{enumitem}
+\setlist[itemize]{leftmargin=1.4em, topsep=3pt, itemsep=1pt, parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em, topsep=3pt, itemsep=1pt, parsep=0pt}
+
+% ── TABLES ───────────────────────────────────────────────────
+\RequirePackage{booktabs, array, tabularx, multirow, longtable}
+
+% ── SECTION FORMATTING ───────────────────────────────────────
+%  Vertical gold bar beside the section number anchors the eye when
+%  scanning; a thin navy underrule closes the heading block.
+%  Subsections drop the bar to indicate hierarchy.
+\RequirePackage{titlesec}
+\titleformat{\section}
+  {\large\bfseries\color{navy}}
+  {\color{gold}\rule[-3pt]{3pt}{14pt}\hspace{6pt}\thesection}
+  {0.6em}{}
+  [\vspace{2pt}{\color{navy!30}\hrule height 0.4pt}\vspace{2pt}]
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{slate}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}
+  {\normalsize\itshape\color{slate}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+
+% ── HEADER / FOOTER ──────────────────────────────────────────
+%  Document title (italic, slate) on the left, page number on the
+%  right, thin gold rule as separator. Override \MonographHeaderTitle
+%  per document with \renewcommand.
+\newcommand{\MonographHeaderTitle}{Theory \& Intuition Monograph}
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textit{\MonographHeaderTitle}}
+\fancyhead[R]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\color{gold!70}\hrule height\headrulewidth}
+
+% ── TABLE OF CONTENTS ────────────────────────────────────────
+\RequirePackage{tocloft}
+\renewcommand{\cftsecfont}{\bfseries\color{navy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{navy}}
+\renewcommand{\cftsubsecfont}{\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\color{slate}}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.5em}
+\setcounter{tocdepth}{2}
+
+% ── TIKZ ─────────────────────────────────────────────────────
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+
+% ── HYPERREF ─────────────────────────────────────────────────
+%  Internal links in navy (matches headings); citation links in pine
+%  (matches theorem boxes); URL links in plum. Set pdftitle per
+%  document with \hypersetup{pdftitle=...} after loading this style.
+\RequirePackage[
+  colorlinks=true,
+  linkcolor=navy,
+  citecolor=pine,
+  urlcolor=plum,
+  bookmarks=true
+]{hyperref}
+\RequirePackage{cleveref}
+
+% ── ABSTRACT ─────────────────────────────────────────────────
+\RequirePackage{abstract}
+\renewcommand{\abstractnamefont}{\bfseries\color{navy}}
+\renewcommand{\abstracttextfont}{\small\itshape}
+
+% ── EPIGRAPH ─────────────────────────────────────────────────
+\RequirePackage{epigraph}
+\setlength{\epigraphwidth}{0.62\textwidth}
+\renewcommand{\epigraphflush}{center}
+
+% ── MATH MACROS ──────────────────────────────────────────────
+%  NOTATION CONVENTIONS (preserved across all documents using this
+%  style): \bs{x} bold symbol (vectors/matrices); \mathcal{} for
+%  sets/spaces; \mathbb{} for number sets; \defeq for := .
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\defeq}{\coloneqq}
+
+% ── LINE BREAKING ────────────────────────────────────────────
+%  Let TeX stretch inter-word spacing slightly before declaring a bad
+%  line, reducing ugly hyphenation in justified text.
+\hfuzz=15pt
+\tolerance=1500
+\emergencystretch=1.5em
+
+\endinput
