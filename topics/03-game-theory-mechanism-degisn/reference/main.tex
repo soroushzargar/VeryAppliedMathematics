@@ -1,0 +1,1942 @@
+% ============================================================
+%  Game Theory & Mechanism Design: A Comprehensive Introduction
+%  Template v3 — Academic Monograph Style (enriched content)
+% ============================================================
+\documentclass[11pt,a4paper,oneside]{article}
+
+% ── Fonts ────────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{mathpazo}
+\usepackage[scaled=0.95]{helvet}
+\linespread{1.08}
+
+% ── Page Layout ──────────────────────────────────────────────
+\usepackage[top=3cm,bottom=3cm,left=3.2cm,right=3.2cm,headheight=15pt]{geometry}
+
+% ── Math ─────────────────────────────────────────────────────
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{bm}
+
+% ── Colors ───────────────────────────────────────────────────
+\usepackage{xcolor}
+\definecolor{navy}{RGB}{15,40,80}
+\definecolor{gold}{RGB}{180,140,50}
+\definecolor{slate}{RGB}{70,90,110}
+\definecolor{pine}{RGB}{30,90,60}
+\definecolor{wine}{RGB}{120,30,50}
+\definecolor{plum}{RGB}{80,40,100}
+\definecolor{navytint}{RGB}{240,243,250}
+\definecolor{goldtint}{RGB}{252,249,238}
+\definecolor{pinetint}{RGB}{240,250,244}
+\definecolor{winetint}{RGB}{252,240,242}
+\definecolor{plumtint}{RGB}{246,240,252}
+\definecolor{slatetint}{RGB}{242,245,248}
+
+% ── tcolorbox ────────────────────────────────────────────────
+\usepackage[most]{tcolorbox}
+\tcbset{
+  monographbox/.style={enhanced,breakable,sharp corners,boxrule=0pt,
+    leftrule=3pt,left=10pt,right=8pt,top=7pt,bottom=7pt,
+    fonttitle=\bfseries\small,coltitle=black,
+    attach boxed title to top left={yshift=-2pt,xshift=6pt},
+    boxed title style={sharp corners,colback=white,boxrule=0pt,left=2pt,right=2pt}},
+  defbox/.style={monographbox,colback=navytint,colframe=navy},
+  thmbox/.style={monographbox,colback=pinetint,colframe=pine},
+  propbox/.style={monographbox,colback=winetint,colframe=wine},
+  exbox/.style={monographbox,colback=goldtint,colframe=gold},
+  intbox/.style={monographbox,colback=plumtint,colframe=plum},
+  rembox/.style={monographbox,colback=slatetint,colframe=slate},
+}
+
+% ── Theorems ─────────────────────────────────────────────────
+\newtheoremstyle{myplain}{5pt}{5pt}{\itshape}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{myplain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheoremstyle{mydef}{5pt}{5pt}{\normalfont}{}{\bfseries}{.}{.5em}{}
+\theoremstyle{mydef}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+% ── Lists, Tables ────────────────────────────────────────────
+\usepackage{enumitem}
+\setlist[itemize]{leftmargin=1.4em,topsep=3pt,itemsep=1pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.4em,topsep=3pt,itemsep=1pt,parsep=0pt}
+\usepackage{booktabs,array,tabularx,multirow}
+
+% ── Section Formatting ───────────────────────────────────────
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries\color{navy}}
+  {\color{gold}\rule[-3pt]{3pt}{14pt}\hspace{6pt}\thesection}{0.6em}{}
+  [\vspace{2pt}{\color{navy!30}\hrule height 0.4pt}\vspace{2pt}]
+\titleformat{\subsection}{\normalsize\bfseries\color{slate}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalsize\itshape\color{slate}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+
+% ── Headers/Footers ──────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{slate}\textit{Game Theory \& Mechanism Design}}
+\fancyhead[R]{\small\color{slate}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\color{gold!70}\hrule height\headrulewidth}
+
+% ── TOC ──────────────────────────────────────────────────────
+\usepackage{tocloft}
+\renewcommand{\cftsecfont}{\bfseries\color{navy}}
+\renewcommand{\cftsecpagefont}{\bfseries\color{navy}}
+\renewcommand{\cftsubsecfont}{\color{slate}}
+\renewcommand{\cftsubsecpagefont}{\color{slate}}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.5em}
+
+% ── TikZ ─────────────────────────────────────────────────────
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,shapes.geometric}
+
+% ── Hyperref ─────────────────────────────────────────────────
+\usepackage[colorlinks=true,linkcolor=navy,citecolor=pine,urlcolor=plum,
+  bookmarks=true,pdftitle={Game Theory and Mechanism Design}]{hyperref}
+\usepackage{cleveref}
+
+% ── Abstract ─────────────────────────────────────────────────
+\usepackage{abstract}
+\renewcommand{\abstractnamefont}{\bfseries\color{navy}}
+\renewcommand{\abstracttextfont}{\small\itshape}
+
+% ── Epigraph ─────────────────────────────────────────────────
+\usepackage{epigraph}
+\setlength{\epigraphwidth}{0.62\textwidth}
+\renewcommand{\epigraphflush}{center}
+
+% ── Macros ───────────────────────────────────────────────────
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\calT}{\mathcal{T}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calC}{\mathcal{C}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calL}{\mathcal{L}}
+\newcommand{\calM}{\mathcal{M}}
+\newcommand{\bs}[1]{\boldsymbol{#1}}
+\newcommand{\defeq}{\coloneqq}
+
+\hfuzz=15pt
+\tolerance=1500
+\emergencystretch=1.5em
+
+% ============================================================
+\begin{document}
+
+% ── Title Page ───────────────────────────────────────────────
+\begin{titlepage}
+\thispagestyle{empty}
+\vspace{0.3cm}
+
+\begin{minipage}[t]{0.04\textwidth}
+\color{gold}\rule{3pt}{8cm}
+\end{minipage}
+\hspace{0.015\textwidth}
+\begin{minipage}[t]{0.92\textwidth}
+\vspace{0.3cm}
+{\fontsize{28}{34}\selectfont\bfseries\color{navy}
+Game Theory \&\\[4pt] Mechanism Design}\\[1.2em]
+{\Large\color{slate}\itshape A Comprehensive Introduction}\\[2.5em]
+{\normalsize\color{slate}
+From strategic reasoning and Nash equilibrium\\
+to the art of designing incentives ---\\
+covering all core theory and modern advanced topics.}
+\end{minipage}
+
+\vfill
+\begin{center}
+\color{gold}\rule{3cm}{0.5pt}\quad$\diamond$\quad\rule{3cm}{0.5pt}
+\end{center}
+\vspace{1.2cm}
+\begin{center}
+{\small\color{slate}
+\textit{A self-contained monograph suitable for readers}\\[2pt]
+\textit{with undergraduate mathematics background.}\\[1.8em]
+{\color{navy!50}\rule{4cm}{0.3pt}}\\[1em]
+\today}
+\end{center}
+\vspace{0.8cm}
+\end{titlepage}
+
+\newpage
+\thispagestyle{fancy}
+\begin{abstract}
+This monograph provides a comprehensive, mathematically rigorous yet
+intuition-first treatment of game theory and mechanism design. Starting
+from scratch --- the very notion of a strategic situation --- it builds
+to the modern research frontier: Bayesian persuasion, algorithmic
+mechanism design, matching markets, and the computational complexity of
+equilibria. Each major theorem is stated precisely and proved (or given
+a detailed proof sketch), accompanied by worked examples and explicit
+intuition. The emphasis throughout is on \emph{understanding why} each
+concept is needed, before encountering its formal definition. By the
+end, the reader will be equipped to read primary research literature and
+understand the major open problems of the field.
+\end{abstract}
+
+\vspace{1em}
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{The Language of Games}
+\label{sec:language}
+% ============================================================
+
+\epigraph{``In matters of strategy it is always advantageous
+to take the initiative.''}{--- Sun Tzu, \emph{The Art of War}}
+
+\subsection{What is a Game and Why Does It Differ from Optimization?}
+
+Classical optimization is a monologue: one agent controls variables,
+nature provides a payoff, and the agent maximizes. There is no one
+watching back. Game theory begins the moment you add a second
+optimizer --- because now the ``environment'' you are optimizing over
+is itself trying to optimize, and it is watching you too.
+
+This creates a qualitatively new kind of problem. In optimization you
+can ask: \emph{what is the best action?} In a game the answer depends
+on what everyone else does, which depends on what they think you will
+do, which depends on what you think they think, and so on. The
+mutual dependence of decisions is the defining feature of a game.
+
+The normal-form representation is the simplest possible formalization
+of this idea. It suppresses timing, communication, and dynamics in
+order to isolate the pure strategic structure.
+
+\begin{tcolorbox}[defbox,title={Definition 1.1 \enspace Normal-Form Game}]
+A \emph{(finite) normal-form game} is a triple
+$\Gamma=(N,(S_i)_{i\in N},(u_i)_{i\in N})$ where:
+\begin{itemize}
+  \item $N=\{1,\ldots,n\}$ is the finite set of \emph{players}.
+  \item $S_i$ is player $i$'s finite set of \emph{pure strategies}.
+        Write $S\defeq\prod_{i}S_i$ and $S_{-i}\defeq\prod_{j\neq i}S_j$.
+  \item $u_i:S\to\RR$ is player $i$'s \emph{payoff function}.
+\end{itemize}
+\end{tcolorbox}
+
+A \textbf{mixed strategy} $\sigma_i\in\Delta(S_i)$ is a probability
+distribution over $S_i$. Allowing players to randomize turns out to
+be mathematically essential --- without mixed strategies, some games
+have no stable outcome at all. Under mixed strategies, payoffs extend
+by linearity (expected utility):
+\[
+  u_i(\bs{\sigma})
+  \defeq\sum_{\bs{s}\in S}u_i(\bs{s})\prod_{j\in N}\sigma_j(s_j).
+\]
+An important structural fact: $u_i$ is \emph{multilinear} in
+$(\sigma_1,\ldots,\sigma_n)$. Fix everyone else --- $u_i$ is then
+linear in $\sigma_i$ alone. This linearity is what makes equilibrium
+analysis tractable.
+
+\subsection{The Four Canonical Games}
+
+Four examples recur throughout the entire field. Each one exposes a
+distinct structural tension. Internalizing them is more valuable than
+memorizing dozens of definitions.
+
+\begin{tcolorbox}[exbox,title={Example 1.2 \enspace Prisoner's Dilemma}]
+Two suspects are interrogated in separate rooms. Each may \emph{stay
+silent} ($C$, cooperate) or \emph{betray} ($D$, defect). Payoffs:
+\[
+\begin{array}{c|cc}
+ & C & D\\\hline
+C & (3,3) & (0,5)\\
+D & (5,0) & (1,1)
+\end{array}
+\]
+Whatever player~2 does, $D$ yields player~1 a strictly higher payoff:
+if 2 plays $C$, then $5>3$; if 2 plays $D$, then $1>0$. So $D$ is
+a \emph{dominant strategy} for both. The unique outcome is $(D,D)\to
+(1,1)$, even though $(C,C)\to(3,3)$ Pareto-dominates it.
+
+This is the archetype of a \textbf{social dilemma}: individual
+rationality leads to collective inefficiency. The same structure
+underlies arms races, overfishing, carbon emissions, and
+under-provision of public goods.
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 1.3 \enspace Stag Hunt (Coordination)}]
+\[
+\begin{array}{c|cc}
+ & \text{Stag} & \text{Hare}\\\hline
+\text{Stag} & (4,4) & (0,2)\\
+\text{Hare} & (2,0) & (2,2)
+\end{array}
+\]
+Both (Stag,Stag) and (Hare,Hare) are stable: this is a
+\textbf{coordination game}. The core tension is \emph{risk} vs.
+\emph{reward}. Stag is better if the other cooperates, but Hare is
+safe regardless. This models trust, social norms, and technology
+adoption (everyone on the same standard is best, but switching
+unilaterally is costly).
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 1.4 \enspace Battle of the Sexes}]
+\[
+\begin{array}{c|cc}
+ & \text{Opera} & \text{Football}\\\hline
+\text{Opera} & (3,1) & (0,0)\\
+\text{Football} & (0,0) & (1,3)
+\end{array}
+\]
+Two pure-strategy equilibria exist, but players have \emph{conflicting
+preferences} over which one to reach. Both want to coordinate, but
+on different outcomes. Illustrates \textbf{conflict within
+cooperation}: mixed motives make even coordination hard.
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 1.5 \enspace Matching Pennies (Zero-Sum)}]
+\[
+\begin{array}{c|cc}
+ & H & T\\\hline
+H & (1,-1) & (-1,1)\\
+T & (-1,1) & (1,-1)
+\end{array}
+\]
+One player wins exactly what the other loses. There is no
+pure-strategy equilibrium: whatever one player does, the other
+wants to deviate. The only stable outcome involves \textbf{genuine
+randomization}. This models penalty kicks in soccer, inspection
+games, and any hide-and-seek scenario.
+\end{tcolorbox}
+
+\subsection{Dominance and Iterated Elimination}
+
+The simplest rationality argument: a player should never choose a
+strategy that is always worse than some alternative, no matter what
+others do.
+
+\begin{tcolorbox}[defbox,title={Definition 1.6 \enspace Strict Dominance}]
+Strategy $s_i$ \emph{strictly dominates} $s_i'$ if
+$u_i(s_i,s_{-i})>u_i(s_i',s_{-i})$ for \emph{all}
+$s_{-i}\in S_{-i}$. A rational player never plays a strictly
+dominated strategy.
+\end{tcolorbox}
+
+\textbf{Iterated Elimination of Strictly Dominated Strategies (IESDS)}
+extends this: once we remove dominated strategies, new ones may become
+dominated in the reduced game, and so on. This process encodes
+\emph{common knowledge of rationality}: $i$ knows $j$ is rational,
+knows $j$ knows $i$ is rational, and so on to any depth.
+
+\begin{tcolorbox}[thmbox,title={Theorem 1.7 \enspace Order Independence of IESDS}]
+The set of strategies surviving IESDS is identical regardless of the
+order in which dominated strategies are eliminated.
+\end{tcolorbox}
+
+\textit{Proof sketch.} By induction: any strategy eliminated in one
+order was dominated in every order, because strict dominance is
+preserved as the strategy space shrinks.\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={Intuition: What IESDS Captures}]
+IESDS is powerful precisely when common knowledge of rationality pins
+down a unique outcome. In the Prisoner's Dilemma, one round suffices:
+$D$ dominates $C$ for both, so $(D,D)$ is the only rationalizable
+outcome. In many other games, however, IESDS leaves many strategies
+alive --- and we need a stronger concept.
+\end{tcolorbox}
+
+% ============================================================
+\section{Nash Equilibrium}
+\label{sec:nash}
+% ============================================================
+
+\subsection{The Central Stability Concept}
+
+IESDS removes strategies no rational player would choose. But it does
+not tell us what rational players \emph{will} choose. For that we need
+a notion of \emph{stable rest point}: a profile from which no single
+player wants to deviate unilaterally.
+
+\begin{tcolorbox}[defbox,title={Definition 2.1 \enspace Nash Equilibrium}]
+A mixed strategy profile $\bs{\sigma}^*=(\sigma_1^*,\ldots,\sigma_n^*)$
+is a \emph{Nash Equilibrium (NE)} if for every player $i$ and every
+$\sigma_i\in\Delta(S_i)$:
+\[
+  u_i(\sigma_i^*,\bs{\sigma}_{-i}^*)
+  \;\geq\;
+  u_i(\sigma_i,\bs{\sigma}_{-i}^*).
+\]
+Equivalently, $\sigma_i^*$ is a \emph{best response} to
+$\bs{\sigma}_{-i}^*$.
+\end{tcolorbox}
+
+Nash Equilibrium is \emph{self-enforcing}: if players announce they
+will play $\bs{\sigma}^*$, no one has a reason to deviate. It is not
+a prediction that players will \emph{find} the equilibrium, only that
+if play settles anywhere stable, it must be a NE. Whether and how
+players reach equilibria is a separate question (addressed by learning
+dynamics in Section~\ref{sec:correlated}).
+
+\subsection{The Support Lemma: A Computational Workhorse}
+
+\begin{tcolorbox}[defbox,title={Definition 2.2 \enspace Support of a Mixed Strategy}]
+The \emph{support} of $\sigma_i\in\Delta(S_i)$ is the set of pure
+strategies played with positive probability:
+$\operatorname{supp}(\sigma_i)=\{s_i\in S_i:\sigma_i(s_i)>0\}$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Lemma 2.3 \enspace Support Lemma}]
+In any NE $\bs{\sigma}^*$, player $i$ is \emph{indifferent} among all
+pure strategies in their support:
+\[
+  u_i(s_i,\bs{\sigma}_{-i}^*)
+  =u_i(s_i',\bs{\sigma}_{-i}^*)
+  \quad\forall\;s_i,s_i'\in\operatorname{supp}(\sigma_i^*).
+\]
+Moreover, any pure strategy \emph{outside} the support yields a weakly
+lower payoff.
+\end{tcolorbox}
+
+\textit{Proof.} If $i$ strictly preferred some $s_i$ over $s_i'$ in
+their support, they would shift all weight to $s_i$, contradicting
+$s_i'$ being played with positive probability.\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={Intuition: Why Indifference?}]
+If you are mixing between two strategies, they must give you exactly
+the same expected payoff --- otherwise you would stop mixing and put
+all weight on the better one. This seems odd at first: you are playing
+a Nash equilibrium strategy in order to make \emph{your opponent}
+indifferent, not yourself. In Matching Pennies, row mixes $50/50$ not
+because they like randomizing, but because $50/50$ is exactly what
+makes column indifferent between $H$ and $T$. Equilibrium mixing
+disciplines the opponent's choices.
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 2.4 \enspace Computing Mixed NE via Indifference}]
+Matching Pennies: let $\sigma_1^*=(p,1{-}p)$ and
+$\sigma_2^*=(q,1{-}q)$. For row to mix, column must make row
+indifferent:
+\[
+  u_1(H,q)=u_1(T,q)
+  \;\Rightarrow\;
+  q\cdot1+(1{-}q)(-1)=q(-1)+(1{-}q)\cdot1
+  \;\Rightarrow\;
+  q=\tfrac12.
+\]
+By symmetry $p=\tfrac12$. Unique NE:
+$(\tfrac12H+\tfrac12T,\;\tfrac12H+\tfrac12T)$.
+\end{tcolorbox}
+
+\subsection{Existence: Nash's Theorem}
+
+\begin{tcolorbox}[thmbox,title={Theorem 2.5 \enspace Nash Existence (1950)}]
+Every finite normal-form game has at least one Nash Equilibrium
+(possibly in mixed strategies).
+\end{tcolorbox}
+
+\textit{Proof sketch via Kakutani.} Define
+$B:\Delta(S)\rightrightarrows\Delta(S)$ by
+$B(\bs\sigma)=\prod_i B_i(\bs\sigma_{-i})$. A NE is a fixed point
+$\bs\sigma^*\in B(\bs\sigma^*)$. Verify: (i) $\Delta(S)$ is compact
+and convex; (ii) $B_i$ has non-empty convex values (indifference at
+support means any mixture of best responses is also a best response);
+(iii) the graph of $B$ is closed. Kakutani's theorem delivers the
+fixed point.\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={Intuition: The Need for Mixed Strategies}]
+Matching Pennies has no pure NE. If row always plays $H$, column plays
+$T$; then row switches to $T$; then column switches to $H$; and so on
+--- a cycle with no resting point. The only stable configuration is
+one where neither player can predict the other's action, which
+requires genuine randomization. Allowing mixed strategies ``fills in''
+the gaps left by pure strategies.
+\end{tcolorbox}
+
+\subsection{Zero-Sum Games and the Minimax Theorem}
+
+\begin{tcolorbox}[defbox,title={Definition 2.6 \enspace Zero-Sum Game}]
+A two-player game is \emph{zero-sum} if $u_1(\bs{s})+u_2(\bs{s})=0$
+for all $\bs{s}\in S$. One player's gain is exactly the other's loss.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 2.7 \enspace Von Neumann Minimax (1928)}]
+In any finite two-player zero-sum game:
+\[
+  \max_{\sigma_1}\,\min_{\sigma_2}\,u_1(\sigma_1,\sigma_2)
+  =\min_{\sigma_2}\,\max_{\sigma_1}\,u_1(\sigma_1,\sigma_2)
+  \defeq V^*.
+\]
+$V^*$ is the \emph{value} of the game. Row can guarantee at least
+$V^*$; column can hold row to at most $V^*$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: What the Value Means}]
+In a zero-sum game, interests are diametrically opposed. The value
+$V^*$ is the unique number that both players can simultaneously
+guarantee: row can ensure a payoff of at least $V^*$ by mixing
+optimally, and column can ensure row gets at most $V^*$ by their own
+optimal mixing. The fact that max-min equals min-max is non-trivial ---
+for pure strategies, max-min $\leq$ min-max always, and equality
+requires the minimax theorem. Computing $V^*$ reduces to a linear
+program, making zero-sum games the most tractable class.
+\end{tcolorbox}
+
+% ============================================================
+\section{Dynamic Games and Credible Threats}
+\label{sec:dynamic}
+% ============================================================
+
+\subsection{Why Normal-Form is Not Enough}
+
+The normal-form captures simultaneous one-shot interaction. But real
+strategic situations are almost always \emph{sequential}: one player
+moves first, the other observes and responds; firms make investment
+decisions over years; negotiators exchange offers across rounds. The
+matrix representation throws away all this temporal structure, and
+with it a crucial concept: \textbf{credibility}.
+
+A player can write any threat into their strategy. But if carrying out
+the threat would hurt them, rational opponents should not believe it.
+The extensive form is designed to make credibility testable.
+
+\subsection{The Extensive Form}
+
+\begin{tcolorbox}[defbox,title={Definition 3.1 \enspace Extensive-Form Game}]
+An extensive-form game specifies:
+\begin{itemize}
+  \item A finite \emph{game tree}: nodes are \emph{histories} (records
+        of what has happened), edges are \emph{actions}, leaves are
+        \emph{terminal nodes} $Z$.
+  \item A \emph{player function} $\iota:H\setminus Z\to N$ assigning
+        a player to each non-terminal node.
+  \item \emph{Information sets} $\mathcal{I}_i$: a partition of
+        player $i$'s nodes into sets they cannot distinguish.
+  \item \emph{Available actions} $A(h)$ at each node; all nodes in the
+        same information set must share the same action set.
+  \item \emph{Terminal payoffs} $u_i:Z\to\RR$ for each player $i$.
+\end{itemize}
+\end{tcolorbox}
+
+A critical subtlety: a \textbf{strategy} for player $i$ is a complete
+contingent plan --- an action chosen at \emph{every} information set
+of $i$, even those that the strategy makes unreachable. This seems
+wasteful, but it is necessary: to verify whether a strategy profile
+is an equilibrium, we need to know what each player would do
+\emph{off} the equilibrium path.
+
+\subsection{Information Sets in Depth}
+
+Information sets are the single most important modeling device in the
+extensive form. They encode what a player \emph{knows} when it is
+their turn to move.
+
+\begin{tcolorbox}[intbox,title={Intuition: What an Information Set Really Means}]
+When it is your turn, you do not always know exactly which node you
+are at in the tree. An information set $\mathcal{I}^k_i$ is the set
+of nodes that player $i$ considers possible given their observations.
+Since $i$ cannot distinguish among them, they must choose a single
+action that applies to \emph{all nodes} in the set simultaneously.
+This is both a constraint (you cannot condition on information you
+lack) and a source of strategic depth (your action reveals something
+about which node you are at, which your opponent will try to infer).
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 3.2 \enspace Information Sets in Poker}]
+You hold either a High (H) or Low (L) card; your opponent cannot see
+it. You bet. Now your opponent decides to Call or Fold, not knowing
+your card.
+
+The two nodes --- ``you bet with H'' and ``you bet with L'' --- are
+\emph{in the same information set} for the opponent. They look
+identical from where the opponent stands: they see a bet, nothing
+more. So the opponent must choose one action (Call or Fold) that
+applies to both nodes.
+
+\medskip
+\textbf{Why this creates bluffing.} Your opponent knows that sometimes
+you bet with H (for value) and sometimes with L (as a bluff). The
+optimal mix of value bets and bluffs is exactly what makes the
+opponent indifferent between Calling and Folding --- a direct
+application of the Support Lemma.
+\end{tcolorbox}
+
+\subsubsection{Perfect vs.\ Imperfect Information}
+
+\textbf{Perfect information} means every information set is a
+singleton $\{h\}$: you always know exactly where you are in the tree.
+Chess, Go, and Tic-Tac-Toe are all perfect-information games.
+
+\textbf{Imperfect information} means some information sets contain
+multiple nodes: you face genuine uncertainty about history. Poker,
+most auctions, and signaling games all have imperfect information.
+
+This is distinct from \textbf{complete vs.\ incomplete information},
+which concerns whether you know others' \emph{payoff functions} ---
+a separate axis. A game can be perfect-information but incomplete
+(you see every move but don't know what opponents care about), or
+imperfect-information but complete (you know payoffs, but not what
+move was made, as in simultaneous games).
+
+\subsubsection{Simultaneous Games as a Special Case}
+
+A simultaneous-move game is actually an extensive-form game in
+disguise: one player moves first, but the second player's information
+set contains \emph{all} of the first player's possible actions ---
+so the second player cannot distinguish any of them. The extensive
+form thus strictly generalizes the normal form.
+
+\subsubsection{Perfect Recall}
+
+A player has \textbf{perfect recall} if they never forget what they
+previously knew or did. Formally, no information set of player $i$
+contains two nodes where one is an ancestor of the other along a path
+that passes through a different information set of $i$.
+
+Perfect recall matters because of Kuhn's theorem (below). Without it,
+a player who ``forgets'' a past action cannot replicate a mixed
+strategy with independent local randomization.
+
+\begin{tcolorbox}[thmbox,title={Theorem 3.3 \enspace Kuhn's Theorem (1953)}]
+In any finite extensive-form game with perfect recall, every mixed
+strategy is outcome-equivalent to a \emph{behavior strategy} ---
+independent randomization at each information set.
+\end{tcolorbox}
+
+This justifies focusing on behavior strategies (independently
+randomize at each information set) rather than the exponentially
+larger space of mixed strategies over complete plans.
+
+\subsection{Backward Induction and Zermelo}
+
+\begin{tcolorbox}[thmbox,title={Theorem 3.4 \enspace Zermelo's Theorem (1913)}]
+Every finite two-player perfect-information zero-sum game without ties
+is \emph{determined}: one player has a winning strategy.
+\end{tcolorbox}
+
+\textit{Proof.} Assign the terminal nodes their outcome (win/lose).
+Work backwards: at each non-terminal node of player $i$, $i$ wins iff
+some child is a win for $i$. This assigns a unique winner to the root.
+\hfill$\square$
+
+Chess, Go, and Checkers are all determined --- we just don't know the
+winning strategy for Chess or Go because the trees are too large to
+enumerate.
+
+\subsection{Subgame Perfect Equilibrium}
+
+\begin{tcolorbox}[defbox,title={Definition 3.5 \enspace Subgame and SPE}]
+A \emph{subgame} is a subtree of the game tree that begins at a
+singleton information set and contains all its successors. A strategy
+profile is \emph{Subgame Perfect (SPE)} if it induces a Nash
+Equilibrium in \emph{every} subgame --- not just on the equilibrium
+path.
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 3.6 \enspace Entry Deterrence}]
+An Entrant (E) decides whether to enter a market. An Incumbent (I)
+then decides to \emph{Fight} (price war) or \emph{Accommodate}.
+Payoffs: (Stay Out)$\to(0,2)$; (Enter, Accommodate)$\to(1,1)$;
+(Enter, Fight)$\to(-1,-1)$.
+
+\medskip
+\textbf{Nash analysis.} The strategy profile (E: Stay Out; I: Fight
+if entered) is a Nash Equilibrium --- E prefers $(0)$ over the
+expected $(-1)$ from entering against a fighter. Two NE exist: (Stay
+Out, Fight) and (Enter, Accommodate).
+
+\medskip
+\textbf{SPE analysis.} Consider I's subgame after E enters. I must
+choose between Fight $(-1)$ and Accommodate $(+1)$: Accommodate
+strictly dominates. So the only SPE action for I is Accommodate. Given
+this, E compares (Stay Out)$=0$ vs. (Enter, Accommodate)$=1$ and
+chooses Enter.
+
+\medskip
+\textbf{Unique SPE: (Enter, Accommodate).} The threat to fight is
+non-credible: if E actually entered, I would never carry it out.
+SPE eliminates this by demanding rationality at every node, not just
+on the equilibrium path.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: Credibility is Sequential Rationality}]
+Nash Equilibrium has no opinion about what would happen off the
+equilibrium path --- it only requires best responses on the path that
+is actually played. This allows non-credible threats to sustain
+equilibria. SPE closes this loophole: even at nodes that are never
+reached in equilibrium, the prescribed action must be rational given
+the continuation. Credibility is the requirement that threats would
+actually be carried out if called upon.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 3.7 \enspace SPE Existence}]
+Every finite extensive-form game with perfect information has at least
+one SPE, computed by backward induction. If payoffs are generically
+distinct, the SPE is unique.
+\end{tcolorbox}
+
+% ============================================================
+\section{Incomplete Information and Bayesian Games}
+\label{sec:bayes}
+% ============================================================
+
+\subsection{From Imperfect to Incomplete Information}
+
+So far, players may not know the history of play (imperfect
+information), but they know each other's payoff functions. Many real
+situations violate this: a bidder doesn't know rivals' valuations; an
+employer doesn't know a worker's ability; an insurer doesn't know a
+client's risk. This is \emph{incomplete information}: uncertainty
+about the game being played, not just its history.
+
+Harsanyi (1967) showed how to handle incomplete information with a
+simple device: give each player a \emph{type}, which encodes their
+private information. Types are drawn from a joint distribution that
+is common knowledge. Players observe their own type and form beliefs
+about others' types using Bayes' rule.
+
+\begin{tcolorbox}[defbox,title={Definition 4.1 \enspace Bayesian Game}]
+A \emph{Bayesian game} is
+$(N,(\mathcal{A}_i),(\mathcal{T}_i),(p_i),(u_i))$ where:
+\begin{itemize}
+  \item $\mathcal{T}_i$ is player $i$'s \emph{type space} (private
+        information).
+  \item $p_i(\bs{t}_{-i}\mid t_i)$ is $i$'s \emph{belief} about
+        others' types given their own type.
+  \item $u_i:\prod_j\mathcal{A}_j\times\prod_j\mathcal{T}_j\to\RR$
+        depends on actions \emph{and} types.
+\end{itemize}
+A \emph{strategy} $\sigma_i:\mathcal{T}_i\to\mathcal{A}_i$ maps types
+to actions.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: Types as Private Information}]
+Think of types as an index of everything a player privately knows:
+their own valuation, their cost, their quality, their risk tolerance.
+The Harsanyi transformation converts a game of incomplete information
+into an imperfect-information extensive-form game where Nature moves
+first (drawing types) and players observe only their own draw. This
+is why Bayesian games can be handled with the same tools as
+extensive-form games.
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={Definition 4.2 \enspace Bayesian Nash Equilibrium}]
+$\bs{\sigma}^*$ is a \emph{BNE} if for every $i$ and every $t_i$:
+\[
+  \sigma_i^*(t_i)\in
+  \arg\max_{a_i}\;
+  \EE_{t_{-i}}\bigl[
+    u_i(a_i,\bs{\sigma}_{-i}^*(t_{-i}),t_i,t_{-i})\mid t_i
+  \bigr].
+\]
+Each type of each player best-responds in expectation over others'
+types and strategies.
+\end{tcolorbox}
+
+\subsection{Application: The First-Price Sealed-Bid Auction}
+
+\begin{tcolorbox}[exbox,title={Example 4.3 \enspace First-Price Auction BNE}]
+Two bidders, valuations $v_1,v_2\sim\text{Uniform}[0,1]$ i.i.d.
+Each submits a sealed bid; highest bidder wins and pays their bid.
+We seek a symmetric BNE $b(v)$.
+
+\textbf{Derivation.} Bidder 1 with valuation $v$ chooses $b$ to
+maximize $(v-b)\cdot\Pr[b>b(v_2)]=(v-b)\cdot b^{-1}(b)$. Guessing
+$b(v)=\alpha v$ (linear) and solving the first-order condition gives
+$\alpha=\tfrac12$.
+
+\textbf{Result:} $b^*(v)=\dfrac{v}{2}$ --- bid half your valuation.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: Bid Shading}]
+Why shade your bid below your value? Because winning at price $b=v$
+gives zero surplus. By bidding less, you sacrifice some probability of
+winning, but gain surplus when you do win. The optimal bid balances
+these two forces. With uniform values and two bidders, the answer is
+exactly $v/2$. With $n$ bidders it becomes $v\cdot(n{-}1)/n$ ---
+competition drives bids toward true values as $n$ grows.
+\end{tcolorbox}
+
+\subsection{Perfect Bayesian Equilibrium}
+
+In dynamic games with incomplete information, we need both sequential
+rationality (players optimize at every information set) and belief
+consistency (beliefs are updated by Bayes' rule where possible).
+
+\begin{tcolorbox}[defbox,title={Definition 4.4 \enspace Perfect Bayesian Equilibrium}]
+A \emph{PBE} consists of strategies $\bs\sigma$ and beliefs
+$\mu_i(t\mid h)$ at each information set $h$ such that:
+\begin{enumerate}
+  \item \textbf{Sequential rationality}: $\sigma_i$ is optimal given
+        beliefs $\mu_i$ at every information set.
+  \item \textbf{Belief consistency}: beliefs are updated by Bayes'
+        rule wherever the equilibrium path assigns positive probability.
+\end{enumerate}
+\end{tcolorbox}
+
+PBE pins down what players believe when they find themselves at
+information sets that the equilibrium itself says should never be
+reached --- a modeling decision that separates \emph{separating} from
+\emph{pooling} equilibria in signaling games.
+
+% ============================================================
+\section{Social Choice and Impossibility}
+\label{sec:social}
+% ============================================================
+
+\subsection{The Aggregation Problem}
+
+Suppose we want to design a rule for aggregating individual
+preferences into a collective decision --- a voting system, a
+constitution, a ranking procedure. What properties should it satisfy?
+Two seminal theorems show that desirable properties are fundamentally
+incompatible.
+
+\begin{tcolorbox}[defbox,title={Definition 5.1 \enspace Social Welfare Function}]
+Let $\mathcal{L}(X)$ be complete, transitive preference orders over
+alternatives $X$. A \emph{social welfare function (SWF)}
+$F:\mathcal{L}(X)^n\to\mathcal{L}(X)$ maps a preference profile to
+a social ranking.
+\end{tcolorbox}
+
+\subsection{Arrow's Impossibility Theorem}
+
+\begin{tcolorbox}[defbox,title={Definition 5.2 \enspace Arrow's Three Conditions}]
+\begin{itemize}
+  \item \textbf{Unanimity}: if $x\succ_i y$ for all $i$, then
+        $x\succ_F y$.
+  \item \textbf{Independence of Irrelevant Alternatives (IIA)}: the
+        social ranking of $x$ vs.\ $y$ depends only on individuals'
+        pairwise rankings of $x$ vs.\ $y$, not on their preferences
+        over other alternatives.
+  \item \textbf{Non-dictatorship}: no $i^*$ with $F\equiv R_{i^*}$.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 5.3 \enspace Arrow's Impossibility (1951)}]
+For $|X|\geq3$, any SWF satisfying Unanimity and IIA is a
+\emph{dictatorship}.
+\end{tcolorbox}
+
+\textit{Proof sketch.} \textbf{Step 1 (Extremal lemma).} Fix $b$.
+For any profile where every $i$ places $b$ either first or last, so
+does the social ranking (forced by IIA $+$ Unanimity applied to
+profiles that move alternatives above and below $b$).
+
+\textbf{Step 2 (Pivotal voter).} Move $b$ up in individuals' rankings
+one at a time. There is a pivotal voter $k$ at whose switch the social
+ranking of $b$ flips from bottom to top.
+
+\textbf{Step 3 (Dictatorship).} Using IIA, show $k$'s decisive power
+over one pair extends to all pairs.\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={What Arrow Really Says}]
+Arrow's theorem is not nihilistic. It says no \emph{ordinal}
+aggregation rule can simultaneously satisfy three properties that all
+sound reasonable. Each of the three conditions can be dropped to
+escape the impossibility. Dropping IIA allows Borda count; dropping
+non-dictatorship is Arrow's conclusion; dropping unanimity gives
+degenerate rules. The theorem motivates moving to richer settings ---
+cardinal utility, probabilistic outcomes, or monetary transfers ---
+which is exactly what mechanism design does.
+\end{tcolorbox}
+
+\subsection{Gibbard--Satterthwaite Theorem}
+
+Even if we give up on ranking alternatives and just want to pick one,
+honesty runs into trouble.
+
+\begin{tcolorbox}[defbox,title={Definition 5.4 \enspace Strategy-Proofness}]
+$f:\mathcal{L}(X)^n\to X$ is \emph{strategy-proof} if truthful
+reporting is a dominant strategy:
+$f(R_i,R_{-i})\succeq_i f(R_i',R_{-i})$ for all $i$, all $R_i'$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 5.5 \enspace Gibbard--Satterthwaite (1973/1975)}]
+For $|X|\geq3$, any strategy-proof, onto social choice function is a
+\emph{dictatorship}.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Why This Motivates Mechanism Design}]
+Gibbard-Satterthwaite says: if you want honesty without a dictator,
+you cannot have arbitrary outcomes. The \emph{key escape route} used
+in mechanism design is to restrict to \emph{quasilinear preferences
+with monetary transfers}. Money creates a cardinal dimension that
+ordinal voting rules lack, and this extra structure makes truthful,
+non-dictatorial mechanisms possible. Everything from the next chapter
+onward exploits this.
+\end{tcolorbox}
+
+% ============================================================
+\section{Mechanism Design and the Revelation Principle}
+\label{sec:mechdesign}
+% ============================================================
+
+\subsection{Designing the Game, Not Analyzing It}
+
+Mechanism design flips the game theory question upside down. Instead
+of analyzing the equilibrium of a given game, we \emph{choose} the
+game so that its equilibrium produces a desired social outcome.
+The designer is an architect of incentives: they get to specify the
+rules, message spaces, and outcome functions, knowing that agents
+will respond strategically.
+
+\begin{tcolorbox}[defbox,title={Definition 6.1 \enspace Mechanism}]
+A \emph{mechanism} $\mathcal{M}=(M_1,\ldots,M_n,g)$ consists of
+message spaces $M_i$ for each agent and an outcome function
+$g:\prod_i M_i\to\mathcal{O}$. The mechanism defines a Bayesian game:
+agents choose messages to maximize their expected payoff given $g$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: The Design Problem}]
+The space of possible mechanisms is staggering. An auction is a
+mechanism. A voting rule is a mechanism. A tax system is a mechanism.
+A school assignment procedure is a mechanism. For each one, the
+designer wants a specific equilibrium outcome, but agents will
+respond strategically to whatever rules are set. The challenge is
+to design rules such that strategic behavior produces the desired
+outcome --- ideally making honesty the dominant strategy.
+\end{tcolorbox}
+
+\subsection{Incentive Compatibility}
+
+\begin{tcolorbox}[defbox,title={Definition 6.2 \enspace Incentive Compatibility}]
+A \emph{direct mechanism} (where $M_i=\mathcal{T}_i$, i.e., agents
+report types) is:
+\begin{itemize}
+  \item \textbf{DSIC} (dominant-strategy IC): truthful reporting
+        $\theta_i$ is a dominant strategy for every agent $i$,
+        regardless of what others report.
+  \item \textbf{BIC} (Bayesian IC): truthful reporting is optimal in
+        expectation over others' types and strategies.
+\end{itemize}
+DSIC is strictly stronger: DSIC $\Rightarrow$ BIC. A DSIC mechanism
+does not require agents to form beliefs about others --- truth is
+optimal no matter what.
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={Definition 6.3 \enspace Individual Rationality}]
+A mechanism is \emph{individually rational (IR)} if each agent weakly
+prefers participating to their outside option:
+$\EE[u_i(g(\theta_i,\theta_{-i}),\theta_i)]\geq\bar u_i$ for all
+$\theta_i$.
+\end{tcolorbox}
+
+\subsection{The Revelation Principle}
+
+\begin{tcolorbox}[thmbox,title={Theorem 6.4 \enspace Revelation Principle (Myerson 1979)}]
+For any mechanism $\mathcal{M}$ and any BNE $\bs\sigma^*$ of the
+induced game, there exists a \emph{direct truthful mechanism}
+$\mathcal{M}'$ that:
+\begin{enumerate}
+  \item Has truthful reporting as a BNE (BIC).
+  \item Implements the same social outcome:
+        $g'(\bs\theta)=g(\bs\sigma^*(\bs\theta))$ for all
+        $\bs\theta$.
+\end{enumerate}
+\end{tcolorbox}
+
+\textit{Proof.} Construct $\mathcal{M}'$: agent $i$ reports $\theta_i$;
+the mechanism computes $\sigma_i^*(\theta_i)$ on everyone's behalf and
+plugs into $g$. Any gain from misreporting in $\mathcal{M}'$ would
+correspond to a profitable deviation in $\mathcal{M}$, contradicting
+equilibrium.\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={Why the Revelation Principle is Revolutionary}]
+Without it, we would need to search over all possible message spaces,
+game formats, and communication protocols. With it, we can WLOG
+restrict attention to \emph{truthful direct mechanisms}: just ask
+agents to report their types and commit to honesty. The search space
+collapses from infinite to a constrained optimization problem:
+maximize the designer's objective over functions
+$f:\mathcal{T}\to\mathcal{O}$ subject to IC and IR.
+
+\textbf{Important caveat.} The Revelation Principle holds for a
+fixed equilibrium concept. It does not guarantee that dominant-strategy
+implementation is always achievable (it is for BNE but may not be for
+DSIC). It also fails when agents are computationally bounded or when
+multiple mechanisms operate simultaneously.
+\end{tcolorbox}
+
+% ============================================================
+\section{VCG Mechanisms: Efficiency by Design}
+\label{sec:vcg}
+% ============================================================
+
+\subsection{Quasilinear Environments}
+
+\begin{tcolorbox}[defbox,title={Definition 7.1 \enspace Quasilinear Environment}]
+Outcome space $\mathcal{O}=X\times\RR^n$ (allocation $x$ and
+transfers $\bs{t}$). Utilities:
+$u_i(x,\bs{t},\theta_i)=v_i(x,\theta_i)-t_i$, where $v_i$ is $i$'s
+\emph{value} for allocation $x$ and $t_i$ is $i$'s \emph{payment}.
+
+The \emph{efficient allocation} maximizes total value:
+$x^*(\bs\theta)=\arg\max_{x\in\mathcal{F}}\sum_i v_i(x,\theta_i)$.
+\end{tcolorbox}
+
+Money makes mechanism design tractable. With quasilinear utilities,
+we can compensate agents with transfers, aligning private incentives
+with social goals.
+
+\subsection{VCG Payment Rule}
+
+\begin{tcolorbox}[defbox,title={Definition 7.2 \enspace VCG Mechanism}]
+The VCG mechanism selects the efficient allocation and charges:
+\[
+  t_i^{\mathrm{VCG}}(\bs\theta)
+  =h_i(\bs\theta_{-i})-\sum_{j\neq i}v_j(x^*(\bs\theta),\theta_j),
+\]
+where $h_i:\mathcal{T}_{-i}\to\RR$ is any function not depending
+on $\theta_i$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 7.3 \enspace VCG is DSIC}]
+For any choice of $h_i$, the VCG mechanism is DSIC.
+\end{tcolorbox}
+
+\textit{Proof.} Agent $i$'s payoff when reporting $\hat\theta_i$:
+\[
+  v_i(x^*(\hat\theta_i,\theta_{-i}),\theta_i)
+  -h_i(\theta_{-i})
+  +\sum_{j\neq i}v_j(x^*(\hat\theta_i,\theta_{-i}),\theta_j).
+\]
+This is maximized by choosing $\hat\theta_i$ so that
+$x^*(\hat\theta_i,\theta_{-i})$ maximizes the sum of all values
+$\sum_j v_j$ --- exactly what truthful reporting achieves.\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={Intuition: You Internalize the Externality}]
+VCG makes each agent pay the \emph{harm} they impose on everyone else.
+If your presence shifts the allocation in a way that hurts others, you
+pay the difference. This aligns your private incentive with the social
+objective: you want to maximize total welfare because you keep total
+welfare minus others' share, which is exactly your own value at the
+efficient allocation. Truthfulness becomes individually rational
+because lying about your type cannot shift the efficient allocation in
+your favor without costing you more in payments.
+\end{tcolorbox}
+
+\subsection{The Clarke Pivot Rule}
+
+\begin{tcolorbox}[defbox,title={Definition 7.4 \enspace Clarke Pivot Rule}]
+The most natural choice of $h_i$:
+$h_i(\bs\theta_{-i})=\max_x\sum_{j\neq i}v_j(x,\theta_j)$.
+Then:
+\[
+  t_i^{\mathrm{Clarke}}
+  =\underbrace{\max_x\sum_{j\neq i}v_j(x,\theta_j)}_{\text{max welfare of others without }i}
+   -\underbrace{\sum_{j\neq i}v_j(x^*(\bs\theta),\theta_j)}_{\text{actual welfare of others}}.
+\]
+Agent $i$ pays the \textbf{externality}: the loss in others' welfare
+caused by $i$'s presence changing the allocation.
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 7.5 \enspace Second-Price Auction as VCG}]
+One item, $n$ bidders, $v_1>v_2\geq\cdots$. Efficient allocation: give
+the item to bidder 1. Clarke payment for bidder 1:
+\[
+  t_1=\max_x\sum_{j\neq1}v_j(x,\theta_j)-\sum_{j\neq1}v_j(x^*,\theta_j)
+     =v_2-0=v_2.
+\]
+Bidder 1 pays the \emph{second-highest value} --- exactly the Vickrey
+second-price auction. All other bidders pay zero (they don't change the
+efficient allocation). Truth-telling is dominant: bidding above $v_1$
+might win an auction you would lose money on; bidding below might lose
+one you should win.
+\end{tcolorbox}
+
+\subsection{Limitations of VCG}
+
+\begin{tcolorbox}[propbox,title={Proposition 7.6 \enspace Green--Laffont Impossibility}]
+No mechanism is simultaneously DSIC, efficient, and budget-balanced.
+Clarke payments satisfy $\sum_i t_i\geq0$ (the mechanism runs a
+surplus, never a deficit), but exact balance requires $h_i=0$ for all
+$i$, which conflicts with individual rationality in many settings.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={The VCG Tradeoff}]
+VCG achieves efficiency and DSIC at the cost of budget balance ---
+externality payments must go somewhere (typically discarded or to a
+third party). Additionally, in combinatorial auction settings, computing
+the efficient allocation $x^*$ is NP-hard (Weighted Set Packing), so
+VCG is computationally intractable. Both limitations motivate the
+approximate and simplified mechanisms studied in algorithmic game theory.
+\end{tcolorbox}
+
+% ============================================================
+\section{Optimal Mechanism Design}
+\label{sec:optimal}
+% ============================================================
+
+\subsection{Revenue Equivalence}
+
+Shifting the objective from social welfare to \emph{revenue}:
+
+\begin{tcolorbox}[thmbox,title={Theorem 8.1 \enspace Revenue Equivalence Theorem}]
+Consider $n$ risk-neutral bidders, i.i.d.\ $v_i\sim F$ on $[0,\bar v]$.
+Any two auction formats that (i) always give the item to the
+highest-value bidder and (ii) give a zero-value bidder zero expected
+payoff yield the \textbf{same expected revenue}.
+\end{tcolorbox}
+
+\textit{Proof sketch.} The envelope theorem gives
+$U_i'(v_i)=Q_i(v_i)$ a.e., where $Q_i$ is the probability of winning.
+So $U_i(v_i)=\int_0^{v_i}Q_i(s)\,ds$, determined entirely by the
+allocation rule. Revenue $=\sum_i\EE[v_iQ_i(v_i)]-\EE[U_i(v_i)]$
+depends only on $Q_i$, not the specific payment rule.\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={Implication: Format Doesn't Matter (Much)}]
+First-price and second-price auctions yield the same expected revenue!
+So do all-pay auctions. The insight is that any mechanism must leave
+each type an information rent equal to the integral of their
+probability of winning --- you can redistribute payments across types
+but not escape the fundamental information rent. Revenue depends only
+on who wins, not how payments are structured.
+\end{tcolorbox}
+
+\subsection{Myerson's Virtual Values}
+
+\begin{tcolorbox}[defbox,title={Definition 8.2 \enspace Virtual Value}]
+For $v\sim F$ with density $f$, the \emph{virtual value} is:
+\[
+  \psi(v)\defeq v-\frac{1-F(v)}{f(v)}.
+\]
+The term $\frac{1-F(v)}{f(v)}$ is the \emph{inverse hazard rate} ---
+the information rent owed to higher types to keep lower types from
+mimicking them.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: What Virtual Values Capture}]
+A seller faces a tradeoff: charge a high price and sell rarely, or
+charge a low price and sell often. The virtual value $\psi(v)$
+captures the marginal revenue from selling to type $v$: the price $v$
+minus the information rent $\frac{1-F(v)}{f(v)}$ that must be given
+to all higher types to prevent them from lying. Maximizing virtual
+value is exactly maximizing marginal revenue.
+
+When $\psi(v)<0$, selling to type $v$ costs more in information rents
+to higher types than it earns --- so the optimal mechanism excludes
+type $v$ (sets a reserve price). This is why exclusion is optimal
+even when trade is efficient: the seller uses scarcity to extract
+rent from high-value buyers.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 8.3 \enspace Myerson's Optimal Auction (1981)}]
+The revenue-maximizing BIC, IR auction allocates the item to the
+bidder with the highest non-negative virtual value:
+\[
+  i^*=\arg\max_{i:\,\psi_i(v_i)\geq0}\psi_i(v_i).
+\]
+No sale if all virtual values are negative. For symmetric regular
+distributions (increasing $\psi$), this is a second-price auction
+with reserve $r^*$ where $\psi(r^*)=0$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 8.4 \enspace Optimal Reserve for Uniform}]
+$v\sim\text{Uniform}[0,1]$: $\psi(v)=v-(1-v)/1=2v-1$. Setting
+$\psi(r^*)=0$ gives $r^*=\tfrac12$. The optimal mechanism is a
+second-price auction with reserve $\tfrac12$: the seller sometimes
+lets the item go unsold, sacrificing efficiency to extract more rent
+from high-value buyers.
+\end{tcolorbox}
+
+\begin{tcolorbox}[defbox,title={Definition 8.5 \enspace Regularity and Ironing}]
+Distribution $F$ is \emph{regular} if $\psi(v)$ is non-decreasing.
+For non-regular $F$, virtual values may be non-monotone, violating IC
+(the optimal allocation would give items to lower-valued buyers, which
+is not incentive compatible). Myerson's \emph{ironing} replaces
+$\psi$ with its concave hull to restore monotonicity.
+\end{tcolorbox}
+
+% ============================================================
+\section{Correlated Equilibrium and No-Regret Learning}
+\label{sec:correlated}
+% ============================================================
+
+\subsection{Beyond Independent Randomization}
+
+Nash Equilibrium requires each player to randomize \emph{independently}.
+Aumann (1974) observed that a mediator who recommends
+\emph{correlated} actions can achieve outcomes outside the convex hull
+of NE payoffs --- strictly better for all players in some cases.
+
+\begin{tcolorbox}[defbox,title={Definition 9.1 \enspace Correlated Equilibrium}]
+A \emph{correlated equilibrium (CE)} is a distribution
+$\mu\in\Delta(S)$ over joint strategy profiles such that for all $i$
+and all deviations $s_i'\neq s_i$:
+\[
+  \sum_{s_{-i}}\mu(s_i,s_{-i})\,u_i(s_i,s_{-i})
+  \;\geq\;
+  \sum_{s_{-i}}\mu(s_i,s_{-i})\,u_i(s_i',s_{-i}).
+\]
+Each player prefers to follow the mediator's recommendation, given
+that they follow only what they are recommended (not the full joint
+distribution).
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: A Traffic Light is a CE}]
+A traffic light tells one direction to go (G) and the other to stop
+(R). No one has an incentive to run a red light if everyone else
+obeys. This is a correlated equilibrium: the mediator (the light)
+sends correlated signals, and obedience is rational for each player
+given that others obey.
+
+The key feature: players observe their own recommendation but not
+others'. In Battle of the Sexes, a mediator saying ``Opera today''
+or ``Football today'' with equal probability achieves payoffs $(2,2)$
+--- outside the convex hull of pure NE payoffs $(3,1)$ and $(1,3)$.
+\end{tcolorbox}
+
+The set of CE is a convex polytope defined by linear constraints ---
+computable in polynomial time by LP, unlike NE (PPAD-hard).
+
+\begin{tcolorbox}[exbox,title={Example 9.2 \enspace CE in Battle of the Sexes}]
+Mediator recommends $(O,O)$ or $(F,F)$ with probability $\tfrac12$
+each. Player 1 is recommended $O$: following gives $3$; deviating to
+$F$ gives $0$. Player 1 prefers to follow. Similarly for player 2.
+Expected payoffs $(2,2)$ strictly Pareto-dominate the mixed NE payoffs
+$(\tfrac32,\tfrac32)$.
+\end{tcolorbox}
+
+\subsection{No-Regret Learning}
+
+\begin{tcolorbox}[defbox,title={Definition 9.3 \enspace External Regret}]
+An algorithm choosing $a^1,\ldots,a^T$ has \emph{external regret}:
+\[
+  R_T=\max_{s_i}\sum_{t=1}^T u_i(s_i,s_{-i}^t)
+     -\sum_{t=1}^T u_i(a_i^t,s_{-i}^t).
+\]
+An algorithm is \emph{no-regret} if $R_T/T\to0$ as $T\to\infty$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: Regret as a Performance Measure}]
+External regret measures how much better you could have done by
+playing a single fixed strategy in hindsight. A no-regret algorithm
+ensures your per-round loss relative to the best fixed action goes to
+zero. This is achievable even against adversarial opponents.
+
+The connection to game theory is deep: if every player uses a
+no-regret algorithm, the aggregate behavior converges to a correlated
+equilibrium --- not Nash. This gives a compelling foundation for CE:
+it is the natural outcome of rational adaptive learning, not an
+externally imposed solution concept.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 9.4 \enspace No-Regret $\Rightarrow$ CE}]
+If all players use no-regret learning algorithms, the time-average
+empirical distribution of play converges to the set of correlated
+equilibria.
+\end{tcolorbox}
+
+Well-known no-regret algorithms: \textbf{Multiplicative Weights Update
+(Hedge)}, \textbf{Follow the Regularized Leader (FTRL)}, and
+\textbf{EXP3} for adversarial bandits.
+
+\subsection{Price of Anarchy}
+
+\begin{tcolorbox}[defbox,title={Definition 9.5 \enspace Price of Anarchy}]
+\[
+  \mathrm{PoA}(\Gamma)
+  \defeq\frac{\max_{\bs{s}}W(\bs{s})}{\min_{\bs{s}^*\in\mathrm{NE}}W(\bs{s}^*)},
+  \quad
+  \mathrm{PoS}(\Gamma)
+  \defeq\frac{\max_{\bs{s}}W(\bs{s})}{\max_{\bs{s}^*\in\mathrm{NE}}W(\bs{s}^*)}.
+\]
+PoA measures the \emph{worst-case} NE; PoS the \emph{best-case} NE.
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 9.6 \enspace Routing and PoA $=4/3$}]
+Pigou's routing game: one unit of traffic, two paths --- one with
+constant delay 1, one with delay equal to the traffic fraction $x$.
+At NE, all traffic takes the slow path (delay 1). The social optimum
+splits traffic equally (delay $\tfrac34$). PoA $=\tfrac43$.
+Roughgarden--Tardos (2002) proved this is tight for all linear
+congestion games: decentralized routing costs at most $\tfrac43$ times
+the optimum, no matter the network.
+\end{tcolorbox}
+
+% ============================================================
+\section{Information Design and Bayesian Persuasion}
+\label{sec:infodesign}
+% ============================================================
+
+\subsection{Controlling Information, Not Allocations}
+
+Classical mechanism design controls \emph{who gets what} and at what
+price. Information design asks a different question: what if a designer
+can control \emph{what agents learn}? By choosing which signals to
+reveal, a sender can systematically influence the receiver's beliefs
+and hence their actions --- without any authority over allocations or
+payments.
+
+This models advertising (which facts to highlight), ratings agencies
+(which credit information to publish), expert advice (how much detail
+to share), and media (which stories to cover).
+
+\begin{tcolorbox}[defbox,title={Definition 10.1 \enspace Bayesian Persuasion}]
+A \emph{sender} (S) and \emph{receiver} (R) share prior
+$\mu_0\in\Delta(\Theta)$ over states. S observes $\theta$ and sends
+a message from some signal scheme $\pi:\Theta\to\Delta(\mathcal{M})$.
+R takes action $a\in A$ maximizing $\EE[u_R(\theta,a)]$. S maximizes
+$\EE[u_S(\theta,a)]$.
+
+Crucially, S \emph{commits} to $\pi$ before observing $\theta$ ---
+this is what makes persuasion credible.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: Commitment is Key}]
+Why must S commit to $\pi$ upfront? If S could choose signals
+after observing $\theta$, R would know S is cherry-picking information
+and would discount any favorable signal. Commitment makes the signal
+scheme a credible source of information: R knows the distribution
+over signals in each state and can compute posterior beliefs.
+This is why ratings agencies publish their methodology: the commitment
+makes their ratings credible.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 10.2 \enspace Concavification Solution}]
+Let $V(\mu)$ be S's expected payoff when R holds posterior $\mu$ and
+plays optimally. The optimal sender payoff is:
+\[
+  V^*(\mu_0)=\operatorname{cav}V(\mu_0),
+\]
+the \emph{concave closure} of $V$ evaluated at the prior.
+\end{tcolorbox}
+
+\textit{Proof sketch.} Any signal scheme generates a distribution over
+posteriors that is Bayes-plausible (has mean $\mu_0$). S's payoff is
+the expectation of $V(\mu)$ under this distribution. Maximizing over
+all Bayes-plausible distributions is equivalent to computing the
+concave hull of $V$ at $\mu_0$.\hfill$\square$
+
+\begin{tcolorbox}[exbox,title={Example 10.3 \enspace The Prosecutor's Problem}]
+State $\theta\in\{G,I\}$ (guilty/innocent), prior $\mu_0(G)=0.3$.
+Judge convicts iff posterior $\geq0.5$. Prosecutor wants conviction.
+
+\emph{Honest disclosure} (full revelation): convicted with probability
+0.3. \emph{Optimal signal}: pool a fraction of innocent states with
+all guilty states so that the ``convict'' posterior is exactly $0.5$.
+This achieves conviction probability $\mathbf{0.6}$ --- double the
+honest rate --- without lying: the signal scheme is public and
+Bayes-consistent.
+\end{tcolorbox}
+
+% ============================================================
+\section{Cooperative Game Theory}
+\label{sec:cooperative}
+% ============================================================
+
+\subsection{What Coalitions Can Achieve}
+
+Noncooperative game theory studies equilibria among self-interested
+individuals. Cooperative game theory asks a different question: given
+that groups of players can coordinate and make binding agreements,
+what will they achieve, and how will they divide the gains?
+
+The \emph{characteristic function} discards individual strategies and
+records only what each coalition can guarantee collectively.
+
+\begin{tcolorbox}[defbox,title={Definition 11.1 \enspace TU Game}]
+A \emph{transferable utility (TU) game} $(N,v)$ has
+$v:2^N\to\RR$ with $v(\emptyset)=0$. $v(S)$ is the value coalition
+$S$ can guarantee itself regardless of what the complementary
+coalition $N\setminus S$ does. Utility is \emph{transferable}: any
+division of $v(S)$ among members of $S$ is feasible.
+\end{tcolorbox}
+
+\subsection{The Core}
+
+\begin{tcolorbox}[defbox,title={Definition 11.2 \enspace The Core}]
+\[
+  \mathcal{C}(N,v)=\Bigl\{\bs{x}\in\RR^N:\textstyle\sum_{i\in N}x_i=v(N),\;
+  \sum_{i\in S}x_i\geq v(S)\;\forall S\subseteq N\Bigr\}.
+\]
+Core allocations are \emph{stable}: no coalition can break away and
+distribute $v(S)$ among its members to make everyone strictly better
+off.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: The Core as a Blocking Condition}]
+Think of the core as a contract that no sub-group wants to tear up.
+If the grand coalition distributes value according to $\bs x$, any
+coalition $S$ checks whether they can get more by going it alone.
+If $\sum_{i\in S}x_i\geq v(S)$ for all $S$, no one is tempted to
+leave --- the grand coalition is stable. The core may be empty in
+some games (certain voting games), meaning \emph{no} stable agreement
+exists, and some coalition will always want to defect.
+\end{tcolorbox}
+
+\subsection{The Shapley Value}
+
+The core is a set --- sometimes large, sometimes empty. We often want
+a unique, principled allocation. The Shapley value provides one.
+
+\begin{tcolorbox}[thmbox,title={Theorem 11.3 \enspace Shapley Value (1953)}]
+There is a unique allocation satisfying Efficiency, Symmetry, Dummy,
+and Additivity:
+\[
+  \phi_i(N,v)
+  =\sum_{S\subseteq N\setminus\{i\}}
+   \frac{|S|!\,(n-|S|-1)!}{n!}
+   \bigl[v(S\cup\{i\})-v(S)\bigr].
+\]
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: Average Marginal Contribution}]
+Imagine players arriving in a random order. When player $i$ arrives,
+they contribute $v(S\cup\{i\})-v(S)$ to the coalition $S$ already
+present. The Shapley value is $i$'s \emph{average marginal
+contribution} over all $n!$ orderings. This interpretation makes
+fairness transparent: you are paid what you bring to the table, on
+average.
+
+This is precisely why Shapley values are used in ML explainability
+(\textbf{SHAP}): features are players, the game is model prediction,
+and each feature's Shapley value is its average marginal contribution
+to the prediction across all subsets.
+\end{tcolorbox}
+
+\subsection{Nucleolus and Bargaining Theory}
+
+The \emph{nucleolus} lexicographically minimizes the maximum excess
+$e(S,\bs{x})=v(S)-\sum_{i\in S}x_i$ --- it finds the allocation that
+makes the most unhappy coalition as happy as possible, then the second
+most unhappy, and so on. It always exists, is unique, and lies in the
+core when non-empty.
+
+\textbf{Nash bargaining} (1950) axiomatizes two-player outcomes via
+Pareto optimality, symmetry, scale invariance, and IIA. The unique
+solution is $\max_{u_1,u_2}(u_1-d_1)(u_2-d_2)$ where $(d_1,d_2)$ is
+the disagreement point. Rubinstein (1982) derives this from alternating
+offers in a noncooperative game, providing strategic foundations for
+cooperative bargaining theory.
+
+% ============================================================
+\section{Repeated Games and Folk Theorems}
+\label{sec:repeated}
+% ============================================================
+
+\subsection{When Does Cooperation Emerge?}
+
+In the Prisoner's Dilemma, mutual defection is the unique Nash
+Equilibrium of the one-shot game. Yet in practice, firms cooperate,
+colleagues help each other, and communities maintain norms. How?
+Repeated interaction changes the strategic calculus: future punishment
+can discipline current behavior.
+
+\begin{tcolorbox}[defbox,title={Definition 12.1 \enspace Infinitely Repeated Game}]
+Players interact in stage game $\Gamma$ at periods $t=0,1,2,\ldots$
+with discount factor $\delta\in(0,1)$. Payoffs:
+$(1-\delta)\sum_{t=0}^\infty\delta^t u_i(a^t)$.
+The $(1-\delta)$ normalization makes payoffs comparable to stage payoffs.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: The Shadow of the Future}]
+$\delta$ captures how much tomorrow matters relative to today. At
+$\delta=0$, only the current period matters --- the game is effectively
+one-shot. As $\delta\to1$, the future matters as much as the present,
+and future rewards or punishments become powerful incentives. The folk
+theorem says: for sufficiently patient players, almost anything can
+be sustained.
+\end{tcolorbox}
+
+\begin{tcolorbox}[exbox,title={Example 12.2 \enspace Grim Trigger in the Prisoner's Dilemma}]
+\emph{Grim trigger strategy}: cooperate until anyone defects; then
+defect forever. If all players use this, cooperation yields
+$(1-\delta)\cdot3/(1-\delta)=3$ per period. Defecting gives
+$5$ today and $1$ forever after:
+$(1-\delta)\cdot5+(1-\delta)\sum_{t=1}^\infty\delta^t\cdot1=5-4\delta$.
+Cooperation is preferred iff $3\geq5-4\delta$, i.e., $\delta\geq
+\tfrac12$.
+
+For patient players ($\delta\geq\tfrac12$), grim trigger sustains
+cooperation as an SPE. The threat of eternal punishment deters
+defection.
+\end{tcolorbox}
+
+\subsection{The Folk Theorem}
+
+\begin{tcolorbox}[defbox,title={Definition 12.3 \enspace Minmax Payoff and Feasibility}]
+The \emph{minmax payoff} $\underline{v}_i\defeq
+\min_{\bs\sigma_{-i}}\max_{\sigma_i}u_i(\sigma_i,\bs\sigma_{-i})$
+is the lowest payoff opponents can hold $i$ to when targeting $i$.
+The \emph{feasible payoff set} $V^*$ is the convex hull of stage
+payoffs achievable by correlated play.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 12.4 \enspace Folk Theorem (Fudenberg--Maskin 1986)}]
+For any feasible $\bs{v}$ with $v_i>\underline{v}_i$ for all $i$,
+there exists $\bar\delta<1$ such that for all $\delta>\bar\delta$,
+$\bs{v}$ is achievable as an SPE payoff of $\Gamma^\infty(\delta)$.
+\end{tcolorbox}
+
+\textit{Proof sketch.} Play the target action sequence cooperatively.
+If player $j$ deviates, all others \emph{minmax} $j$ for $T_j$
+periods (holding $j$'s payoff to $\underline{v}_j$), then resume.
+Choose $T_j$ so the discounted punishment loss exceeds $j$'s one-shot
+deviation gain. For any fixed $T_j$, this holds for
+$\delta>\bar\delta(T_j)$.\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={What Folk Theorems Say --- and Don't Say}]
+In long-run relationships, \emph{almost anything} can be an
+equilibrium --- cooperation, collusion, fairness norms, social
+conventions, discrimination. This is both a strength and a weakness.
+Strength: it explains why cooperative behavior emerges without
+external enforcement. Weakness: it provides no unique prediction.
+The theory of \emph{equilibrium selection} (risk-dominance,
+renegotiation-proofness) attempts to narrow the predictions further.
+\end{tcolorbox}
+
+% ============================================================
+\section{Algorithmic Game Theory}
+\label{sec:agt}
+% ============================================================
+
+\subsection{Can We Compute Nash Equilibrium?}
+
+Nash's theorem guarantees existence --- but can we find equilibria
+efficiently? The answer is surprisingly negative.
+
+\begin{tcolorbox}[thmbox,title={Theorem 13.1 \enspace NE is PPAD-Complete}]
+Computing a Nash Equilibrium of a 2-player normal-form game is
+PPAD-complete (Daskalakis--Goldberg--Papadimitriou 2006;
+Chen--Deng--Teng 2009). Finding an $\varepsilon$-NE requires time
+exponential in $1/\varepsilon$ unless PPAD $=$ P.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={What PPAD Means}]
+PPAD stands for Polynomial Parity Arguments on Directed graphs. It is
+the complexity class of problems whose solution existence is guaranteed
+by a combinatorial ``end of a path'' argument. Nash equilibrium
+existence follows from Brouwer's fixed-point theorem, which can be
+encoded as finding the end of a path in a directed graph --- a
+PPAD problem.
+
+The practical implication: there is no polynomial-time algorithm
+for finding Nash equilibria (under standard complexity assumptions),
+and this is unlikely to change. This justifies using correlated
+equilibria (LP-solvable in polynomial time) and no-regret learning
+(which converges to CE) as the computationally realistic alternatives.
+\end{tcolorbox}
+
+\subsection{Smoothness and Price of Anarchy}
+
+\begin{tcolorbox}[defbox,title={Definition 13.2 \enspace $(\lambda,\mu)$-Smooth Game}]
+A game is $(\lambda,\mu)$-smooth if for every $\bs{s}$ and optimal
+$\bs{s}^*$:
+$\sum_i u_i(s_i^*,s_{-i})\geq\lambda W(\bs{s}^*)-\mu W(\bs{s})$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 13.3 \enspace Smoothness $\Rightarrow$ PoA Bound}]
+Any $(\lambda,\mu)$-smooth game has
+$\mathrm{PoA}\leq(1+\mu)/\lambda$.
+This bound extends to coarse correlated equilibria (the output of
+no-regret learning), not just Nash equilibria.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Why Smoothness is Powerful}]
+Smoothness is a single condition on the game structure that implies
+PoA bounds simultaneously for Nash equilibria, correlated equilibria,
+and the output of no-regret learning. It unifies PoA results across
+routing games, auctions, load balancing, and facility location in one
+framework (Roughgarden 2009). If you can prove a game is smooth, you
+get PoA bounds for free for all these equilibrium concepts.
+\end{tcolorbox}
+
+\subsection{Algorithmic Mechanism Design}
+
+\begin{tcolorbox}[defbox,title={Definition 13.4 \enspace Computational Mechanism Design}]
+In \emph{algorithmic mechanism design}, the allocation rule must be
+computable in polynomial time. This clashes with VCG in combinatorial
+auctions, where the efficient allocation is NP-hard to compute.
+The design space: DSIC mechanisms that are computationally efficient
+and approximately optimal.
+\end{tcolorbox}
+
+Key results:
+\begin{itemize}
+  \item \textbf{Combinatorial auctions}: approximate DSIC mechanisms
+        achieve constant-factor social welfare (Lehmann--O'Callaghan--Shoham).
+  \item \textbf{Prophet inequalities}: a simple threshold policy
+        achieves $\tfrac12$ of optimal offline; more refined schemes
+        reach $(1-1/e)$.
+  \item \textbf{Posted prices}: take-it-or-leave-it offers achieve
+        constant revenue approximations and are computationally trivial.
+        They are also easier to explain and trust.
+\end{itemize}
+
+% ============================================================
+\section{Matching Markets}
+\label{sec:matching}
+% ============================================================
+
+\subsection{Markets Without Money}
+
+Many important markets cannot use prices: medical residencies (you
+cannot pay a hospital to prefer you), school assignment (a lottery
+is not a price), kidney exchange (selling organs is illegal). In these
+settings, efficiency and stability must be achieved through
+\emph{algorithmic design} rather than price clearing.
+
+\begin{tcolorbox}[defbox,title={Definition 14.1 \enspace Stable Matching}]
+In a bipartite market $\mathcal{M}\cup\mathcal{W}$ with strict
+preferences on each side, a matching $\mu:\mathcal{M}\to\mathcal{W}$
+is \emph{stable} if there is no \emph{blocking pair} $(m,w)$ with
+$m\succ_w\mu(w)$ and $w\succ_m\mu(m)$ --- a pair that mutually prefer
+each other to their current assignment.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: Why Stability?}]
+A blocking pair is a pair of agents that would both like to defect
+from the current assignment and match with each other. If such a pair
+exists, the matching is unstable: we would expect the pair to act on
+their mutual preference, causing the matching to unravel. Stability
+is thus the right analogue of Nash equilibrium for matching markets ---
+no agent or pair of agents has a reason to deviate.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 14.2 \enspace Gale--Shapley Deferred Acceptance (1962)}]
+The \emph{Deferred Acceptance} algorithm (men propose; women
+tentatively hold the best offer and reject the rest; repeat until
+stable) terminates in $O(|\mathcal{M}||\mathcal{W}|)$ rounds and
+produces the \textbf{man-optimal stable matching}: every man is at
+least as well off as in any other stable matching.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem 14.3 \enspace Strategy-Proofness for Proposers}]
+In Deferred Acceptance with men proposing, it is a dominant strategy
+for every man to report preferences \emph{truthfully}. Women may
+benefit from misreporting.
+\end{tcolorbox}
+
+\textit{Proof sketch.} Any deviation by man $m$ either skips
+women $m$ would have reached anyway (no gain) or proposes to women
+who would reject $m$ before $m$'s true preference women (weakly
+hurting $m$).\hfill$\square$
+
+\begin{tcolorbox}[intbox,title={The Asymmetry of DA}]
+DA is strategy-proof for the proposing side but not the receiving side.
+Women can sometimes benefit by misrepresenting preferences to manipulate
+who proposes to whom. This asymmetry is not a bug but a fundamental
+feature: Roth (1982) proved that in any stable mechanism, the proposing
+side can be made strategy-proof but the receiving side cannot. The
+impossibility of simultaneous strategy-proofness on both sides mirrors
+Gibbard-Satterthwaite.
+\end{tcolorbox}
+
+\subsection{Applications}
+
+Roth (2002) redesigned the National Resident Matching Program for
+medical residencies using DA. School choice in Boston, New York, and
+Chicago uses DA or variants. \textbf{Kidney exchange}
+(Roth--S\"{o}nmez--\"{U}nver 2004) uses matching theory to create
+chains of incompatible donor-recipient swaps, saving thousands of
+lives annually --- a direct application of matching theory to medicine.
+
+% ============================================================
+\section{Behavioral Game Theory}
+\label{sec:behavioral}
+% ============================================================
+
+\subsection{When Nash Equilibrium Fails Empirically}
+
+Laboratory experiments consistently show human play deviating from
+Nash equilibrium predictions, especially in one-shot games with
+strangers. People cooperate in one-shot Prisoner's Dilemmas. They
+reject unfair offers in ultimatum games. They choose 25 (not 0) in
+beauty contests. Nash equilibrium is a steady-state prediction --- it
+describes where strategic learning converges, not where naive agents
+start.
+
+\subsection{Level-$k$ Reasoning}
+
+\begin{tcolorbox}[defbox,title={Definition 15.1 \enspace Level-$k$ Model}]
+\begin{itemize}
+  \item Level-0 ($L0$): choose a non-strategic anchor (e.g.,
+        uniformly at random).
+  \item Level-$k$ ($Lk$): best-respond to the belief that all others
+        are $L(k{-}1)$.
+\end{itemize}
+Empirically, most players are $L1$ or $L2$; few are above $L3$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: Finite Depths of Reasoning}]
+Nash equilibrium requires infinite mutual knowledge of rationality.
+Level-$k$ models assume players think only a \emph{finite number of
+steps ahead}. An $L1$ player thinks: ``My opponent plays randomly, so
+I best-respond to uniform.'' An $L2$ player thinks: ``My opponent is
+$L1$, so I best-respond to their $L1$ strategy.'' This captures the
+observation that real people are not infinitely sophisticated, but
+they do think strategically. The model predicts behavior in
+experiments far better than Nash equilibrium.
+\end{tcolorbox}
+
+In the \textbf{Beauty Contest} game (Keynes): choose a number in
+$[0,100]$; winner is closest to $\tfrac23$ of the average.
+Nash: 0 (everyone converges to 0 by iterated best response).
+$L1\approx33$; $L2\approx22$. Experimental mean $\approx25$,
+consistent with an $L2$--$L3$ population.
+
+\subsection{Quantal Response Equilibrium}
+
+\begin{tcolorbox}[defbox,title={Definition 15.2 \enspace QRE (McKelvey--Palfrey 1995)}]
+Players make logit-distributed errors: the probability of action $s_i$
+is proportional to $\exp(\lambda\cdot u_i(s_i,\bs\sigma_{-i}))$. As
+$\lambda\to\infty$, QRE converges to NE. At $\lambda=0$, players
+choose uniformly at random.
+\end{tcolorbox}
+
+\begin{tcolorbox}[intbox,title={Intuition: NE as a Limit}]
+QRE treats Nash equilibrium as a special case of noisy rational play.
+Real players make mistakes, but make them less often when the cost
+is high ($\lambda$ large). QRE fits experimental data far better than
+NE, especially in games with multiple equilibria where NE gives no
+prediction. The parameter $\lambda$ can be estimated from data, making
+QRE empirically tractable.
+\end{tcolorbox}
+
+\subsection{Other Behavioral Considerations}
+
+\begin{itemize}
+  \item \textbf{Prospect Theory}: players overweight losses relative
+        to gains (loss aversion, Kahneman--Tversky). This changes
+        equilibria in auctions (overbidding), bargaining, and
+        insurance markets.
+  \item \textbf{Inequity Aversion} (Fehr--Schmidt 1999): players
+        dislike unequal outcomes. Explains why people reject unfair
+        ultimatum offers even at personal cost.
+  \item \textbf{Social Preferences}: altruism, reciprocity, and
+        norms of fairness affect choices in ways standard utility
+        functions miss.
+  \item \textbf{Bounded Attention}: players may ignore past history,
+        misremember, or fail to condition on all relevant information.
+\end{itemize}
+
+% ============================================================
+\section{Frontiers and Open Problems}
+\label{sec:frontiers}
+% ============================================================
+
+The following are active areas where major open questions remain.
+
+\textbf{Multi-Parameter Mechanism Design.} Myerson's optimal auction
+is solved for single-item, single-parameter settings. For two items
+and two bidders with independent values, the optimal auction is unknown
+in closed form. This is a central open problem in economic theory
+(Manelli--Vincent; Daskalakis--Deckelbaum--Tzamos showed it can
+require a continuous menu of lotteries).
+
+\textbf{Dynamic Mechanism Design.} Agents arrive over time with
+evolving types. Pavan--Segal--Toikka (2014) characterize optimal
+dynamic mechanisms via the \emph{impulse response} --- how an early
+type shock propagates forward. Efficient implementation remains
+largely open for multi-agent dynamic settings.
+
+\textbf{Algorithmic Contract Theory.} The classic principal-agent
+problem (hidden action) is extended to combinatorial action spaces
+where an agent chooses a subset of costly tasks. Rich computational
+complexity results emerge (Duetting--Ezra--Feldman--Kesselheim 2022).
+
+\textbf{Mechanism Design for AI Systems.} When strategic agents are
+ML models or algorithms, new questions arise: can mechanisms be made
+robust to adversarially learning agents? What happens when the designer
+is also a learning system?
+
+\textbf{Fair Division and Envy-Freeness.} Formal tradeoffs between
+efficiency and fairness without money (cake-cutting, indivisible goods).
+EFX (envy-free up to any good) existence for three or more agents
+with additive valuations remains open.
+
+\textbf{Mean-Field Games.} As $n\to\infty$, individual interactions
+become negligible and equilibria are characterized by fixed-point
+equations on population distributions. Applications in economic
+modeling, multi-agent RL, and swarm robotics.
+
+\textbf{Cryptographic Mechanisms.} Verifiable computation and
+commit-reveal schemes allow mechanisms to run on decentralized
+infrastructure without a trusted auctioneer, with applications to
+blockchain-based markets.
+
+\begin{tcolorbox}[intbox,title={A Unifying Perspective}]
+Game theory is the mathematics of \emph{strategic interaction under
+constraints}. Every new constraint --- informational, computational,
+temporal, fairness --- opens a new subfield. The core toolkit (Nash
+equilibrium, revelation principle, virtual values, stable matchings)
+remains the foundation. But the frontier is expanding rapidly, driven
+by data, computation, and the emergence of AI agents as strategic
+actors. If you have read this far, you are ready to engage with the
+primary literature.
+\end{tcolorbox}
+
+% ============================================================
+\appendix
+\renewcommand{\thesection}{\Alph{section}}
+
+\section{Mathematical Prerequisites}
+\label{app:math}
+
+\subsection{Fixed-Point Theorems}
+
+\begin{tcolorbox}[thmbox,title={Theorem A.1 \enspace Brouwer's Fixed-Point Theorem}]
+Let $K\subseteq\RR^n$ be non-empty, compact, convex and
+$f:K\to K$ continuous. Then $\exists\,x^*\in K$ with $f(x^*)=x^*$.
+\end{tcolorbox}
+
+\begin{tcolorbox}[thmbox,title={Theorem A.2 \enspace Kakutani's Fixed-Point Theorem}]
+Let $K\subseteq\RR^n$ be non-empty, compact, convex and
+$\Phi:K\rightrightarrows K$ a correspondence with non-empty convex
+values and closed graph. Then $\exists\,x^*\in\Phi(x^*)$.
+\end{tcolorbox}
+
+Nash's existence theorem applies Kakutani to the best-response
+correspondence. Brouwer's theorem (the special case where $\Phi$ is
+a function) underpins existence results in many other economic models.
+
+\subsection{Convex Analysis}
+
+$f:\RR^n\to\RR$ is \emph{concave} if
+$f(\lambda x+(1-\lambda)y)\geq\lambda f(x)+(1-\lambda)f(y)$ for
+$\lambda\in[0,1]$. The \emph{concave closure} $\operatorname{cav}f$
+is the smallest concave $g\geq f$. In Bayesian persuasion, the
+sender's optimal payoff is $\operatorname{cav}V(\mu_0)$ because the
+sender can generate any Bayes-plausible distribution over posteriors
+--- a mixture of extreme points of the simplex --- and a mixture of
+function values is bounded by the concave hull.
+
+\subsection{Linear Programming Duality}
+
+Strong LP duality underpins:
+\begin{itemize}
+  \item Von Neumann's minimax theorem (zero-sum games as primal-dual
+        LP pairs).
+  \item LP-based computation of correlated equilibria.
+  \item Revenue equivalence (dual characterization of optimal
+        mechanisms via the envelope theorem).
+  \item Optimal transport / information design (duality between
+        distributions and cost functions).
+\end{itemize}
+
+\section{Proofs of Main Theorems}
+\label{app:proofs}
+
+\subsection{Arrow's Theorem --- Full Proof}
+
+\textbf{Step 1 (Decisive sets).} Say $S$ is \emph{decisive for
+$(x,y)$} if $x\succ_i y$ for all $i\in S$ implies $x\succ_F y$.
+By Unanimity, $N$ is decisive for every pair.
+
+\textbf{Step 2 (Extremal lemma).} Fix any alternative $b$. For any
+profile where every $i$ places $b$ either first or last, the social
+ranking also places $b$ first or last. Proof: by Unanimity and IIA,
+the social ranking of $b$ vs.\ any other alternative $a$ must match
+the unanimous verdict whenever all agree; the partition into first/last
+forces the same structure socially.
+
+\textbf{Step 3 (Pivotal voter).} Start with a profile where every
+$i$ places $b$ last; by Unanimity, $b$ is socially last. Move $b$
+to the top of each voter's ranking one at a time. At some voter $k$,
+the social ranking of $b$ flips. This $k$ is the pivotal voter.
+
+\textbf{Step 4 (Dictatorship).} Using IIA applied to profiles that
+separate $b$ from all other pairs, show that $k$'s preference for
+$b$ over any $a$ determines the social preference --- making $k$
+decisive over all pairs. By Step 1's argument extended, $k$ is a
+dictator.\hfill$\square$
+
+\subsection{Revenue Equivalence --- Full Proof}
+
+\begin{tcolorbox}[propbox,title={Envelope Theorem Argument}]
+In any BIC, IR quasilinear mechanism with one-dimensional types
+$\theta_i\in[0,\bar\theta]$, let $Q_i(\theta_i)=\EE[x_i(\theta_i,\theta_{-i})]$
+be the probability of winning. BIC requires for $\theta_i>\theta_i'$:
+\[
+  (Q_i(\theta_i)-Q_i(\theta_i'))(\theta_i-\theta_i')\geq0,
+\]
+so $Q_i$ is non-decreasing (monotone allocation rule). The envelope
+theorem gives $U_i'(\theta_i)=Q_i(\theta_i)$ a.e., so
+$U_i(\theta_i)=U_i(0)+\int_0^{\theta_i}Q_i(s)\,ds$.
+With IR binding at $\theta_i=0$: $U_i(0)=0$.
+Expected revenue:
+\[
+  \EE\!\Bigl[\sum_i t_i\Bigr]
+  =\EE\!\Bigl[\sum_i\theta_i Q_i(\theta_i)\Bigr]
+  -\sum_i\EE[U_i(\theta_i)]
+\]
+depends only on $Q_i$ --- not on how payments are distributed across
+types, establishing revenue equivalence.\hfill$\square$
+\end{tcolorbox}
+
+\subsection{Folk Theorem --- Punishment Construction}
+
+Fix $v_i>\underline v_i$ for all $i$. Construct strategies:
+\textbf{(1) Cooperative phase}: play action profile generating $\bs v$.
+\textbf{(2) Punishment}: if player $j$ deviates at period $\tau$,
+switch to minmaxing $j$ for $T_j$ periods, then cooperate.
+
+Deviation gain: at most $\bar u_j-v_j<\infty$ (one period).
+Punishment loss: $v_j-\underline v_j>0$ per period for $T_j$ periods.
+Required: $(1-\delta)(v_j-\underline v_j)\sum_{t=0}^{T_j-1}\delta^t
+>\bar u_j-v_j$. As $\delta\to1$, the left side approaches
+$T_j(v_j-\underline v_j)$, so choosing $T_j$ large enough works.
+For $n\geq3$, a second punishment phase ensures players carry out
+their punishment duties.\hfill$\square$
+
+\section{Glossary of Key Concepts}
+\label{app:glossary}
+
+\begin{center}
+\small
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{4.5cm}X@{}}
+\toprule
+Term & Definition \\
+\midrule
+Normal-form game    & $(N,(S_i),(u_i))$: players, strategies, payoffs \\
+Mixed strategy      & Probability distribution $\sigma_i\in\Delta(S_i)$ over pure strategies \\
+Support             & $\operatorname{supp}(\sigma_i)$: pure strategies with positive probability \\
+Nash Equilibrium    & Each strategy is a best response to others'; self-enforcing \\
+IESDS               & Iterated elimination of strictly dominated strategies \\
+Extensive form      & Game tree with timing, player function, and information sets \\
+Information set     & Set of nodes a player cannot distinguish; must play same action \\
+Perfect information & Every information set is a singleton \\
+SPE                 & NE in every subgame; eliminates non-credible threats \\
+Bayesian game       & Game with private types; strategies map types to actions \\
+BNE                 & NE in a Bayesian game; best responses in expectation over types \\
+DSIC                & Truthful reporting is a dominant strategy regardless of others \\
+BIC                 & Truthful reporting is a Bayesian best response \\
+IR                  & Participation constraint; agents prefer to participate \\
+VCG                 & Efficient allocation; payments equal the externality imposed on others \\
+Clarke pivot rule   & VCG with $h_i=$ max welfare of others without $i$ \\
+Virtual value       & $\psi(v)=v-(1-F(v))/f(v)$; key to Myerson's optimal auction \\
+Revenue equivalence & All IC mechanisms with same allocation rule yield same expected revenue \\
+Revelation Principle& WLOG restrict to truthful direct mechanisms \\
+Correlated Eq.      & Stable under a mediator; set is a convex polytope, LP-computable \\
+Price of Anarchy    & Ratio of optimal to worst-NE welfare \\
+Shapley value       & Unique fair allocation; average marginal contribution over all orderings \\
+Core                & Stable allocations; no coalition can profitably defect \\
+Folk Theorem        & Any feasible IR payoff is achievable as SPE for patient players \\
+Bayesian Persuasion & Optimal sender payoff $=$ concave closure of $V$ at prior $\mu_0$ \\
+Stable matching     & No blocking pair; computed efficiently by Deferred Acceptance \\
+Level-$k$           & Player best-responds to $(k{-}1)$-level opponents \\
+QRE                 & Logit-distributed play; NE as $\lambda\to\infty$ \\
+PPAD                & Complexity class containing Nash Equilibrium computation \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Further Reading}
+\label{app:reading}
+
+\begin{itemize}[leftmargin=1.2em]
+\item \textbf{Introductory}: Osborne \& Rubinstein, \textit{A Course in Game Theory} (free online); Gibbons, \textit{A Primer in Game Theory}.
+\item \textbf{Intermediate}: Fudenberg \& Tirole, \textit{Game Theory} (MIT Press); Mas-Colell, Whinston \& Green, \textit{Microeconomic Theory} (Ch.\ 8--9).
+\item \textbf{Mechanism Design}: Borgers, \textit{An Introduction to the Theory of Mechanism Design}; Milgrom, \textit{Putting Auction Theory to Work}.
+\item \textbf{Algorithmic GT}: Nisan, Roughgarden, Tardos \& Vazirani, \textit{Algorithmic Game Theory} (free online).
+\item \textbf{Cooperative GT}: Peleg \& Sudh\"{o}lter, \textit{Introduction to the Theory of Cooperative Games}.
+\item \textbf{Behavioral}: Camerer, \textit{Behavioral Game Theory}; Thaler \& Sunstein, \textit{Nudge}.
+\item \textbf{Key papers}: Nash (1950); Arrow (1951); Vickrey (1961); Harsanyi (1967--68); Myerson (1981); Gale--Shapley (1962); Aumann (1974); Daskalakis--Goldberg--Papadimitriou (2009); Kamenica--Gentzkow (2011); Roth (Nobel lecture, 2012).
+\end{itemize}
+
+\end{document}
