@@ -582,6 +582,143 @@ margins and may partially close the gap, which is itself the finding to report.
 
 ---
 
+## Part I — P6: Unhappiness and the vote (requested topic)
+
+Requested framing: *"if the economy starts to make people unhappy, they tend to vote more for
+conservatives."* Two things have to be said before any design.
+
+### I.1 The hypothesis as stated is probably the wrong one — and that is the opportunity
+
+The economic-voting literature's central, repeatedly replicated finding is **anti-incumbent,
+not pro-conservative**. When conditions worsen, voters punish whoever is in office, left or
+right (Kramer 1971; Fiorina; Lewis-Beck & Stegmaier). Two refinements matter here:
+
+- **Funke, Schularick & Trebesch (2016)**, *Going to extremes: politics after financial crises,
+  1870–2014*, European Economic Review 88: across 20 advanced economies and 800+ elections,
+  far-right vote share rises about **30% after a financial crisis** — and notably *not* after
+  ordinary recessions or non-financial macro shocks. So there is a right-ward result, but it is
+  specific to financial crises, not to bad economies generally.
+- **Ward (2020)**, *Happiness and Voting: Evidence from Four Decades of Elections in Europe*,
+  AJPS 64: national subjective well-being predicts **governing-party** vote share, and explains
+  more variance than standard macroeconomic indicators. Uses Eurobarometer life satisfaction
+  across 15 European countries. Replication data is public on Harvard Dataverse.
+
+So the requested hypothesis conflates two distinct claims:
+
+> **H_incumbent:** unhappiness → the *governing* parties lose votes.
+> **H_right:** unhappiness → *right-wing* parties gain votes.
+
+These make different predictions whenever the incumbent is itself right-wing, and **the data can
+separate them**. That is what turns a stated belief into a real study: the project is not "show
+that unhappiness helps conservatives", it is "find out which of two rival accounts the data
+supports" — with a live possibility that the requested hypothesis loses.
+
+### I.2 The toolbox problem, stated honestly
+
+This is natively a regression question — panel data, country fixed effects, controls. Lecture 1
+has **no regression, no correlation as inference, and no causal identification**. Rather than
+smuggle in a method, the question gets reformulated into the shape the toolbox actually handles:
+**binary outcomes and conditional probabilities**. That reformulation loses real power (see I.5)
+and the report must say so plainly. What survives is genuinely defensible.
+
+### I.3 Data — VERIFIED 2026-07-31 (both sources downloaded and inspected)
+
+| Field | Value |
+|---|---|
+| Political data | **ParlGov** (Döring & Manow), mirrored at `github.com/hdigital/parlgov` — cloned successfully |
+| `view_election.csv` | 8,997 party-election rows; 844 distinct parliamentary elections; columns `country_name, election_date, party_name, vote_share, seats, left_right, election_type` |
+| `view_cabinet.csv` | 12,640 rows; `cabinet_party`, `prime_minister`, `start_date` — **this is what identifies the incumbent** |
+| `view_party.csv` | 1,707 parties with `family_name` and `left_right`. Family counts: Liberal 274, **Conservative 264**, Social democracy 201, **Right-wing 189**, Communist/Socialist 163, Christian democracy 120, Green 87, Agrarian 59 — conservative and far-right are separately identifiable |
+| Well-being data | **Eurobarometer** "share of people who are happy", via `github.com/owid/owid-datasets` — cloned successfully |
+| Coverage (verified) | **809 country-year observations, 37 countries, 1973–2016** — the same source Ward (2020) uses |
+
+**Verified linkage feasibility** (I computed this, not estimated it):
+
+| Step | Count |
+|---|---|
+| Parliamentary elections in ParlGov | 844 |
+| …in Eurobarometer countries, 1974–2016 | 321 across 31 countries |
+| …with happiness observed at t−1 **and** t−3 | 175 |
+| …**and** with an identifiable governing cabinet | **175** |
+
+So the analysis sample is **n = 175 elections across 31 countries**. Greece (17), Portugal (15),
+Denmark (15) and Spain (13) contribute most; Croatia (6) and Estonia (7) least.
+
+### I.4 Design
+
+For each election, construct three binary variables:
+
+- **Exposure:** did the happiness share *fall* between t−3 and t−1?
+- **Outcome A (H_incumbent):** did the combined vote share of the outgoing cabinet parties fall
+  relative to the previous election?
+- **Outcome B (H_right):** did the combined vote share of right-of-centre parties rise?
+  (Two definitions to be reported side by side: family ∈ {Conservative, Right-wing}, and
+  `left_right` above a threshold.)
+
+Then the analysis is a sequence of 2×2 tables:
+
+1. P(incumbent loses | happiness fell) vs. P(incumbent loses | happiness rose) — §3 conditional
+   probability, §16 two-proportion z-test, bootstrap CI on the difference (§11).
+2. P(right gains | happiness fell) vs. P(right gains | happiness rose) — same machinery.
+3. **The decisive cross-tab.** Split step 2 by whether the incumbent was *itself* right-wing.
+   If "right gains under unhappiness" holds only when the incumbent is left, then H_right is
+   H_incumbent wearing a costume. This is the intellectual heart of the project, and it is pure
+   conditional probability — **no regression required**.
+4. §8 Bayes, the diagnosticity inversion: P(happiness fell | incumbent lost). How much does an
+   election result actually tell you about how the country was feeling?
+5. §17: the design has many forks — the window (t−1 vs t−2 vs t−3), the "fell" threshold, the
+   right-wing definition, votes vs. seats, whether to include the far right in "right". Report the
+   **whole grid**, not the best cell. This is where the p-hacking material becomes self-applied.
+
+### I.5 Power — computed before running anything, as §14 demands
+
+Using the lecture's own formula (§16.2) inverted for the detectable difference:
+
+| Split | n per group | Minimum detectable difference (α=0.05, power 0.80) |
+|---|---|---|
+| 175 elections, ~50/50 | 87 | **≈ 21 percentage points** |
+| 2:1 split | 60 | ≈ 25 pp |
+| Cross-tab by incumbent ideology (step 3) | 43 | ≈ 30 pp |
+
+**This is the single most important number in the proposal.** The study can only detect very
+large differences in probability. Anything subtle — and economic voting effects generally *are*
+subtle — is invisible here. Two consequences, both of which must be stated in the report before
+results are seen:
+
+- A null result will be **uninformative about small effects**, and must not be reported as
+  "no relationship exists".
+- Because power is low, any "significant" finding that does appear is disproportionately likely
+  to be noise or the product of the forking grid (§14 + §17 acting together). This is the
+  winner's-curse logic from B2 in a different costume.
+
+Effective n is lower still: 175 elections across 31 countries are **clustered**, so the bootstrap
+must resample **countries**, not elections.
+
+### I.6 Inferential risks
+
+Clustering by country and serial dependence within a country's election sequence; **ecological
+inference** — country-level association says nothing about which individuals switched votes;
+reverse causality (election campaigns and outcomes affect reported happiness); Eurobarometer's
+happiness measure is a survey estimate with its own sampling error, which the analysis treats as
+if it were known exactly; the happiness series has gaps and changes question wording over four
+decades; "incumbent" is ambiguous for coalition governments and for caretaker cabinets (ParlGov
+flags `caretaker`, which must be handled explicitly); party family coding changes as parties
+rename and split.
+
+### I.7 Relation to the anchor studies
+
+This is deliberately a **cruder re-examination of Ward (2020)** using the same two data sources,
+with regression replaced by conditional probabilities. That framing should be explicit in the
+report: we are not claiming to improve on it. The value is (a) that the incumbent-vs-right
+comparison is made head-to-head and transparently, and (b) that the power calculation is done
+*first* rather than after the fact. If the finding matches Ward's, that is a reassuring
+sanity check on a simple method; if it does not, the most likely explanation is our low power,
+not a refutation.
+
+**Feasibility:** access **High (both sources verified)** · cleaning Medium-High · lecture fit **High** · interpretability High · social relevance High · failure risk **Medium** (underpowered by construction).
+
+---
+
 ## Part H — Object of study: what each project actually examines
 
 A project's *topic* and its *object of study* are not the same thing, and for the candidates
