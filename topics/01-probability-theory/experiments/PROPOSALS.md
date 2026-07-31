@@ -582,6 +582,77 @@ margins and may partially close the gap, which is itself the finding to report.
 
 ---
 
+## Part H — Object of study: what each project actually examines
+
+A project's *topic* and its *object of study* are not the same thing, and for the candidates
+here the difference decides which questions are answerable.
+
+| Project | The row in the dataset is… | The object of study is… | Population the conclusion applies to |
+|---|---|---|---|
+| P1 Forecasts | a quantile of one team's forecast | **a probabilistic claim** made by a model | ILI/ARI forecasts submitted to RespiCast, 2024–2026 |
+| P3 Polls | one institute's final poll | **a probabilistic claim** made by a pollster | German federal polls, ~2005–2025 |
+| B1 Replication | one published effect + its re-run | **a published evidential claim** — not the psychological effect | significant findings in 3 psych journals, 2008 |
+| B2 Megastudy | one experimental arm | **an intervention** | Walmart pharmacy customers, US, autumn 2020 |
+| B3 Panel | one respondent | **a measurement instrument** (the survey estimate) | people who self-select into an online panel |
+
+**Consequence.** P1, P3 and B3 all study *someone's numerical claim versus reality*. They
+differ in mechanism (model forecast / poll / self-selected panel) but are the same kind of
+investigation. B1 also audits claims, but the questions it unlocks — power, and the posterior
+probability that a significant finding is true — are covered by nothing else in the set.
+**B2 is the only project that studies an intervention rather than a claim**, and therefore the
+only one that can answer "does doing X change behaviour?".
+
+### What each behavioural candidate can and cannot answer
+
+**B1 — object: a published evidential claim.** Note the reframe: the psychological effects
+themselves (anchoring, priming) are *not* under study. Researcher and publication-system
+behaviour is.
+
+*Answerable:* (1) what fraction of significant originals replicated, with a CI; (2) whether
+replication success depends on the original's p-value — does p ∈ [0.04, 0.05] fare worse than
+p < 0.001 (§3 conditional probability); (3) whether the observed replication rate is consistent
+with the power the originals themselves imply (§14) — if observed ≪ predicted, then either the
+true effects are smaller than published or the published estimates are selection-inflated;
+(4) whether the p-value distribution looks like a literature of real effects or shows a pile-up
+below 0.05 (§13, §17); (5) the Bayes inversion — **what prior share π of true hypotheses would
+be needed to explain a 37% replication rate?** (§8); (6) effect-size shrinkage, original vs
+replication.
+
+*Not answerable:* whether any particular effect is real; whether psychology replicates worse
+than other fields (no comparison frame in this data); what *causes* a study to replicate —
+that is observational and would need regression, which is outside the toolbox.
+
+**B2 — object: an intervention.** The 690,000 people are the measurement instrument; the 23
+arms are the units of the multiplicity analysis.
+
+*Answerable:* (1) the causal effect of each nudge versus business-as-usual — **licensed by
+randomisation, §16, and by nothing else in this set**; (2) a design audit — what effect size
+was this study actually powered to detect (§16.2, §14), which reframes what "significant" means
+at this n; (3) how the set of winners changes under Bonferroni vs BH (§17); (4) the
+**winner's curse** — if you deploy the top-ranked arm next season, what lift should you honestly
+expect, given that it won a 22-way contest? That is a decision-relevant estimand, not just a
+methodological remark; (5) if the forecaster data is reachable, whether ~430 experts were
+calibrated about their own field.
+
+*Not answerable:* why a nudge worked (no mechanism); generalisation beyond US pharmacy flu
+shots in 2020; whether effects persist once the novelty fades (§16 remark).
+
+**B3 — object: a measurement instrument.** The behaviour is the topic; the *gap between the
+panel's estimate and the truth* is the object.
+
+*Answerable:* (1) how large the bias is against an officially known quantity; (2) **at what n
+does bias overtake sampling error** — computing the CI at n = 1,000 / 10,000 / 54,513 and
+watching it shrink around the wrong number (§2, §7, §11). The crossover n is typically in the
+low hundreds, which is the number that makes the lecture's point; (3) whether the shipped
+survey weights close the gap (report both ways — it is an analytical fork); (4) whether bias
+varies across ~30 countries and waves (§17).
+
+*Not answerable:* individual-level behaviour causally; anything direct about non-respondents;
+and **not** strict §12 calibration of risk perception, because those items are ordinal Likert
+rather than numeric probabilities (verified in the codebook).
+
+---
+
 ## Part G — Revised decision matrix
 
 Selected so far: **P3** (polling accuracy) and **P1** (forecast calibration).
@@ -634,6 +705,9 @@ honest, and I would do that by default.
 | Select **P1** (forecast calibration) | — | Verified data; deepest calibration audit available | Approved by Soroush |
 | Non-reachable sources → **scripts written to run locally** | Commit raw files to repo; defer to verified projects only | Keeps the repo free of third-party raw data; accepts that I cannot validate against real files | Approved by Soroush |
 | Add behavioural / data-driven social science candidates before proceeding | Proceed directly to Stage 2 on P1+P3 | Requested by Soroush | Done → Part F |
+| **P3 scoped to federal elections only** | Federal + 16 state elections; swap P3 for B3 | Avoids party-harmonisation across 16 Länder; accepts a smaller panel and therefore a wider CI on the error-inflation factor | Approved by Soroush |
+| **§6 concentration inequalities folded into P1** | Bring P4 back; leave §6 uncovered | Keeps the project count down; a Hoeffding bound on coverage deviation is honest and cheap | Approved by Soroush |
+| Object-of-study clarification requested before selecting among B1/B2/B3 | — | Requested by Soroush | Done → Part H |
 
 **Open gate — please choose, reject, or revise:**
 
