@@ -397,14 +397,252 @@ not to paper over.
 
 ---
 
+## Part F — Behavioural and data-driven social science candidates (added on request)
+
+Selected under the same constraint as Part C, with an additional filter: each must sit in
+behavioural science or computational social science, and each must bring something to the
+toolbox that P1 and P3 (already selected) do not.
+
+### B1 — The replication crisis, measured
+
+**Motivating question.** In 2015, 270 researchers re-ran 100 published psychology studies.
+97 of the originals had reported a statistically significant result; 36 of the replications
+did. Is a 37% replication rate what the published literature's own claimed statistical power
+predicts — or is it evidence that the published p-values never meant what they said?
+
+**Why it belongs in Lecture 1.** This is the only project of the whole set where the object
+of study *is the lecture itself*. Every concept in §13–§17 — p-values, Type I and Type II
+error, power, publication bias, the forking paths — is the subject matter rather than the
+instrument. It also carries the single best real application of Bayes' theorem (§8) in the
+course: the Ioannidis calculation. Given a prior share π of tested hypotheses that are
+actually true, power 1−β and level α,
+
+  P(true | significant) = (1−β)π / [ (1−β)π + α(1−π) ]
+
+For plausible π and the *actual* power values in this dataset, this number is far below what
+readers assume — and it is nothing more than the law of total probability from §8.2.
+
+**Unit of analysis.** original study–replication pair (100 pairs).
+
+**Data — VERIFIED 2026-07-31.**
+
+| Field | Value |
+|---|---|
+| Source | Open Science Collaboration, *Estimating the reproducibility of psychological science*, Science 349(6251), 2015 |
+| Access | `git clone https://github.com/CenterForOpenScience/rpp` (public, cloned successfully) |
+| File | `data_allformats/RPPdataConverted.csv` — **168 rows × 138 columns** |
+| Key columns (verified present) | `Reported.P.value.O`, `Calculated.P.value.O`, `P.value.R`, `Effect.size.O`, `Effect.Size.R`, `N.O`, `N.R`, `Actual.Power.O`, `Planned.Power`, `80.power`, `90.power`, `95.power`, `Replicate.R`, `Journal.O`, `Discipline.O` |
+| Licence | CC0 / open |
+
+**Genuine curation work.** The file is a hand-curated coding sheet, not a clean export: 168
+rows for ~100 studies (multiple effects per study — deciding the unit of analysis is a real
+judgment call and changes the answer); several p-value columns that disagree (reported vs.
+recalculated — the disagreements are themselves a finding); effect sizes recorded in mixed
+metrics needing harmonisation; missing values that are *informative* (studies not completed).
+
+**Toolbox usage.** "Did it replicate" = Bernoulli (§5) → MLE p̂ and CLT/binomial CI (§9, §11);
+compare the observed replication rate against the rate the originals' own **power** implies
+(§14) — a direct, honest test of a Type II error claim; **p-curve**: the distribution of
+original p-values under the null should be uniform, and under a real effect right-skewed, so
+a pile-up just below 0.05 is diagnostic (§13, §17); **Bayes/PPV** as above (§8); bootstrap
+CIs for the replication rate split by journal and discipline (§11.3); multiplicity when
+comparing subgroups (§17).
+
+**Inferential risks.** The 100 studies are not a random sample of psychology (sampling frame
+was three journals, 2008); replication "success" has several competing definitions (p<0.05
+in the replication, effect in the CI of the original, subjective judgment) and the headline
+number moves with the definition — this is a forking path *inside the replication study
+itself* and should be reported as such; replications themselves have finite power; multiple
+effects per paper are not independent.
+
+**Not a reproduction?** The headline 36/97 is famous, so we must not present it as discovery.
+The non-derivative part is the **conditional** analysis: does replication success track the
+original's power, its p-value's distance from 0.05, its sample size, its discipline? And the
+PPV calculation for *this* literature with *its measured* power. Framed honestly, this is
+re-analysis with a teaching purpose, not a novelty claim — that should be stated in the report.
+
+**Feasibility:** access **High (verified)** · cleaning Medium · lecture fit **Very High** · interpretability High · social relevance High · failure risk Low.
+
+---
+
+### B2 — The megastudy and the winner's curse
+
+**Motivating question.** 689,693 Walmart pharmacy customers were randomly assigned to one of
+22 behavioural-science text-message nudges or a business-as-usual control, to raise flu
+vaccination. 37 behavioural scientists designed the arms; ~430 forecasters predicted which
+would win. Which nudges actually worked — and how much of the winner's apparent advantage is
+real rather than the luck of being the best of 22 draws?
+
+**Why it belongs.** It is the **only** candidate in the entire set with random assignment, so
+it is the only one where §16 licenses causal language and where the A/B testing material is
+literal rather than illustrative. It also delivers two lessons no other project can:
+
+1. With n ≈ 690,000, almost everything is "statistically significant" — forcing the separation
+   of significance from effect size that §13's ASA remark demands.
+2. The **winner's curse**: the best-performing of 22 arms has an upward-biased effect estimate
+   by construction. This is §17's multiplicity argument turned into a decision problem —
+   the policy question "which nudge should Walmart deploy next year?" has a different answer
+   than "which nudge won?".
+
+The forecaster data adds a bonus tie-in to P1: were the experts calibrated about their own field?
+
+**Unit of analysis.** experimental arm (23 arms, including control).
+
+**Data — NOT VERIFIED (host blocked here).**
+
+| Field | Value |
+|---|---|
+| Source | Milkman et al., *A 680,000-person megastudy of nudges to encourage vaccination in pharmacies*, PNAS 119(6), 2022 |
+| Access | Open access at `pnas.org/doi/full/10.1073/pnas.2115126119`; also PMC `PMC8833156` |
+| What is needed | Per-arm n and vaccination rate — roughly 23 rows, transcribable by hand from the results table / SI |
+| Status | Existence and design (689,693 participants, 22 arms + control, ~2.0pp average lift) confirmed by search; **the table itself has not been inspected** |
+
+**Genuine curation work.** Modest by design — this project trades data-wrangling effort for
+inferential depth. The transcription must be done carefully and checked (an arithmetic
+cross-check that arm sizes sum to the reported total is a required validation step). If the
+individual-level data proves available, the curation load rises substantially.
+
+**Toolbox usage.** Two-proportion z-test per arm vs. control (§16.1); recompute the design's
+own **sample size and power** from §16.2 and compare against what was actually run (§14);
+22 comparisons ⇒ **Bonferroni vs. BH** (§17), with the honest observation that at this n the
+correction barely matters — which is itself the lesson that multiplicity bites hardest when
+n is small; **winner's curse quantified by simulation**: draw 22 arms from the estimated
+effect distribution, record the max, and measure the upward bias of the winner (§7 CLT +
+§17); CI and bootstrap for the ranking's stability (§11).
+
+**Inferential risks.** Multiple comparisons on the *ranking* rather than on any single arm;
+the control is business-as-usual, not placebo; external validity (Walmart pharmacy customers,
+flu, US, 2020); effects measured over a fixed window, so novelty effects (§16 remark) are
+plausible; with aggregate data we cannot check randomisation balance ourselves.
+
+**Feasibility:** access Medium (manual transcription, ~23 rows) · cleaning **Low** · lecture fit **Very High** · interpretability **Very High** · social relevance High · failure risk Low.
+
+---
+
+### B3 — The big-data paradox: 54,513 respondents, still the wrong answer
+
+**Motivating question.** The YouGov–Imperial COVID Behaviour Tracker surveyed tens of
+thousands of people per country, weekly, for years. Its German file alone holds 54,513
+respondents. Does a sample that large give you the right answer — and what happens to the
+confidence interval when it doesn't?
+
+**Why it belongs.** It is the cleanest possible demonstration of the difference between
+*variance* and *bias*, using real behavioural data. The panel is opt-in and online, i.e. a
+**non-probability sample**. Take a quantity the panel measures that is also known officially
+(e.g. self-reported vaccination status vs. the RKI's administrative vaccination figure) and
+you get the picture the lecture needs: the confidence interval shrinks exactly as §2 and §7
+promise, tightening around a number that is *wrong*, and the interval never notices. This is
+Meng's "big data paradox", and it is the strongest available argument for why §2's LLN is a
+statement about sampling error only.
+
+It is a natural companion to P3: same conclusion (real error ≫ sampling error) reached through
+a completely different mechanism (self-selection rather than polling method), on individual-level
+behavioural data rather than aggregate poll numbers.
+
+**Unit of analysis.** respondent (individual microdata), aggregated to country–week.
+
+**Data — VERIFIED 2026-07-31.**
+
+| Field | Value |
+|---|---|
+| Source | YouGov / Imperial College London COVID-19 Behaviour Tracker |
+| Access | `git clone https://github.com/YouGov-Data/covid-19-tracker` (public, cloned successfully) |
+| Contents | `data/<country>.csv` or `.zip` for ~30 countries; `codebook.xlsx`; `countries.csv`; full English questionnaire PDF |
+| Germany file (inspected) | `data/germany.zip` → `germany.csv`, **54,513 rows × 511 columns**, weekly waves via `qweek`, `endtime` timestamps |
+| Content (verified in codebook) | Self-reported symptoms, testing, isolation, mask use, hand-washing, contact counts, household composition, demographics; attitudinal items including *"It is likely that I will get coronavirus (COVID-19) in the future"* and *"how likely is it that you will lose your job over the next 6 months?"* |
+| Comparison source | RKI vaccination/case data on GitHub (already verified accessible for P4) |
+
+**Genuine curation work.** 511 columns with opaque names (`i5_health_3`) requiring the codebook
+to decode; questions asked in different countries at different times (there is a dedicated
+`Where and when questions were asked.xlsx` — coverage is genuinely ragged); harmonising `qweek`
+to calendar weeks to join official statistics; deciding how to treat weights (the panel ships
+weights — using them vs. not is an analytical fork worth reporting both ways); recoding Likert
+scales; handling "prefer not to say".
+
+**Toolbox usage.** LLN and the σ/√n rate (§2) applied to a growing sample; CLT-based CI for a
+proportion (§7, §11) computed at n = 1,000 / 10,000 / 54,513 to show the interval collapsing;
+the official figure as ground truth ⇒ **bias, and the fact that no amount of n removes it**;
+bootstrap (§11.3); comparison across ~30 countries ⇒ multiplicity (§17); optional (§12) if
+a numeric probability item can be constructed.
+
+**Honest limitation to state up front.** The subjective-likelihood items are **ordinal Likert
+scales, not numeric probabilities** (verified in the codebook). A strict calibration analysis
+in the sense of §12 therefore is *not* available from the risk-perception items without an
+arbitrary mapping from "quite likely" to a number. That mapping would be a researcher degree
+of freedom and should not be quietly imposed. The bias-vs-variance analysis above does not
+depend on it.
+
+**Inferential risks.** Self-report bias — especially social desirability on mask-wearing and
+isolation compliance, which biases in a *known direction* and is worth stating; the official
+comparison figure has its own measurement problems (administrative undercounting); differential
+non-response over time as pandemic interest waned; weights are constructed against census
+margins and may partially close the gap, which is itself the finding to report.
+
+**Feasibility:** access **High (verified)** · cleaning **High** (511 columns, ragged coverage) · lecture fit High · interpretability High · social relevance High · failure risk Low-Medium.
+
+---
+
+## Part G — Revised decision matrix
+
+Selected so far: **P3** (polling accuracy) and **P1** (forecast calibration).
+
+| Lecture concept | P1 ✔ | P3 ✔ | B1 Replication | B2 Megastudy | B3 Big-data paradox |
+|---|:--:|:--:|:--:|:--:|:--:|
+| LLN / frequentist meaning | ● | ● | | | ●● |
+| Distribution catalog | ● | | ● | ● | |
+| Concentration inequalities | | | | | |
+| CLT + normal approximation | ● | ●● | ● | ●● | ●● |
+| **Bayes / MAP / priors** | | ● | **●●** | | |
+| MLE | ●● | ●● | ● | | ● |
+| Confidence intervals | ●● | ●● | ● | ● | ●● |
+| Bootstrap | ● | ● | ● | ● | ● |
+| Calibration | ●● | ● | | ● | |
+| Hypothesis testing / p-values | ● | ● | ●● | ●● | |
+| **Type I/II error, power** | ● | | **●●** | ● | |
+| e-values | ● | | | | |
+| **A/B testing, randomisation, sample size** | ● | | | **●●** | |
+| Multiplicity / p-hacking | ● | ● | ●● | ●● | ● |
+| **Sampling bias** (named in `plan.md`) | | ● | | | **●●** |
+| Data verified accessible | **yes** | no | **yes** | no (23 rows to transcribe) | **yes** |
+| Randomisation ⇒ causal claims licensed | no | no | no | **yes** | no |
+
+**Recommendation for the remaining one or two slots: B1, then B2.**
+
+- **B1** fills the two largest holes left by P1+P3: Bayes/priors and power/Type II error, and it
+  does so on data I have already downloaded and inspected.
+- **B2** is the only way to cover randomisation and A/B testing on real data, and it is the
+  cheapest project of all five to acquire (~23 numbers) while being one of the richest to analyse.
+- **B3** is excellent but overlaps P3's core message. Take it *instead of* P3 if the scraping
+  burden of P3 turns out to be prohibitive — it reaches a similar conclusion with verified,
+  already-accessible data and no scraping at all. That is a genuine fallback worth keeping.
+
+With {P3, P1, B1, B2}, the only uncovered row is **concentration inequalities** (Chebyshev /
+Hoeffding, §6). P4 was the project that carried those. If §6 must appear, either swap B2 for P4
+or add a short §6 sub-analysis inside P1 (a Hoeffding bound on how far a team's empirical
+coverage can stray from nominal at a given number of forecasts) — the latter is cheap and
+honest, and I would do that by default.
+
+---
+
 ## Part E — Approval gate
 
-Please choose, reject, or revise:
+**Decisions recorded so far (2026-07-31):**
+
+| Decision | Alternatives considered | Rationale | Status |
+|---|---|---|---|
+| Select **P3** (polling accuracy) | P2, P4, P5 | Answers the lecture's own opening question; best toolbox fit of Part C | Approved by Soroush |
+| Select **P1** (forecast calibration) | — | Verified data; deepest calibration audit available | Approved by Soroush |
+| Non-reachable sources → **scripts written to run locally** | Commit raw files to repo; defer to verified projects only | Keeps the repo free of third-party raw data; accepts that I cannot validate against real files | Approved by Soroush |
+| Add behavioural / data-driven social science candidates before proceeding | Proceed directly to Stage 2 on P1+P3 | Requested by Soroush | Done → Part F |
+
+**Open gate — please choose, reject, or revise:**
 
 1. Is the Stage 0 toolbox and its scope boundary (Part A) an accurate reading of your lecture?
-2. Which projects do you want — the recommended {P4, P1, P2, P3}, or a different set?
-3. For the non-GitHub sources (P2, P3, P5): will you drop the files into the repo, or should
-   these projects be written to run on your machine rather than in this session?
+2. Which of **B1 / B2 / B3** join P3 and P1? (Recommendation: B1, then B2.)
+3. P3's scraping is the heaviest lift in the set and I cannot test it here. Scope it to federal
+   elections only, attempt federal + state, or fall back to **B3** as the sampling-error project?
+4. Should §6 (Chebyshev / Hoeffding) be covered by folding a concentration-bound sub-analysis
+   into P1, or by bringing P4 back in place of one behavioural project?
 
 No data will be acquired or transformed beyond the verification already reported until
 this gate is passed.
