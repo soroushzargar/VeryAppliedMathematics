@@ -119,3 +119,8 @@ coverage.xml
 # === OS ===
 .DS_Store
 Thumbs.db
+
+# === migration analysis ===
+analysis/migration-party/data/netmigration/*
+!analysis/migration-party/data/netmigration/.gitkeep
+analysis/migration-party/out/
