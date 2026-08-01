@@ -74,7 +74,60 @@ dictionary to `out/netmigration_dictionary.md` — column names, value sets for 
 age/sex/race codings, and row counts. That is the point at which the exact column
 mapping gets pinned down.
 
-## 2. The party data
+## 2. The governing-party data (primary measure)
+
+**Decision:** "the party governing that part" resolves to **state government partisan
+control** — governorship plus legislative control. It is the only measure that is
+genuinely *governing* rather than merely preference, and the only one available
+across all seven migration decades.
+
+**Source:** Klarner, *Partisan Balance for State Government*, 1934–2011. The
+canonical hosts are unreachable from this session; the file was recovered from the
+replication archive of [`carlislerainey/asking-acting`](https://github.com/carlislerainey/asking-acting)
+and is committed at `data/state/klarner-partisan-balance.csv`.
+
+`src/build_state_party_panel.py` derives the measures and writes two tables:
+
+- `out/state_party_panel.csv` — state × year, 4,100 rows, 50 states, 1934–2015
+- `out/state_party_by_decade.csv` — state × decade, predictor rows only
+
+Derived measures: `gov_party` (DEM/REP/OTHER), `leg_cont`, `split_leg`, chamber
+Democratic shares, `unified_dem` / `unified_rep` (governor *and* both chambers), and
+`dem_control_index`, a continuous [0,1] index for when a three-level categorical is
+too coarse.
+
+**Validation.** The party coding is asserted in-script against six governorships
+whose party is not in dispute (Reagan CA 1970, Brown CA 1978, Rockefeller NY 1970,
+Clements TX 1990, Dixon AL 1939, Granholm MI 2005) — all pass. Pre-statehood rows
+for Alaska and Hawaii are correctly empty (first party data 1959 and 1960). Governor
+counts track history: 32 Republican governors in 1970 (the GOP peak), 30 in 2000.
+
+**Coverage.** Complete for all 50 states 1934–2011; 2012–2015 rows exist but are
+empty. This does not bite, because the predictor years are decade starts:
+
+| decade | predictor year | Dem govs | Rep govs | missing |
+| --- | --- | --- | --- | --- |
+| 1950–60 | 1950 | 29 | 19 | 2 (AK, HI pre-statehood) |
+| 1960–70 | 1960 | 33 | 17 | 0 |
+| 1970–80 | 1970 | 18 | 32 | 0 |
+| 1980–90 | 1980 | 31 | 19 | 0 |
+| 1990–2000 | 1990 | 29 | 21 | 0 |
+| 2000–10 | 2000 | 18 | 30 | 0 |
+| 2010–20 | 2010 | 27 | 23 | 0 |
+
+Nebraska is missing `leg_cont` in every year — its unicameral legislature is
+nonpartisan, so this is correct behaviour, not a gap.
+
+### Timing design
+
+Net migration is measured over a ten-year window, so "five years before collection"
+is operationalised against the **decade midpoint**: the predictor is partisan control
+five years prior to the midpoint, which is exactly the decade's **start year**.
+Migration over 1950–60 is predicted by control in 1950, and so on. This gives the
+intended causal ordering — politics first, then people move — without pretending the
+migration data has annual resolution.
+
+## 3. County partisan lean (secondary / control)
 
 Acquired and validated (`data/elections/`, from
 [tonmcg/US_County_Level_Election_Results_08-24](https://github.com/tonmcg/US_County_Level_Election_Results_08-24)):
@@ -111,34 +164,48 @@ in the pooled panel).** Alaska reports by house district and DC by ward, and tho
 geographies are renumbered between cycles. Alaska and DC need special handling or
 exclusion before any county-level merge.
 
-### What is still missing
+### Role in the design
 
-Presidential returns only reach back to 2008, which covers **one and a half** of the
-seven migration decades. Extending to 1950 needs historical county returns
-(ICPSR 8611 / Dave Leip's atlas), and any *state*-level governing measure —
-governor's party, legislative control — needs a source like the Correlates of State
-Policy Project or Klarner's state partisan-balance data. None of those hosts are
-reachable from this session either.
+County presidential returns only reach 2008, covering the last migration decade and
+a half — so they cannot serve as the main predictor. They enter as a **control and
+robustness check** on the 2010–20 decade: state partisan control is uniform within a
+state, and county lean is what distinguishes a Democratic county in a
+Republican-governed state from a Republican one. Extending county lean back to 1950
+would need historical returns (ICPSR 8611 / Dave Leip's atlas), also unreachable here.
 
-## 3. Open design question
+## 4. Known modelling issues to settle
 
-"The party governing that part" is not yet pinned down, and the choice drives
-everything downstream. See the discussion in the conversation — the candidates are
-county partisan lean (a *preference* measure, not a governing one), state
-governorship / legislative control (genuinely governing, but state-level, so all
-within-state variation is lost), or federal administration (national, so it
-identifies nothing cross-sectionally without an interaction).
-
-The decadal structure of the migration data also means "at collection" and "five
-years before" both fall inside a single measurement window — so the lag has to be
-framed against the *start* of the decade rather than against two distinct
-observations.
+1. **State-level treatment, county-level outcome.** Partisan control varies across
+   ~50 clusters while the outcome has ~3,100 units. Standard errors must be clustered
+   on state, and the effective sample size for the party effect is the number of
+   states, not counties.
+2. **Selection runs both ways.** People move toward states whose politics they like,
+   *and* migration changes who governs. A lagged predictor helps with ordering but
+   does not by itself identify a causal effect — the state's prior migration trend
+   predicts both.
+3. **Confounding by region and climate.** Sun Belt states were both Republican-
+   trending and warm during the decades of largest in-migration. Without region
+   fixed effects or climate controls, the party coefficient will absorb the weather.
+4. **Weighting.** Cohort-residual noise scales inversely with county size, so
+   population-weighted estimates are the sensible default, with unweighted results
+   reported alongside.
 
 ## Layout
 
 ```
+data/state/         Klarner partisan balance 1934-2011 (committed)
 data/elections/     county presidential returns 2008-2024 (committed)
 data/netmigration/  empty - drop the APL file here (blocked from this session)
-src/                build_party_panel.py, inspect_netmigration.py
+src/                build_state_party_panel.py   -> state party panel + decade predictors
+                    build_party_panel.py         -> county presidential panel
+                    inspect_netmigration.py      -> profiles the APL file, emits dictionary
 out/                generated panels and dictionaries
 ```
+
+## Status
+
+Done: both party datasets acquired, validated, and built into analysis-ready panels.
+Blocked: the migration file itself, pending a manual download (section 1).
+Next, once that file lands: run the inspector, pin the column mapping, merge county
+migration onto `state_party_by_decade.csv` via state FIPS, and settle the four issues
+in section 4 before estimating anything.
