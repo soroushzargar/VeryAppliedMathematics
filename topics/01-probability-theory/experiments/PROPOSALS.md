@@ -845,15 +845,18 @@ honest, and I would do that by default.
 | **P3 scoped to federal elections only** | Federal + 16 state elections; swap P3 for B3 | Avoids party-harmonisation across 16 Länder; accepts a smaller panel and therefore a wider CI on the error-inflation factor | Approved by Soroush |
 | **§6 concentration inequalities folded into P1** | Bring P4 back; leave §6 uncovered | Keeps the project count down; a Hoeffding bound on coverage deviation is honest and cheap | Approved by Soroush |
 | Object-of-study clarification requested before selecting among B1/B2/B3 | — | Requested by Soroush | Done → Part H |
+| Topic pivot to economy → voting (**P6**) | B1 / B2 / B3 as proposed | Requested by Soroush: *"if economy starts to make people unhappy, they tend to vote more for conservatives"* | Proposed → Part I; B1/B2/B3 selection deferred |
+| P6 reframed as two rival hypotheses (incumbent vs. right) | Test the requested hypothesis as stated | The literature finds anti-incumbent effects, not pro-conservative ones; testing both head-to-head makes the requested belief falsifiable rather than assumed | **Awaiting approval** |
 
 **Open gate — please choose, reject, or revise:**
 
 1. Is the Stage 0 toolbox and its scope boundary (Part A) an accurate reading of your lecture?
-2. Which of **B1 / B2 / B3** join P3 and P1? (Recommendation: B1, then B2.)
-3. P3's scraping is the heaviest lift in the set and I cannot test it here. Scope it to federal
-   elections only, attempt federal + state, or fall back to **B3** as the sampling-error project?
-4. Should §6 (Chebyshev / Hoeffding) be covered by folding a concentration-bound sub-analysis
-   into P1, or by bringing P4 back in place of one behavioural project?
+2. **P6 (Part I): approve the two-rival-hypotheses reframing?** The requested hypothesis becomes
+   one of two competing accounts rather than the thing to be demonstrated.
+3. P6 is underpowered by construction (≈21pp minimum detectable difference at n=175). Accept that
+   and proceed with the null-result caveat built in, or narrow the scope to raise power?
+4. Does P6 replace one of the earlier projects, or join them? Current selections: P1, P3.
+5. Which of **B1 / B2 / B3**, if any, still join? (Earlier recommendation: B1, then B2.)
 
 No data will be acquired or transformed beyond the verification already reported until
 this gate is passed.
