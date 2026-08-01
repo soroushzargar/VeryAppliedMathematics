@@ -1,0 +1,20 @@
+[
+  {
+    "source": "parlgov",
+    "url": "https://github.com/hdigital/parlgov.git",
+    "description": "ParlGov (Doering & Manow) -- parties, elections and cabinets for European and OECD democracies. GitHub mirror of parlgov.org.",
+    "subtree_used": "public/data/parlgov-development_csv-utf-8",
+    "commit": "0ba28261cf93decd70199d44ebcfea4b77b2d8db",
+    "commit_date": "2025-12-31",
+    "retrieved_on": "2026-08-01"
+  },
+  {
+    "source": "owid",
+    "url": "https://github.com/owid/owid-datasets.git",
+    "description": "Our World in Data dataset archive. We use only the Eurobarometer life-satisfaction series.",
+    "subtree_used": "datasets/Life satisfaction \u2013 Eurobarometer (2017)",
+    "commit": "6155d4ca1ea14ef30e753010a25521eeb416e8a2",
+    "commit_date": "2025-04-14",
+    "retrieved_on": "2026-08-01"
+  }
+]

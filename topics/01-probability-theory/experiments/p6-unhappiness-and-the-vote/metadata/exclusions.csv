@@ -1,0 +1,5 @@
+stage,n_dropped,reason
+election_type,1700,European Parliament rows removed; national elections only
+linkage,146,no_happy
+linkage,208,not_eb_country
+linkage,315,out_of_window

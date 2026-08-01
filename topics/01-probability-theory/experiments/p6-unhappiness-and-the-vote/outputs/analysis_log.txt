@@ -1,0 +1,94 @@
+====================================================================================================
+P6 --- UNHAPPINESS AND THE VOTE
+====================================================================================================
+Sample: 175 elections, 31 countries, 1976-2016
+Bootstrap: 10000 resamples of countries, seed 20260801
+
+----------------------------------------------------------------------------------------------------
+0. BASE RATES  (what happens at a typical election, ignoring happiness)
+----------------------------------------------------------------------------------------------------
+  happiness fell before the election          87/175  = 0.497  95% CI [0.423, 0.571]
+  incumbent parties lost vote share          130/175  = 0.743  95% CI [0.678, 0.808]
+  right parties gained vote share             85/175  = 0.486  95% CI [0.412, 0.560]
+
+  The incumbent base rate is the single most important number here: losing
+  vote share is what incumbents normally do, whatever the mood of the country.
+
+----------------------------------------------------------------------------------------------------
+1. WHAT THIS DESIGN CAN DETECT  (S16.2 inverted, alpha=0.05, power=0.80)
+----------------------------------------------------------------------------------------------------
+  outcome 'incumbent loses ' base rate 0.743  ->  minimum detectable difference = 18.5 pp
+  outcome 'right gains     ' base rate 0.486  ->  minimum detectable difference = 21.2 pp
+
+  Anything smaller than this is invisible to the study. A null result
+  therefore means 'no large effect', never 'no effect'.
+
+----------------------------------------------------------------------------------------------------
+2. PRIMARY ANALYSES  (pre-specified in PROPOSALS.md Part I)
+----------------------------------------------------------------------------------------------------
+H_incumbent: incumbent loses vote share        P(.|fell)=0.782 (n= 87)   P(.|rose)=0.705 (n= 88)   diff=+0.077   z=+1.17   p=0.244
+                                               cluster-bootstrap 95% CI for the difference: [-0.045, +0.200]
+
+H_right: right parties gain vote share         P(.|fell)=0.448 (n= 87)   P(.|rose)=0.523 (n= 88)   diff=-0.074   z=-0.99   p=0.324
+                                               cluster-bootstrap 95% CI for the difference: [-0.247, +0.101]
+
+----------------------------------------------------------------------------------------------------
+2b. SECONDARY ANALYSIS (NOT pre-specified --- exploratory)
+    The primary test asks only 'did the incumbent lose?'. That throws away
+    how much. Here the outcome is the change in vote share in percentage
+    points: a two-sample z-test on means (S7 CLT, S11.2, S13).
+----------------------------------------------------------------------------------------------------
+  incumbent parties                  fell:  -8.03 pp   rose:  -4.38 pp   diff:  -3.65 pp   z=-2.42  p=0.015
+                                     cluster-bootstrap 95% CI for the difference: [-6.93, -0.56] pp
+  right parties (family)             fell:  +0.72 pp   rose:  +0.82 pp   diff:  -0.11 pp   z=-0.09  p=0.927
+                                     cluster-bootstrap 95% CI for the difference: [-2.29, +1.94] pp
+  right parties (left-right score)   fell:  +1.84 pp   rose:  +0.30 pp   diff:  +1.54 pp   z=+1.33  p=0.185
+                                     cluster-bootstrap 95% CI for the difference: [-0.67, +3.74] pp
+
+  Note the contrast with 2. above: dichotomising the outcome cost most of
+  the signal on the incumbent question. That is a power result, not a
+  substantive one, and it is why this analysis is reported alongside rather
+  than instead of the pre-specified one.
+
+----------------------------------------------------------------------------------------------------
+3. THE DECISIVE CROSS-TAB  (is 'the right gains' just 'the incumbent loses'?)
+----------------------------------------------------------------------------------------------------
+  If unhappiness genuinely helps the right, the effect should appear whether
+  or not the outgoing government was itself right-wing. If it appears only
+  when the incumbent was left-wing, then it is the incumbent effect wearing
+  a costume.
+
+  right gains | outgoing government was LEFT of centre P(.|fell)=0.469 (n= 64)   P(.|rose)=0.556 (n= 63)   diff=-0.087   z=-0.98   p=0.328
+  incumbent loses | outgoing government was LEFT of centre P(.|fell)=0.781 (n= 64)   P(.|rose)=0.683 (n= 63)   diff=+0.099   z=+1.26   p=0.209
+
+  right gains | outgoing government was RIGHT of centre P(.|fell)=0.391 (n= 23)   P(.|rose)=0.440 (n= 25)   diff=-0.049   z=-0.34   p=0.732
+  incumbent loses | outgoing government was RIGHT of centre P(.|fell)=0.783 (n= 23)   P(.|rose)=0.760 (n= 25)   diff=+0.023   z=+0.19   p=0.852
+
+----------------------------------------------------------------------------------------------------
+4. THE BAYES INVERSION  (S8) --- how diagnostic is an election result?
+----------------------------------------------------------------------------------------------------
+  prior P(happiness fell)                      = 0.497
+  posterior P(happiness fell | the incumbent lost vote share) = 0.523
+  -> the evidence moves belief by +2.6 pp; likelihood ratio = 1.11
+
+  prior P(happiness fell)                      = 0.497
+  posterior P(happiness fell | the right gained vote share ) = 0.459
+  -> the evidence moves belief by -3.8 pp; likelihood ratio = 0.86
+
+----------------------------------------------------------------------------------------------------
+5. THE GARDEN OF FORKING PATHS  (S17) --- every defensible analysis at once
+----------------------------------------------------------------------------------------------------
+  54 defensible analyses were run: 3 comparison windows x 3 thresholds x 3 outcomes x 2 samples.
+  significant at p<0.05, uncorrected : 2
+  survive Bonferroni (alpha=0.00093)   : 0
+  survive Benjamini-Hochberg          : 0
+  expected false positives if nothing were real: 2.7
+
+  Five smallest p-values in the grid:
+  window          thr  outcome                         sample                                    diff       p
+  t-1 vs t-4        2  right gains (family)            all                                     -0.190   0.027
+  t-1 vs t-4        1  right gains (family)            all                                     -0.177   0.034
+  t-1 vs t-4        2  right gains (family)            incumbent parties all contested agai    -0.174   0.052
+  t-1 vs t-4        1  right gains (family)            incumbent parties all contested agai    -0.147   0.091
+  t-1 vs t-4        0  right gains (family)            all                                     -0.127   0.110
+

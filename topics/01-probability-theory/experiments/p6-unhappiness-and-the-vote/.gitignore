@@ -1,0 +1,2 @@
+# Raw third-party data is reproducible via src/00_acquire.py and is not committed.
+data/raw/
